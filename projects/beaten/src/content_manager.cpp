@@ -125,6 +125,9 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
     meshCmp->setup(customMesh, basicShader, customTexture);
 
+    // Melee
+    MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
+
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
     spriteSheetCmp->setupSheet(1, 2);

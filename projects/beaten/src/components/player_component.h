@@ -3,6 +3,7 @@
 #include "core/ecs/component_updater.h"
 #include "core/pool_allocator.h"
 #include "fika_engine.h"
+#include "../gameplay/character.h"
 
 #include "melee_component.h"
 
@@ -18,9 +19,11 @@ using namespace FikaEngine;
 class PlayerComponent : public ECSComponent
 {
 private:
+	Character character;
+
 	Body* body;
 	RigidBodyComponent* rbCmp;
-	float speed = 500;
+	float speed = 10;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
 	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
 

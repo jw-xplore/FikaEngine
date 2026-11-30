@@ -1,6 +1,8 @@
 #include "fika_engine.h"
 #include <iostream>
 #include "dev/memory_tracker.h"
+#include <chrono>
+#include <thread>
 
 namespace FikaEngine
 {
@@ -122,7 +124,6 @@ namespace FikaEngine
         // Game loop
         while (!window.shouldClose())
         {
-            //Input::InputHandler::beginFrame();
             FikaServers::getInputManager().beginFrame();
 
             // Start the Dear ImGui frame

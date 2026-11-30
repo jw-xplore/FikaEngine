@@ -3,6 +3,7 @@
 #include "core/ecs/component_updater.h"
 #include "core/pool_allocator.h"
 #include <fika_engine.h>
+#include "../gameplay/character.h"
 
 #include "melee_component.h"
 #include "health_component.h"
@@ -19,10 +20,16 @@ using namespace FikaEngine;
 class EnemyComponent : public ECSComponent
 {
 private:
+	Character character;
+	float speed = 6;
+
 	// Components
 	RigidBodyComponent* rigidbodyCmp = nullptr;
 	MeleeComponent* meleeCmp = nullptr;
 	HealthComponent* healthCmp = nullptr;
+
+	Transform* transform = nullptr;
+	Transform* playerTransform = nullptr;
 
 public:
 	EnemyComponent() {}

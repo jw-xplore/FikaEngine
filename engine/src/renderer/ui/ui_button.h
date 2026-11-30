@@ -6,6 +6,9 @@ namespace FikaEngine
 {
 	class UIButton : public UINode
 	{
+	private:
+		std::string label = "";
+
 	public:
 		Event<void(UIButton& button)> onButtonClick;
 
@@ -13,5 +16,8 @@ namespace FikaEngine
 		~UIButton() {}
 
 		void draw() override;
+
+		void setLabel(std::string label) { this->label = label; }
+		std::string getLabel() { return label; }
 	};
 }

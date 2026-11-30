@@ -7,13 +7,18 @@ namespace FikaEngine
 	class UIProgress : public UINode
 	{
 	private:
-		float currentProgress = 1.0f;
-		float maxProgress = 1.0f;
+		float value = 1.0f;
+		float maxValue = 1.0f;
 
 	public:
 		UIProgress() {}
 		~UIProgress() {}
 
 		void draw() override;
+		void setValue(float value) { this->value = value; }
+		void setMaxValue(float maxValue) { this->maxValue = value; }
+
+		float getValue() { return value; }
+		float getMaxValue() { return maxValue; }
 	};
 }

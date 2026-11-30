@@ -54,7 +54,8 @@ void componentsInit()
 
     // UI test
     Canvas& mainCanvas = FikaServers::getMainRenderer().addCanvas();
-    mainCanvas.addNode<UIButton>();
+    UIProgress& progressBar = mainCanvas.addNode<UIProgress>();
+    progressBar.setSize(glm::vec2(100, 20));
 }
 
 void start()

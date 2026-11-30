@@ -1,5 +1,7 @@
 #include "character.h"
 
+using namespace FikaEngine;
+
 void Character::init(Entity& owner)
 {
     // Setup components
@@ -17,4 +19,37 @@ void Character::init(Entity& owner)
 void Character::onDeath(Entity& entity)
 {
     FikaServers::getECSManager().removeEntity(entity);
+}
+
+void Character::move(glm::vec3 velocity)
+{
+    // Movement
+    body->velocity = velocity;
+
+    // Direction
+    float right = velocity.x;
+
+    if (right > 0.0f)
+    {
+        meleeCmp->setDirection(glm::vec3(1, 0, 0));
+        meshCmp->getMeshInstance()->setCustomScale(glm::vec3(1, 1, 1));
+    }
+    else if (right < 0.0f)
+    {
+        meleeCmp->setDirection(glm::vec3(-1, 0, 0));
+        meshCmp->getMeshInstance()->setCustomScale(glm::vec3(-1, 1, 1));
+    }
+}
+
+void Character::attack()
+{
+    // Start next attack
+    int attackId = meleeCmp->getNextAttack();
+    meleeCmp->startAttack(attackId);
+    spritesheetCmp->setAnimationTime(0.0f);
+}
+
+void Character::applyDamage(int damage)
+{
+    healthCmp->dealDamage(damage);
 }

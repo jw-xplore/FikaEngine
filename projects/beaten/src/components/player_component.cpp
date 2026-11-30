@@ -2,6 +2,7 @@
 #include "core/fika_servers.h"
 #include "core/ecs/ecs_manager.h"
 #include "core/ecs/entity.h"
+#include <string>
 
 const unsigned int PlayerComponent::componentId;
 
@@ -20,6 +21,9 @@ void PlayerComponent::start()
     meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
     spritesheetCmp = static_cast<SpritesheetComponent*>(FikaServers::getECSManager().findComponent(*owner, SpritesheetComponent::componentId));
     meshCmp = static_cast<MeshComponent*>(FikaServers::getECSManager().findComponent(*owner, MeshComponent::componentId));
+
+    character.init(*owner);
+    FikaServers::getGameManager().setPlayerEntity(*owner);
 }
 
 void PlayerComponent::update(float dt)
@@ -78,19 +82,7 @@ void PlayerComponent::movement(float dt)
     // Apply movement
     lastDirection = glm::vec3(right, 0, forward);
     glm::vec3 velocity = glm::vec3(right, 0, forward) * speed;
-    body->velocity = velocity * dt;
-
-    // Attack direction
-    if (right > inputTreshold)
-    {
-        meleeCmp->setDirection(glm::vec3(1, 0, 0));
-        meshCmp->getMeshInstance()->setCustomScale(glm::vec3(1, 1, 1));
-    }
-    else if (right < -inputTreshold)
-    {
-        meleeCmp->setDirection(glm::vec3(-1, 0, 0));
-        meshCmp->getMeshInstance()->setCustomScale(glm::vec3(-1, 1, 1));
-    }
+    character.move(velocity);
 }
 
 void PlayerComponent::attack(float dt)
@@ -115,9 +107,7 @@ void PlayerComponent::attack(float dt)
     EMeleeAttackState state = meleeCmp->getAttackState();
     if (state == EMeleeAttackState::None || state == EMeleeAttackState::Hanging)
     {
-        int attackId = meleeCmp->getNextAttack();
-        meleeCmp->startAttack(attackId);
-        spritesheetCmp->setAnimationTime(0.0f);
+        character.attack();
     }
 }
 

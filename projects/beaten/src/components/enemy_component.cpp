@@ -16,11 +16,26 @@ void EnemyComponent::start()
 	//meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
 	healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*owner, HealthComponent::componentId));
 	healthCmp->onDeath.addListener([this](Entity& entity) { onDeath(entity); });
+
+	character.init(*owner);
+
+	transform = FikaServers::getECSManager().findEntityTransform(*owner);
+
+	// Find player ref
+	Entity& playerEntity = FikaServers::getGameManager().getPlayerEnity();
+	playerTransform = FikaServers::getECSManager().findEntityTransform(playerEntity);
 }
 
 void EnemyComponent::update(float dt)
 {
+	// Follow player
+	if (playerTransform)
+	{
+		glm::vec3 direction = playerTransform->getLocalPosition() - transform->getLocalPosition();
+		direction = glm::normalize(direction);
 
+		character.move(direction * speed);
+	}
 }
 
 void EnemyComponent::onRemove()

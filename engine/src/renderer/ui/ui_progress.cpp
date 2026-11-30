@@ -4,7 +4,7 @@ namespace FikaEngine
 {
 	void UIProgress::draw()
 	{
-		float fraction = currentProgress / maxProgress;
-		ImGui::ProgressBar(fraction, ImVec2(size.x, size.y));
+		float fraction = value / maxValue;
+		ImGui::ProgressBar(fraction, ImVec2(size.x, size.y), "");
 	}
 }

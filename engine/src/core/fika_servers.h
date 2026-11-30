@@ -10,6 +10,7 @@
 #include "platform/inputs/input_manager.h"
 #include "audio/audio_manager.h"
 #include "dev/debug_console.h"
+#include "core/game_manager.h"
 
 namespace FikaEngine
 {
@@ -29,6 +30,7 @@ namespace FikaEngine
 		InputManager inputManager;
 		AudioManager audioManager;
 		DebugConsole debugConsole;
+		GameManager gameManager;
 
 	public:
 		FikaServers();
@@ -51,5 +53,6 @@ namespace FikaEngine
 		static InputManager& getInputManager()					{ return FikaServers::getInstance()->inputManager; }
 		static AudioManager& getAudioManager()					{ return FikaServers::getInstance()->audioManager; }
 		static DebugConsole& getDebugConsole()					{ return FikaServers::getInstance()->debugConsole; }
+		static GameManager& getGameManager()					{ return FikaServers::getInstance()->gameManager; }
 	};
 } // namespace FikaEngine
