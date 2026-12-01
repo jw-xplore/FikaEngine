@@ -120,6 +120,17 @@ void MeleeComponent::executeActiveAttack(float dt)
 	}
 }
 
+bool MeleeComponent::canHit()
+{
+	glm::vec3 start = transform->getLocalPosition();
+	float distance = attacks[getNextAttack()].distance;
+
+	Contact hit;
+	bool hitFound = FikaServers::getPhysicsSolver().getCollisionSolver().raycast(hit, start, attackDirection, distance, attackCollisionLayers);
+
+	return hitFound;
+}
+
 void MeleeComponent::startAttack(int attackId)
 {
 	if (attackId < 0 || attackId >= attacks.size())

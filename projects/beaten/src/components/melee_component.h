@@ -61,6 +61,7 @@ public:
 	nlohmann::json serialize() override;
 	void deserialize(nlohmann::json js) override;
 
+	bool canHit();
 	void startAttack(int attackId);
 	EMeleeAttackState getAttackState() { return attackState; }
 	void setDirection(const glm::vec3& direction) { attackDirection = direction; }
@@ -68,6 +69,7 @@ public:
 	int getCurrentAttack() { return currentAttack; }
 	int getNextAttack();
 	std::vector<MeleeAttack>& getAttacks() { return attacks; }
+	void setAttackCollisionLayers(int layers) { this->attackCollisionLayers = layers; }
 };
 
 //-------------------------------------------------------

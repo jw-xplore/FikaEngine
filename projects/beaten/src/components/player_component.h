@@ -4,6 +4,7 @@
 #include "core/pool_allocator.h"
 #include "fika_engine.h"
 #include "../gameplay/character.h"
+#include "../gameplay/player_hud.h"
 
 #include "melee_component.h"
 
@@ -20,9 +21,11 @@ class PlayerComponent : public ECSComponent
 {
 private:
 	Character character;
+	PlayerHUD hud;
 
 	Body* body;
 	RigidBodyComponent* rbCmp;
+
 	float speed = 10;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
 	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
@@ -31,6 +34,7 @@ private:
 	MeshComponent* meshCmp = nullptr;
 	MeleeComponent* meleeCmp = nullptr;
 	SpritesheetComponent* spritesheetCmp = nullptr;
+	HealthComponent* healthCmp = nullptr;
 
 public:
 	PlayerComponent() {}
@@ -44,6 +48,7 @@ public:
 	void movement(float dt);
 	void attack(float dt);
 	void animationHandling(float dt);
+	void hudUpdate(float dt);
 };
 
 //-------------------------------------------------------

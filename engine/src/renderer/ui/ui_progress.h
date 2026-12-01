@@ -16,7 +16,7 @@ namespace FikaEngine
 
 		void draw() override;
 		void setValue(float value) { this->value = value; }
-		void setMaxValue(float maxValue) { this->maxValue = value; }
+		void setMaxValue(float maxValue) { this->maxValue = maxValue; }
 
 		float getValue() { return value; }
 		float getMaxValue() { return maxValue; }

@@ -21,9 +21,15 @@ void PlayerComponent::start()
     meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
     spritesheetCmp = static_cast<SpritesheetComponent*>(FikaServers::getECSManager().findComponent(*owner, SpritesheetComponent::componentId));
     meshCmp = static_cast<MeshComponent*>(FikaServers::getECSManager().findComponent(*owner, MeshComponent::componentId));
+    healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*owner, HealthComponent::componentId));
 
     character.init(*owner);
     FikaServers::getGameManager().setPlayerEntity(*owner);
+
+    // Setup hud
+    hud.init();
+    hud.hpProgress->setMaxValue(healthCmp->getMaxHp());
+    hud.hpProgress->setValue(healthCmp->getHp());
 }
 
 void PlayerComponent::update(float dt)
@@ -31,6 +37,7 @@ void PlayerComponent::update(float dt)
     movement(dt);
     attack(dt);
     animationHandling(dt);
+    hudUpdate(dt);
 
     glm::vec3 pos = body->transform.getLocalPosition();
 
@@ -138,6 +145,11 @@ void PlayerComponent::animationHandling(float dt)
         spritesheetCmp->selectAnimation("idle");
         spritesheetCmp->setAnimationLooping(true);
     }
+}
+
+void PlayerComponent::hudUpdate(float dt)
+{
+    hud.hpProgress->setValue(healthCmp->getHp());
 }
 
 //-------------------------------------------------------

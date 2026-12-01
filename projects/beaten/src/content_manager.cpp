@@ -44,7 +44,8 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
     //rb->setSphereCollider(1);
     rb->setCapsuleCollider(0.5, 2);
     rb->getTransform()->setPosition(position);
-    rb->setLayers(2);
+    rb->setLayers(1);
+    rb->setInteractiveLayers(3);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
@@ -52,6 +53,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 
     // Melee
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
+    meleeCmp->setAttackCollisionLayers(2);
 
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
     float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
@@ -119,7 +121,8 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     //rb->setSphereCollider(1);
     rb->setCapsuleCollider(0.5, 2);
     rb->getTransform()->setPosition(position);
-    rb->setLayers(1);
+    rb->setLayers(2);
+    rb->setInteractiveLayers(3);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
@@ -127,6 +130,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
 
     // Melee
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
+    meleeCmp->setAttackCollisionLayers(1);
 
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));

@@ -51,11 +51,6 @@ void componentsInit()
 
     // Stress test
     stressTest(0);
-
-    // UI test
-    Canvas& mainCanvas = FikaServers::getMainRenderer().addCanvas();
-    UIProgress& progressBar = mainCanvas.addNode<UIProgress>();
-    progressBar.setSize(glm::vec2(100, 20));
 }
 
 void start()

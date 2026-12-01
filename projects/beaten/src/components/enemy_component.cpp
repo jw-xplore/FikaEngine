@@ -13,7 +13,7 @@ void EnemyComponent::start()
 {
 	// Setup components
 	rigidbodyCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
-	//meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
+	meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
 	healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*owner, HealthComponent::componentId));
 	healthCmp->onDeath.addListener([this](Entity& entity) { onDeath(entity); });
 
@@ -35,6 +35,12 @@ void EnemyComponent::update(float dt)
 		direction = glm::normalize(direction);
 
 		character.move(direction * speed);
+	}
+
+	// Attack
+	if (!meleeCmp->isAttacking() && meleeCmp->canHit())
+	{
+		meleeCmp->startAttack(meleeCmp->getNextAttack());
 	}
 }
 

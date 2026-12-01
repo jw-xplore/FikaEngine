@@ -21,7 +21,7 @@ class EnemyComponent : public ECSComponent
 {
 private:
 	Character character;
-	float speed = 6;
+	float speed = 2;
 
 	// Components
 	RigidBodyComponent* rigidbodyCmp = nullptr;
