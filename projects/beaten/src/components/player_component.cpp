@@ -88,8 +88,23 @@ void PlayerComponent::movement(float dt)
 
     // Apply movement
     lastDirection = glm::vec3(right, 0, forward);
+
+    if (right != 0 && forward != 0)
+    {
+        lastDirection = glm::normalize(lastDirection);
+    }
+
     glm::vec3 velocity = glm::vec3(right, 0, forward) * speed;
-    character.move(velocity);
+    character.move(dt, velocity);
+
+    // Dashing
+    if (inputMngr.isKeyPressed(Key::Shift) || inputMngr.isGamepadButtonPressed(Gamepad::RightBumper))
+    {
+        if (character.isDashing())
+            return;
+
+        character.dash(lastDirection);
+    }
 }
 
 void PlayerComponent::attack(float dt)

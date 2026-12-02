@@ -24,6 +24,7 @@ private:
 	float speed = 2;
 
 	// Components
+	SpritesheetComponent* spritesheetCmp = nullptr;
 	RigidBodyComponent* rigidbodyCmp = nullptr;
 	MeleeComponent* meleeCmp = nullptr;
 	HealthComponent* healthCmp = nullptr;
@@ -41,6 +42,9 @@ public:
 	nlohmann::json serialize() override;
 	void deserialize(nlohmann::json js) override;
 
+	void movement(float dt);
+	void attack(float dt);
+	void animationHandling(float dt);
 	void onDeath(Entity& entity);
 };
 

@@ -12,6 +12,7 @@ const unsigned int EnemyComponent::componentId;
 void EnemyComponent::start()
 {
 	// Setup components
+	spritesheetCmp = static_cast<SpritesheetComponent*>(FikaServers::getECSManager().findComponent(*owner, SpritesheetComponent::componentId));
 	rigidbodyCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
 	meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
 	healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*owner, HealthComponent::componentId));
@@ -28,20 +29,9 @@ void EnemyComponent::start()
 
 void EnemyComponent::update(float dt)
 {
-	// Follow player
-	if (playerTransform)
-	{
-		glm::vec3 direction = playerTransform->getLocalPosition() - transform->getLocalPosition();
-		direction = glm::normalize(direction);
-
-		character.move(direction * speed);
-	}
-
-	// Attack
-	if (!meleeCmp->isAttacking() && meleeCmp->canHit())
-	{
-		meleeCmp->startAttack(meleeCmp->getNextAttack());
-	}
+	movement(dt);
+	attack(dt);
+	animationHandling(dt);
 }
 
 void EnemyComponent::onRemove()
@@ -60,6 +50,76 @@ nlohmann::json EnemyComponent::serialize()
 void EnemyComponent::deserialize(nlohmann::json js)
 {
 
+}
+
+void EnemyComponent::movement(float dt)
+{
+	if (meleeCmp->isAttacking())
+	{
+		character.move(dt, glm::vec3(0.0f));
+		return;
+	}
+
+	// Follow player
+	if (playerTransform)
+	{
+		glm::vec3 direction = playerTransform->getLocalPosition() - transform->getLocalPosition();
+		direction = glm::normalize(direction);
+
+		character.move(dt, direction * speed);
+	}
+}
+
+void EnemyComponent::attack(float dt)
+{
+	EMeleeAttackState state = meleeCmp->getAttackState();
+
+	// Check is attacking
+	if (state == EMeleeAttackState::Attacking || state == EMeleeAttackState::Hitting)
+	{
+		return;
+	}
+
+	// Check distance
+	if (!meleeCmp->canHit())
+	{
+		return;
+	}
+
+	// Attack
+	if (state == EMeleeAttackState::None || state == EMeleeAttackState::Hanging)
+	{
+		character.attack();
+	}
+}
+
+void EnemyComponent::animationHandling(float dt)
+{
+	// Attack
+	if (meleeCmp->getCurrentAttack() == 0)
+	{
+		spritesheetCmp->selectAnimation("attack");
+		spritesheetCmp->setAnimationLooping(false);
+		return;
+	}
+	else if (meleeCmp->getCurrentAttack() == 1)
+	{
+		spritesheetCmp->selectAnimation("attack1");
+		spritesheetCmp->setAnimationLooping(false);
+		return;
+	}
+
+	// Movement
+	if (character.getBody().velocity != glm::vec3(0.0f))
+	{
+		spritesheetCmp->selectAnimation("run");
+		spritesheetCmp->setAnimationLooping(true);
+	}
+	else
+	{
+		spritesheetCmp->selectAnimation("idle");
+		spritesheetCmp->setAnimationLooping(true);
+	}
 }
 
 void EnemyComponent::onDeath(Entity& entity)

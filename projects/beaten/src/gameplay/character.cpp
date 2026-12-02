@@ -21,8 +21,16 @@ void Character::onDeath(Entity& entity)
     FikaServers::getECSManager().removeEntity(entity);
 }
 
-void Character::move(glm::vec3 velocity)
+void Character::move(float dt, glm::vec3 velocity)
 {
+    // Dashing
+    if (dashTimer > 0.0f)
+    {
+        dashTimer -= dt;
+        body->velocity = dashDirection * dashSpeed;
+        return;
+    }
+
     // Movement
     body->velocity = velocity;
 
@@ -52,4 +60,10 @@ void Character::attack()
 void Character::applyDamage(int damage)
 {
     healthCmp->dealDamage(damage);
+}
+
+void Character::dash(glm::vec3 direction)
+{
+    dashDirection = direction;
+    dashTimer = maxDashTime;
 }

@@ -14,9 +14,6 @@ const unsigned int MeleeComponent::componentId;
 void MeleeComponent::start()
 {
 	transform = FikaServers::getECSManager().findEntityTransform(*owner);
-
-	attacks.push_back(MeleeAttack());
-	attacks.push_back(MeleeAttack());
 }
 
 void MeleeComponent::update(float dt)
@@ -122,8 +119,10 @@ void MeleeComponent::executeActiveAttack(float dt)
 
 bool MeleeComponent::canHit()
 {
+	const float distanceShorting = 0.5f;
+
 	glm::vec3 start = transform->getLocalPosition();
-	float distance = attacks[getNextAttack()].distance;
+	float distance = attacks[getNextAttack()].distance * distanceShorting;
 
 	Contact hit;
 	bool hitFound = FikaServers::getPhysicsSolver().getCollisionSolver().raycast(hit, start, attackDirection, distance, attackCollisionLayers);

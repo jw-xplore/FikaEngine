@@ -13,6 +13,11 @@ private:
 	float speed = 10.0f;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
 	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
+	
+	float dashSpeed = 30.0f;
+	float maxDashTime = 0.15f;
+	glm::vec3 dashDirection = glm::vec3(0.0f);
+	float dashTimer = 0.0f;
 
 	// Components
 	MeshComponent* meshCmp = nullptr;
@@ -26,8 +31,14 @@ public:
 	Character() {}
 	~Character() {}
 
+	Body& getBody() { return *body; }
+
 	void init(Entity& owner);
-	void move(glm::vec3 velocity);
+	void move(float dt, glm::vec3 velocity);
 	void attack();
 	void applyDamage(int damage);
+	void dash(glm::vec3 direction);
+
+	bool isDashing() { return dashTimer > 0.0f; }
+	bool canDash();
 };

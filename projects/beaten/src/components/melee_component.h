@@ -18,6 +18,9 @@ struct MeleeAttack
 
 	float getAttackTime() { return attackDelay + attackCheckTime; }
 	float getTotalTime() { return attackDelay + attackCheckTime + postAttackDelay; }
+
+	MeleeAttack() {}
+	MeleeAttack(int damage, float distance, float attackDelay): damage(damage), distance(distance), attackDelay(attackDelay) {}
 };
 
 enum EMeleeAttackState
