@@ -82,5 +82,14 @@ namespace FikaEngine
 		int setTag(int position, std::string tag) { tags[position] = tag; }
 		std::string getTagName(int position) { return tags[position]; }
 		static bool canCheckCollision(const Body& body, const Body& target);
+
+		void setLayerNameById(std::string name, unsigned int id);
+		void setLayerNameByBit(std::string name, unsigned int bit);
+		unsigned int getLayerNameBit(std::string name);
+
+		void addBodyLayer(Body& body, std::string name);
+		void removeBodyLayer(Body& body, std::string name);
+		void addBodyInteractiveLayer(Body& body, std::string name);
+		void removeBodyInteractiveLayer(Body& body, std::string name);
 	};
 } // namespace FikaEngine

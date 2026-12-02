@@ -39,8 +39,11 @@ namespace FikaEngine
 		void setBoxCollider(glm::vec3 volume);
 		void setCapsuleCollider(float radius, float height);
 		void setType(EBodyType type);
-		void setLayers(unsigned int layers);
-		void setInteractiveLayers(unsigned int layers);
+		void setLayer(std::string name);
+		void addLayer(std::string name);
+		void removeLayer(std::string name);
+		void addInteractiveLayer(std::string name);
+		void removeInteractiveLayer(std::string name);
 	};
 
 	//-------------------------------------------------------

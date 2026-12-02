@@ -72,7 +72,7 @@ public:
 	int getCurrentAttack() { return currentAttack; }
 	int getNextAttack();
 	std::vector<MeleeAttack>& getAttacks() { return attacks; }
-	void setAttackCollisionLayers(int layers) { this->attackCollisionLayers = layers; }
+	void setAttackCollisionLayer(std::string name);
 };
 
 //-------------------------------------------------------

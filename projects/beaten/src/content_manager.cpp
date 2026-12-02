@@ -6,6 +6,10 @@
 #include "components/enemy_component.h"
 #include "components/health_component.h"
 
+static std::string LAYER_ENVIRONMENT = "Environment";
+static std::string LAYER_PLAYER = "Player";
+static std::string LAYER_ENEMY = "Enemy";
+
 ContentManager::ContentManager()
 {
     
@@ -18,6 +22,12 @@ ContentManager::~ContentManager()
 
 void ContentManager::init()
 {
+    // Collision layers
+    PhysicsSolver& physics = FikaServers::getPhysicsSolver();
+    physics.setLayerNameById(LAYER_ENVIRONMENT, 0);
+    physics.setLayerNameById(LAYER_PLAYER, 1);
+    physics.setLayerNameById(LAYER_ENEMY, 2);
+
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
     ECSManager& ecsManager = FikaServers::getECSManager();
 
@@ -44,8 +54,11 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
     //rb->setSphereCollider(1);
     rb->setCapsuleCollider(0.5, 2);
     rb->getTransform()->setPosition(position);
-    rb->setLayers(1);
-    rb->setInteractiveLayers(3);
+
+    rb->setLayer(LAYER_PLAYER);
+    rb->addInteractiveLayer(LAYER_ENVIRONMENT);
+    rb->addInteractiveLayer(LAYER_PLAYER);
+    //rb->addInteractiveLayer(LAYER_ENEMY);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
@@ -53,7 +66,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 
     // Melee
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
-    meleeCmp->setAttackCollisionLayers(2);
+    meleeCmp->setAttackCollisionLayer(LAYER_ENEMY);
 
     meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.25f));
     meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.3f));
@@ -96,10 +109,18 @@ Entity& ContentManager::createWall(glm::vec3 position, bool solid)
     RigidBodyComponent* rb = dynamic_cast<RigidBodyComponent*>(ecsManager.addComponent(entity, RigidBodyComponent::componentId));
     rb->setBoxCollider(glm::vec3(2));
     rb->setType(EBodyType::Static);
+
     if (!solid)
+    {
         rb->setType(EBodyType::Kinematic);
+    }
+
     rb->getTransform()->setPosition(position);
-    rb->setInteractiveLayers(3);
+    
+    rb->setLayer(LAYER_ENVIRONMENT);
+    rb->addInteractiveLayer(LAYER_ENVIRONMENT);
+    rb->addInteractiveLayer(LAYER_PLAYER);
+    rb->addInteractiveLayer(LAYER_ENEMY);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
@@ -117,15 +138,18 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
 
     ECSManager& ecsManager = FikaServers::getECSManager();
 
-    Entity* entity = FikaServers::getECSManager().addEntity("player");
+    Entity* entity = FikaServers::getECSManager().addEntity("enemy");
 
     // RB
     RigidBodyComponent* rb = dynamic_cast<RigidBodyComponent*>(ecsManager.addComponent(entity, RigidBodyComponent::componentId));
     //rb->setSphereCollider(1);
     rb->setCapsuleCollider(0.5, 2);
     rb->getTransform()->setPosition(position);
-    rb->setLayers(2);
-    rb->setInteractiveLayers(3);
+
+    rb->setLayer(LAYER_ENEMY);
+    rb->addInteractiveLayer(LAYER_ENVIRONMENT);
+    //rb->addInteractiveLayer(LAYER_PLAYER);
+    rb->addInteractiveLayer(LAYER_ENEMY);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
@@ -133,7 +157,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
 
     // Melee
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
-    meleeCmp->setAttackCollisionLayers(1);
+    meleeCmp->setAttackCollisionLayer(LAYER_PLAYER);
 
     meleeCmp->getAttacks().push_back(MeleeAttack(5, 2.0f, 0.75f));
     meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.75f));

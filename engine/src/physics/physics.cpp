@@ -72,6 +72,15 @@ namespace FikaEngine
 	void PhysicsSolver::init()
 	{
 		collisionsSolver.init(&bodies);
+
+		// Layers setup
+		layers.reserve(32);
+
+		for (size_t i = 0; i < 32; i++)
+		{
+			std::string name = "Layer" + i;
+			layers.push_back(name);
+		}
 	}
 
 	void PhysicsSolver::update(float dt)
@@ -132,4 +141,61 @@ namespace FikaEngine
 	{
 		return (body.interactiveLayers & target.layers) != 0;
 	}
+
+	void PhysicsSolver::setLayerNameById(std::string name, unsigned int id)
+	{
+		layers[id] = name;
+	}
+
+	void PhysicsSolver::setLayerNameByBit(std::string name, unsigned int bit)
+	{
+		int id = log2(bit);
+		layers[id] = name;
+	}
+
+	unsigned int PhysicsSolver::getLayerNameBit(std::string name)
+	{
+		for (size_t i = 0; i < layers.size(); i++)
+		{
+			if (layers[i] == name)
+			{
+				return std::pow(2, i);
+			}
+		}
+
+		return 0;
+	}
+
+	void PhysicsSolver::addBodyLayer(Body& body, std::string name)
+	{
+		unsigned int bit = getLayerNameBit(name);
+		assert(bit != 0);
+
+		body.layers |= bit;
+	}
+	
+	void PhysicsSolver::removeBodyLayer(Body& body, std::string name)
+	{
+		unsigned int bit = getLayerNameBit(name);
+		assert(bit != 0);
+
+		body.layers &= ~bit;
+	}
+
+	void PhysicsSolver::addBodyInteractiveLayer(Body& body, std::string name)
+	{
+		unsigned int bit = getLayerNameBit(name);
+		assert(bit != 0);
+
+		body.interactiveLayers |= bit;
+	}
+
+	void PhysicsSolver::removeBodyInteractiveLayer(Body& body, std::string name)
+	{
+		unsigned int bit = getLayerNameBit(name);
+		assert(bit != 0);
+
+		body.interactiveLayers &= ~bit;
+	}
+
 } // namespace FikaEngine

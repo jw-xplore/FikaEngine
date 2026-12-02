@@ -154,6 +154,12 @@ int MeleeComponent::getNextAttack()
 	return id;
 }
 
+void MeleeComponent::setAttackCollisionLayer(std::string name)
+{
+	unsigned int id = FikaServers::getPhysicsSolver().getLayerNameBit(name);
+	attackCollisionLayers = id;
+}
+
 //-------------------------------------------------------
 // System
 //-------------------------------------------------------

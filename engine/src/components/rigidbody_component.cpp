@@ -91,14 +91,30 @@ namespace FikaEngine
 		body->type = type;
 	}
 
-	void RigidBodyComponent::setLayers(unsigned int layers)
+	void RigidBodyComponent::setLayer(std::string name)
 	{
-		body->layers = layers;
+		unsigned int id = FikaServers::getPhysicsSolver().getLayerNameBit(name);
+		body->layers = id;
 	}
 
-	void RigidBodyComponent::setInteractiveLayers(unsigned int layers)
+	void RigidBodyComponent::addLayer(std::string name)
 	{
-		body->interactiveLayers = layers;
+		FikaServers::getPhysicsSolver().addBodyLayer(*body, name);
+	}
+
+	void RigidBodyComponent::removeLayer(std::string name)
+	{
+		FikaServers::getPhysicsSolver().removeBodyLayer(*body, name);
+	}
+
+	void RigidBodyComponent::addInteractiveLayer(std::string name)
+	{
+		FikaServers::getPhysicsSolver().addBodyInteractiveLayer(*body, name);
+	}
+
+	void RigidBodyComponent::removeInteractiveLayer(std::string name)
+	{
+		FikaServers::getPhysicsSolver().removeBodyInteractiveLayer(*body, name);
 	}
 
 	//-------------------------------------------------------
