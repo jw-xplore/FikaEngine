@@ -96,7 +96,7 @@ void MeleeComponent::executeActiveAttack(float dt)
 			if (rbCmp)
 			{
 				glm::vec3 dir = glm::normalize(attackDirection);
-				//rbCmp->getBody()->velocity = dir * activeAttack.knockback;
+				PhysicsSolver::applyForce(*rbCmp->getBody(), dir * activeAttack.knockback);
 			}
 		}
 

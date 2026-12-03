@@ -34,7 +34,11 @@ namespace FikaEngine
 		unsigned char interactiveLayers = 1; // Enables collisions with objects in matching layers
 		EBodyType type = EBodyType::Kinematic;
 		Transform transform;
-		glm::vec3 velocity = glm::vec3(0.0);
+
+		glm::vec3 velocity = glm::vec3(0.0f);
+		glm::vec3 acceleration = glm::vec3(0.0f);
+		float drag = 0;
+
 		EAxes freezeMovement = (EAxes)0;
 		EAxes freezeRotation = (EAxes)0; // TODO: Add rotation freeze into force calculation and collisions
 		ColliderShape* shape = nullptr;
@@ -43,10 +47,6 @@ namespace FikaEngine
 		Event<void(Body&)> onEnterEvent;
 		Event<void(Body&)> onExitEvent;
 	};
-
-	void applyForce(Body& body, const glm::vec3& force);
-	void bodyFreezeMovement(Body& body, bool x, bool y, bool z);
-	void bodyFreezeRotation(Body& body, bool x, bool y, bool z);
 
 	class PhysicsSolver
 	{
@@ -62,6 +62,8 @@ namespace FikaEngine
 		const char* const DEFAULT_TAG = "Default";
 		const char* const DEFAULT_LAYER = "Default";
 		const char* const PLAYER_LAYER = "Player";
+
+		void applyBodyForces(Body& body, float dt);
 
 	public:
 		PhysicsSolver();
@@ -91,5 +93,9 @@ namespace FikaEngine
 		void removeBodyLayer(Body& body, std::string name);
 		void addBodyInteractiveLayer(Body& body, std::string name);
 		void removeBodyInteractiveLayer(Body& body, std::string name);
+
+		static void applyForce(Body& body, const glm::vec3& force);
+		static void bodyFreezeMovement(Body& body, bool x, bool y, bool z);
+		static void bodyFreezeRotation(Body& body, bool x, bool y, bool z);
 	};
 } // namespace FikaEngine

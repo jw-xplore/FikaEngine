@@ -68,8 +68,8 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
     meleeCmp->setAttackCollisionLayer(LAYER_ENEMY);
 
-    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.25f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.3f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.25f, 2.0f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.3f, 5.0f));
 
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
     float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
@@ -159,8 +159,8 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
     meleeCmp->setAttackCollisionLayer(LAYER_PLAYER);
 
-    meleeCmp->getAttacks().push_back(MeleeAttack(5, 2.0f, 0.75f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.75f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(5, 2.0f, 0.75f, 2.0f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.75f, 5.0f));
 
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
     float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
@@ -180,7 +180,8 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     HealthComponent* healthCmp = dynamic_cast<HealthComponent*>(ecsManager.addComponent(entity, HealthComponent::componentId));
 
     // Enemy
-    ecsManager.addComponent(entity, EnemyComponent::componentId);
+    EnemyComponent* enemyCmp = dynamic_cast<EnemyComponent*>(ecsManager.addComponent(entity, EnemyComponent::componentId));
+    enemyCmp->getCharacter().setSpeed(6);
 
     return *entity;
 }

@@ -21,7 +21,7 @@ void Character::onDeath(Entity& entity)
     FikaServers::getECSManager().removeEntity(entity);
 }
 
-void Character::move(float dt, glm::vec3 velocity)
+void Character::move(float dt, glm::vec3 direction)
 {
     // Dashing
     if (dashTimer > 0.0f)
@@ -31,11 +31,36 @@ void Character::move(float dt, glm::vec3 velocity)
         return;
     }
 
+    if (direction == glm::vec3(0.0f))
+    {
+        if (body->velocity == glm::vec3(0.0f))
+        {
+            return;
+        }
+
+        glm::vec3 prevDir = glm::normalize(body->velocity);
+        body->velocity -= prevDir * decceleration * dt;
+        if (glm::dot(body->velocity, prevDir) < 1)
+        {
+            body->velocity = glm::vec3(0.0f);
+        }
+
+        return;
+    }
+
+    direction = glm::normalize(direction);
+
     // Movement
-    body->velocity = velocity;
+    body->velocity += direction * acceleration * dt;
+
+    if (glm::length(body->velocity) > speed)
+    {
+        body->velocity = direction * speed;
+    }
 
     // Direction
-    float right = velocity.x;
+    float right = direction.x;
+    lastDirection = direction;
 
     if (right > 0.0f)
     {
@@ -66,4 +91,9 @@ void Character::dash(glm::vec3 direction)
 {
     dashDirection = direction;
     dashTimer = maxDashTime;
+}
+
+void Character::applyForce(glm::vec3 force)
+{
+    PhysicsSolver::applyForce(*body, force);
 }

@@ -4,33 +4,12 @@
 
 namespace FikaEngine
 {
-	void applyForce(Body& body, const glm::vec3& force)
+	void PhysicsSolver::applyForce(Body& body, const glm::vec3& force)
 	{
-		float x = force.x;
-		float y = force.y;
-		float z = force.z;
-
-		// Ignore freezed axes
-		EAxes xTest = (EAxes)(EAxes::X & body.freezeMovement);
-		EAxes yTest = (EAxes)(EAxes::Y & body.freezeMovement);
-		EAxes zTest = (EAxes)(EAxes::Z & body.freezeMovement);
-
-		if (xTest == EAxes::X)
-			x = 0;
-
-		if (yTest == EAxes::Y)
-			y = 0;
-
-		if (zTest == EAxes::Z)
-			z = 0;
-
-		glm::vec3 newForce = glm::vec3(x, y, z);
-
-		//body.transform = glm::translate(body.transform, newForce);
-		body.transform.translate(newForce);
+		body.velocity += force;
 	}
 
-	void bodyFreezeMovement(Body& body, bool x, bool y, bool z)
+	void PhysicsSolver::bodyFreezeMovement(Body& body, bool x, bool y, bool z)
 	{
 		body.freezeMovement = (EAxes)0;
 
@@ -42,7 +21,7 @@ namespace FikaEngine
 			body.freezeMovement = (EAxes)(body.freezeMovement | EAxes::Z);
 	}
 
-	void bodyFreezeRotation(Body& body, bool x, bool y, bool z)
+	void PhysicsSolver::bodyFreezeRotation(Body& body, bool x, bool y, bool z)
 	{
 		body.freezeRotation = (EAxes)0;
 
@@ -88,7 +67,7 @@ namespace FikaEngine
 		for (size_t i = 0; i < bodies.getUsedAmount(); i++)
 		{
 			Body& body = bodies[i];
-			applyForce(body, body.velocity * dt);
+			applyBodyForces(body, dt);
 		}
 
 		// Collider calculations
@@ -107,6 +86,37 @@ namespace FikaEngine
 		collisionsSolver.setupOngoinContacts(bodies.getUsedAmount());
 
 		return bodies[id - 1];
+	}
+
+	void PhysicsSolver::applyBodyForces(Body& body, float dt)
+	{
+		glm::vec3& force = body.velocity;
+
+		// Add velocity
+		force += body.acceleration;
+
+		float x = force.x;
+		float y = force.y;
+		float z = force.z;
+
+		// Ignore freezed axes
+		EAxes xTest = (EAxes)(EAxes::X & body.freezeMovement);
+		EAxes yTest = (EAxes)(EAxes::Y & body.freezeMovement);
+		EAxes zTest = (EAxes)(EAxes::Z & body.freezeMovement);
+
+		if (xTest == EAxes::X)
+			x = 0;
+
+		if (yTest == EAxes::Y)
+			y = 0;
+
+		if (zTest == EAxes::Z)
+			z = 0;
+
+		glm::vec3 newForce = glm::vec3(x, y, z);
+
+		//body.transform = glm::translate(body.transform, newForce);
+		body.transform.translate(newForce * dt);
 	}
 
 	void PhysicsSolver::removeBody(Body& body)

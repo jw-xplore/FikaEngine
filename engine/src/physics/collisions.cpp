@@ -239,22 +239,22 @@ namespace FikaEngine
 		{
 			// First kinematic
 			if (PhysicsSolver::canCheckCollision(bodyB, bodyA))
-				applyForce(bodyA, reaction);
+				PhysicsSolver::applyForce(bodyA, reaction);
 		}
 		else if (bodyA.type == EBodyType::Static && bodyB.type == EBodyType::Kinematic)
 		{
 			// Second kinematic
 			if (PhysicsSolver::canCheckCollision(bodyA, bodyB))
-				applyForce(bodyB, -reaction);
+				PhysicsSolver::applyForce(bodyB, -reaction);
 		}
 		else if (bodyA.type == EBodyType::Kinematic && bodyB.type == EBodyType::Kinematic)
 		{
 			// Both kinematic
 			if (PhysicsSolver::canCheckCollision(bodyB, bodyA))
-				applyForce(bodyA, reaction * 0.5f);
+				PhysicsSolver::applyForce(bodyA, reaction * 0.5f);
 
 			if (PhysicsSolver::canCheckCollision(bodyA, bodyB))
-				applyForce(bodyB, -reaction * 0.5f);
+				PhysicsSolver::applyForce(bodyB, -reaction * 0.5f);
 		}
 
 		// Callbacks - On enter

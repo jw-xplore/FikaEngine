@@ -47,7 +47,7 @@ void componentsInit()
     Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
 
     Entity& enemy = contentManager.createEnemy(glm::vec3(4, 0, 0));
-    //Entity& enemy1 = contentManager.createEnemy(glm::vec3(-4, 0, 0));
+    Entity& enemy1 = contentManager.createEnemy(glm::vec3(-4, 0, 0));
 
     // Stress test
     stressTest(0);
