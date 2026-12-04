@@ -11,6 +11,7 @@ struct MeleeAttack
 	int damage = 10;
 	float distance = 2.0f;
 	float knockback = 0.0f;
+	float stunTime = 0.0f;
 
 	float attackDelay = 0.25f;
 	float attackCheckTime = 0.1f; // Attack collision will be done in this window
@@ -20,7 +21,8 @@ struct MeleeAttack
 	float getTotalTime() { return attackDelay + attackCheckTime + postAttackDelay; }
 
 	MeleeAttack() {}
-	MeleeAttack(int damage, float distance, float attackDelay, float knockback = 0.0f): damage(damage), distance(distance), attackDelay(attackDelay), knockback(knockback) {}
+	MeleeAttack(int damage, float distance, float attackDelay, float knockback = 0.0f, float stunTime = 0.0f):
+		damage(damage), distance(distance), attackDelay(attackDelay), knockback(knockback), stunTime(stunTime) {}
 };
 
 enum EMeleeAttackState
@@ -66,6 +68,7 @@ public:
 
 	bool canHit();
 	void startAttack(int attackId);
+	void cancelCurrentAttack();
 	EMeleeAttackState getAttackState() { return attackState; }
 	void setDirection(const glm::vec3& direction) { attackDirection = direction; }
 	bool isAttacking() { return currentAttack > -1; }

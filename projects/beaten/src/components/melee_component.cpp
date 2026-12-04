@@ -4,6 +4,8 @@
 #include "core/ecs/entity.h"
 
 #include "health_component.h"
+#include "player_component.h"
+#include "enemy_component.h"
 
 const unsigned int MeleeComponent::componentId;
 
@@ -92,11 +94,18 @@ void MeleeComponent::executeActiveAttack(float dt)
 			}
 
 			// Knockback
-			RigidBodyComponent* rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, RigidBodyComponent::componentId));
-			if (rbCmp)
+			glm::vec3 dir = glm::normalize(attackDirection);
+
+			PlayerComponent* playerCmp = static_cast<PlayerComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, PlayerComponent::componentId));
+			if (playerCmp)
 			{
-				glm::vec3 dir = glm::normalize(attackDirection);
-				PhysicsSolver::applyForce(*rbCmp->getBody(), dir * activeAttack.knockback);
+				playerCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
+			}
+
+			EnemyComponent* enemyCmp = static_cast<EnemyComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, EnemyComponent::componentId));
+			if (enemyCmp)
+			{
+				enemyCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
 			}
 		}
 
@@ -141,6 +150,14 @@ void MeleeComponent::startAttack(int attackId)
 	currentAttack = attackId;
 	hitCheckDone = false;
 	attackTimer = 0.0f;
+}
+
+void MeleeComponent::cancelCurrentAttack()
+{
+	currentAttack = -1;
+	hitCheckDone = false;
+	attackTimer = 0.0f;
+	attackState = EMeleeAttackState::None;
 }
 
 int MeleeComponent::getNextAttack()

@@ -48,6 +48,8 @@ void componentsInit()
 
     Entity& enemy = contentManager.createEnemy(glm::vec3(4, 0, 0));
     Entity& enemy1 = contentManager.createEnemy(glm::vec3(-4, 0, 0));
+    contentManager.createEnemy(glm::vec3(-6, 0, 0));
+    contentManager.createEnemy(glm::vec3(5, 0, 0));
 
     // Stress test
     stressTest(0);

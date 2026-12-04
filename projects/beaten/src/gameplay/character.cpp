@@ -23,6 +23,15 @@ void Character::onDeath(Entity& entity)
 
 void Character::move(float dt, glm::vec3 direction)
 {
+    // Stunned
+    if (stunTimer > 0.0f)
+    {
+        stunTimer -= dt;
+        dashTimer = 0.0f;
+        meleeCmp->cancelCurrentAttack();
+        return;
+    }
+
     // Dashing
     if (dashTimer > 0.0f)
     {
@@ -31,6 +40,7 @@ void Character::move(float dt, glm::vec3 direction)
         return;
     }
 
+    // Slowdown
     if (direction == glm::vec3(0.0f))
     {
         if (body->velocity == glm::vec3(0.0f))
@@ -76,6 +86,13 @@ void Character::move(float dt, glm::vec3 direction)
 
 void Character::attack()
 {
+    // Stunned
+    if (stunTimer > 0.0f)
+    {
+        meleeCmp->cancelCurrentAttack();
+        return;
+    }
+
     // Start next attack
     int attackId = meleeCmp->getNextAttack();
     meleeCmp->startAttack(attackId);
@@ -89,11 +106,18 @@ void Character::applyDamage(int damage)
 
 void Character::dash(glm::vec3 direction)
 {
+    // Stunned
+    if (stunTimer > 0.0f)
+    {
+        return;
+    }
+
     dashDirection = direction;
     dashTimer = maxDashTime;
 }
 
-void Character::applyForce(glm::vec3 force)
+void Character::tossAway(glm::vec3 force, float stunTime)
 {
+    stunTimer = stunTime;
     PhysicsSolver::applyForce(*body, force);
 }

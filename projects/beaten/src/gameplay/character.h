@@ -11,15 +11,17 @@ private:
 	Body* body = nullptr;
 	RigidBodyComponent* rbCmp = nullptr;
 	float speed = 10.0f;
-	float acceleration = 30.0f;
-	float decceleration = 50.0f;
+	float acceleration = 50.0f;
+	float decceleration = 60.0f;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
 	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
 	
-	float dashSpeed = 30.0f;
+	float dashSpeed = 20.0f;
 	float maxDashTime = 0.15f;
 	glm::vec3 dashDirection = glm::vec3(0.0f);
 	float dashTimer = 0.0f;
+
+	float stunTimer = 0.0f;
 
 	// Components
 	MeshComponent* meshCmp = nullptr;
@@ -40,7 +42,7 @@ public:
 	void attack();
 	void applyDamage(int damage);
 	void dash(glm::vec3 direction);
-	void applyForce(glm::vec3 force);
+	void tossAway(glm::vec3 force, float stunTime = 0.0f);
 
 	bool isDashing() { return dashTimer > 0.0f; }
 	bool canDash();

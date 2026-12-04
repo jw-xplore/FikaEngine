@@ -49,6 +49,8 @@ public:
 	void attack(float dt);
 	void animationHandling(float dt);
 	void hudUpdate(float dt);
+
+	Character& getCharacter() { return character; }
 };
 
 //-------------------------------------------------------
