@@ -29,6 +29,8 @@ void Character::move(float dt, glm::vec3 direction)
         stunTimer -= dt;
         dashTimer = 0.0f;
         meleeCmp->cancelCurrentAttack();
+
+        slowdown(dt);
         return;
     }
 
@@ -43,18 +45,7 @@ void Character::move(float dt, glm::vec3 direction)
     // Slowdown
     if (direction == glm::vec3(0.0f))
     {
-        if (body->velocity == glm::vec3(0.0f))
-        {
-            return;
-        }
-
-        glm::vec3 prevDir = glm::normalize(body->velocity);
-        body->velocity -= prevDir * decceleration * dt;
-        if (glm::dot(body->velocity, prevDir) < 1)
-        {
-            body->velocity = glm::vec3(0.0f);
-        }
-
+        slowdown(dt);
         return;
     }
 
@@ -120,4 +111,19 @@ void Character::tossAway(glm::vec3 force, float stunTime)
 {
     stunTimer = stunTime;
     PhysicsSolver::applyForce(*body, force);
+}
+
+void Character::slowdown(float dt)
+{
+    if (body->velocity == glm::vec3(0.0f))
+    {
+        return;
+    }
+
+    glm::vec3 prevDir = glm::normalize(body->velocity);
+    body->velocity -= prevDir * decceleration * dt;
+    if (glm::dot(body->velocity, prevDir) < 1)
+    {
+        body->velocity = glm::vec3(0.0f);
+    }
 }

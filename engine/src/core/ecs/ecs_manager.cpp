@@ -68,7 +68,7 @@ namespace FikaEngine
 
 		entityComponets.erase(entity.getId());
 		entities.remove(&entity);
-	}
+  	}
 
 	ECSComponent* ECSManager::addComponent(Entity* entity, unsigned int componentId)
 	{

@@ -19,6 +19,7 @@ private:
 	int hp = 100;
 	int maxHp = 100;
 	bool ignoreDamage = false;
+	bool isDying = false;
 
 public:
 	HealthComponent() {}

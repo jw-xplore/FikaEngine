@@ -114,6 +114,7 @@ namespace FikaEngine
 
 		// Queries
 		bool raycast(Contact& outContact, glm::vec3 start, glm::vec3 direction, float lenght, int interactiveLayers = 1);
+		bool raycastMultiple(std::vector<Contact>& outContacts, glm::vec3 start, glm::vec3 direction, float lenght, int interactiveLayers = 1);
 
 		// Collisions
 		// Sphere

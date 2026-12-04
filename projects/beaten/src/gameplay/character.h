@@ -43,6 +43,7 @@ public:
 	void applyDamage(int damage);
 	void dash(glm::vec3 direction);
 	void tossAway(glm::vec3 force, float stunTime = 0.0f);
+	void slowdown(float dt);
 
 	bool isDashing() { return dashTimer > 0.0f; }
 	bool canDash();

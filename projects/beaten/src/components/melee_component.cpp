@@ -71,41 +71,44 @@ void MeleeComponent::executeActiveAttack(float dt)
 		glm::vec3 start = transform->getLocalPosition();
 		float distance = activeAttack.distance;
 		
-		Contact hit;
-		bool hitFound = FikaServers::getPhysicsSolver().getCollisionSolver().raycast(hit, start, attackDirection, distance, attackCollisionLayers);
+		std::vector<Contact> hits;
+		bool hitFound = FikaServers::getPhysicsSolver().getCollisionSolver().raycastMultiple(hits, start, attackDirection, distance, attackCollisionLayers);
 		FikaServers::getMainRenderer().addLine(Line(start, start + attackDirection * distance, glm::vec3(0.9, 0.8, 0.4)));
 
 		if (hitFound)
 		{
-			// Deal damage
-			Entity* hitEntity = FikaServers::getPhysicsSolver().getBodyEntity(*hit.body);
-			if (!hitEntity)
+			for (Contact& hit : hits)
 			{
-				hitCheckDone = true;
-				return;
-			}
+				// Deal damage
+				Entity* hitEntity = FikaServers::getPhysicsSolver().getBodyEntity(*hit.body);
+				if (!hitEntity)
+				{
+					hitCheckDone = true;
+					return;
+				}
 
-			// Damage
-			HealthComponent* healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, HealthComponent::componentId));
+				// Damage
+				HealthComponent* healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, HealthComponent::componentId));
 
-			if (healthCmp)
-			{
-				healthCmp->dealDamage(activeAttack.damage);
-			}
+				if (healthCmp)
+				{
+					healthCmp->dealDamage(activeAttack.damage);
+				}
 
-			// Knockback
-			glm::vec3 dir = glm::normalize(attackDirection);
+				// Knockback
+				glm::vec3 dir = glm::normalize(attackDirection);
 
-			PlayerComponent* playerCmp = static_cast<PlayerComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, PlayerComponent::componentId));
-			if (playerCmp)
-			{
-				playerCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
-			}
+				PlayerComponent* playerCmp = static_cast<PlayerComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, PlayerComponent::componentId));
+				if (playerCmp)
+				{
+					playerCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
+				}
 
-			EnemyComponent* enemyCmp = static_cast<EnemyComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, EnemyComponent::componentId));
-			if (enemyCmp)
-			{
-				enemyCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
+				EnemyComponent* enemyCmp = static_cast<EnemyComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, EnemyComponent::componentId));
+				if (enemyCmp)
+				{
+					enemyCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
+				}
 			}
 		}
 

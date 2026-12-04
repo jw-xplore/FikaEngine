@@ -69,10 +69,12 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
     meleeCmp->setAttackCollisionLayer(LAYER_ENEMY);
 
     meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 10.0f, 0.5f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 20.0f, 0.5f));
 
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
-    float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
+    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime();
 
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));

@@ -136,13 +136,13 @@ void PlayerComponent::attack(float dt)
 void PlayerComponent::animationHandling(float dt)
 {
     // Attack
-    if (meleeCmp->getCurrentAttack() == 0)
+    if (meleeCmp->getCurrentAttack() >= 0 && meleeCmp->getCurrentAttack() < 3)
     {
         spritesheetCmp->selectAnimation("attack");
         spritesheetCmp->setAnimationLooping(false);
         return;
     }
-    else if (meleeCmp->getCurrentAttack() == 1)
+    else if (meleeCmp->getCurrentAttack() == 3)
     {
         spritesheetCmp->selectAnimation("attack1");
         spritesheetCmp->setAnimationLooping(false);

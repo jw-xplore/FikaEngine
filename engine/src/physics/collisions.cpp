@@ -370,6 +370,64 @@ namespace FikaEngine
 		return false;
 	}
 
+	bool CollisionSolver::raycastMultiple(std::vector<Contact>& outContacts, glm::vec3 start, glm::vec3 direction, float lenght, int interactiveLayers)
+	{
+		int contactsSize = outContacts.size();
+		Ray ray = Ray(start, direction, lenght);
+		ray.interactiveLayers = interactiveLayers;
+
+		// Sphere checks
+		for (size_t a = 0; a < sphereColliders.getUsedAmount(); a++)
+		{
+			Sphere& sphere = sphereColliders[a];
+
+			if ((ray.interactiveLayers & sphere.body->layers) == 0)
+				continue;
+
+			Contact out;
+
+			if (overlapRaySphere(ray, sphere, &out))
+			{
+				outContacts.push_back(out);
+			}
+		}
+
+		// Boxes
+		for (size_t a = 0; a < boxColliders.getUsedAmount(); a++)
+		{
+			Box& box = boxColliders[a];
+
+			if ((ray.interactiveLayers & box.body->layers) == 0)
+				continue;
+
+			Contact out;
+
+			if (overlapRayBox(ray, box, &out))
+			{
+				outContacts.push_back(out);
+			}
+		}
+
+		// Capsule
+		for (size_t a = 0; a < capsuleColliders.getUsedAmount(); a++)
+		{
+			Capsule& capsule = capsuleColliders[a];
+
+			if ((ray.interactiveLayers & capsule.body->layers) == 0)
+				continue;
+
+			Contact out;
+
+			if (overlapRayCapsule(ray, capsule, &out))
+			{
+				outContacts.push_back(out);
+			}
+		}
+
+		// True if any hit found
+		return outContacts.size() > contactsSize;
+	}
+
 	bool CollisionSolver::overlapSphereSphere(const Sphere& colA, const Sphere& colB, Contact* out)
 	{
 		glm::vec3 posA = colA.body->transform.getLocalPosition();

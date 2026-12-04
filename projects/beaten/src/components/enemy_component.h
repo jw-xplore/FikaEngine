@@ -45,7 +45,6 @@ public:
 	void movement(float dt);
 	void attack(float dt);
 	void animationHandling(float dt);
-	void onDeath(Entity& entity);
 
 	Character& getCharacter() { return character; }
 };

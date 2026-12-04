@@ -16,7 +16,6 @@ void EnemyComponent::start()
 	rigidbodyCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
 	meleeCmp = static_cast<MeleeComponent*>(FikaServers::getECSManager().findComponent(*owner, MeleeComponent::componentId));
 	healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*owner, HealthComponent::componentId));
-	healthCmp->onDeath.addListener([this](Entity& entity) { onDeath(entity); });
 
 	character.init(*owner);
 
@@ -120,11 +119,6 @@ void EnemyComponent::animationHandling(float dt)
 		spritesheetCmp->selectAnimation("idle");
 		spritesheetCmp->setAnimationLooping(true);
 	}
-}
-
-void EnemyComponent::onDeath(Entity& entity)
-{
-	FikaServers::getECSManager().removeEntity(entity);
 }
 
 //-------------------------------------------------------
