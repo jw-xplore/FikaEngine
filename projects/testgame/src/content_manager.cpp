@@ -51,7 +51,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
     //rb->setSphereCollider(1);
     rb->setCapsuleCollider(0.5, 2);
     rb->getTransform()->setPosition(position);
-    rb->setLayers(2);
+    //rb->setLayers(2);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager->addComponent(entity, MeshComponent::componentId));
@@ -85,7 +85,7 @@ Entity& ContentManager::createWall(glm::vec3 position, bool solid)
     if (!solid)
         rb->setType(EBodyType::Kinematic);
     rb->getTransform()->setPosition(position);
-    rb->setInteractiveLayers(3);
+    //rb->setInteractiveLayers(3);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager->addComponent(entity, MeshComponent::componentId));

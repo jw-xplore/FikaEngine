@@ -1,0 +1,60 @@
+#pragma once
+#include "core/ecs/component.h"
+#include "core/ecs/component_updater.h"
+#include "core/pool_allocator.h"
+
+using namespace FikaEngine;
+
+//-------------------------------------------------------
+// Component
+//-------------------------------------------------------
+
+struct ArenaWave
+{
+	int spawnCount = 1;
+	glm::vec2 size = glm::vec2(10, 4);
+};
+
+/**
+ * @brief
+ */
+class ArenaComponent : public ECSComponent
+{
+private:
+	std::vector<ArenaWave> waves;
+
+public:
+	ArenaComponent() {}
+	static const unsigned int componentId = 31612; // Do not change id
+	unsigned int getComponentId() const override { return componentId; }
+	void start() override;
+	void update(float dt) override;
+	void onRemove() override;
+	nlohmann::json serialize() override;
+	void deserialize(nlohmann::json js) override;
+};
+
+//-------------------------------------------------------
+// System
+//-------------------------------------------------------
+
+/**
+ * @brief Holds pool of ArenaComponent and run updates on them through ECS manager
+ */
+class ArenaComponentUpdater : public ComponentUpdater
+{
+private:
+	PoolAllocator<ArenaComponent> components;
+
+public:
+	ArenaComponentUpdater();
+
+	/**
+	 * @brief Call once at start to enable ArenaComponent pool update.
+	 * Order of init call reflects in which order will updaters be processed.
+	 */
+	static void init(size_t poolSize);
+	void update(float dt) override;
+	ECSComponent* addComponent() override;
+	void removeComponent(ECSComponent& component) override;
+};
