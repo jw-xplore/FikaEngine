@@ -8,6 +8,7 @@
 #include "components/rigidbody_component.h"
 #include <fstream>
 #include "core/game_resource_manager.h"
+#include "core/fika_servers.h"
 
 namespace FikaEngine
 {
@@ -230,6 +231,26 @@ namespace FikaEngine
 
 		file << std::setw(4) << entitiesJson;
 		file.close();
+
+
+#ifndef NDEBUG
+		// Create copy inside source folder
+		nlohmann::json sourceEntitiesJson = serializeEntities();
+
+		ProjectMetaData& metaData = FikaServers::getGameResourceManager().getProjectMetaData();
+		std::string sourceFilePath = metaData.sourcePath + "/" + filePath;
+
+		std::ofstream sourcefile(sourceFilePath);
+
+		if (!sourcefile.is_open())
+		{
+			std::cout << "Can't save entities as (source) levels folder/file is not found \n";
+			return false;
+		}
+
+		sourcefile << std::setw(4) << sourceEntitiesJson;
+		sourcefile.close();
+#endif
 
 		return true;
 	}

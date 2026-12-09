@@ -41,6 +41,6 @@ namespace FikaEngine
 		std::vector<Prefab*> getLoadedPrefabsList();
 		void loadFolderPrefabs(const char* path);
 
-		ProjectMetaData getProjectMetaData() { return projectMetaData; }
+		ProjectMetaData& getProjectMetaData() { return projectMetaData; }
 	};
 } // namespace FikaEngine

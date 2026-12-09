@@ -19,7 +19,10 @@ namespace FikaEngine
 	void GameResourceManager::init()
 	{
 		ecsManager = &FikaServers::getECSManager();
-		//loadProject(projectMetaData);
+
+#ifndef NDEBUG
+		loadProject(projectMetaData);
+#endif
 	}
 
 	bool GameResourceManager::loadProject(ProjectMetaData& metaData)

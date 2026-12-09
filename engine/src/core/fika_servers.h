@@ -34,6 +34,8 @@ namespace FikaEngine
 		GameManager gameManager;
 		LevelManager levelManager;
 
+		float deltaTime = 0.0f;
+
 	public:
 		FikaServers();
 		~FikaServers();
@@ -57,5 +59,8 @@ namespace FikaEngine
 		static DebugConsole& getDebugConsole()					{ return FikaServers::getInstance()->debugConsole; }
 		static GameManager& getGameManager()					{ return FikaServers::getInstance()->gameManager; }
 		static LevelManager& getLevelManager()					{ return FikaServers::getInstance()->levelManager; }
+
+		static void setDeltaTime(float dt)						{ FikaServers::getInstance()->deltaTime = dt; }
+		static float getDeltaTime()								{ return FikaServers::getInstance()->deltaTime; }
 	};
 } // namespace FikaEngine

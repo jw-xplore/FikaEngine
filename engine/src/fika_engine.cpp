@@ -141,6 +141,8 @@ namespace FikaEngine
             deltaTime = dt;
             lastTime = now;
 
+            FikaServers::setDeltaTime(dt);
+
             // V-Sync
             glfwSwapInterval(enableVSync);
 
