@@ -47,6 +47,7 @@ namespace FikaEngine
 		nlohmann::json serializeEntities();
 		nlohmann::json serializeEditorEntities();
 		void overrideJsonEntityTransform(nlohmann::json& jsonEntity, glm::mat4& transform);
-		void loadEntities(const char* filePath);
+		bool saveEntities(const char* filePath);
+		bool loadEntities(const char* filePath);
 	};
 } // namespace FikaEngine

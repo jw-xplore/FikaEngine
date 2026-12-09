@@ -43,13 +43,28 @@ void componentsInit()
 
     contentManager.init();
 
-    Entity& player = contentManager.createPlayer(glm::vec3(0, 0, 0));
-    Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
+    bool load = false; 
 
+    if (!load)
+    {
+        Entity& player = contentManager.createPlayer(glm::vec3(0, 0, 0));
+        Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
+
+        FikaServers::getECSManager().saveEntities("assets/levels/oneCreateLevel.json");
+    }
+    else
+    {
+        //FikaServers::getECSManager().loadEntities("assets/levels/oneCreateLevel.json");
+        FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", nullptr);
+        FikaServers::getLevelManager().loadLevel("test");
+    }
+
+    /*
     Entity& enemy = contentManager.createEnemy(glm::vec3(4, 0, 0));
     Entity& enemy1 = contentManager.createEnemy(glm::vec3(-4, 0, 0));
     contentManager.createEnemy(glm::vec3(-6, 0, 0));
     //contentManager.createEnemy(glm::vec3(5, 0, 0));
+    */
 
     // Stress test
     stressTest(0);

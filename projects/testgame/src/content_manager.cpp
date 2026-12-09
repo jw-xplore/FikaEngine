@@ -20,8 +20,8 @@ void ContentManager::init()
     ecsManager = &FikaServers::getECSManager();
 
     // Setup resources
-    cubeMesh = &gResourceManager->getMesh("cube");
-    basicShader = &gResourceManager->getShader("basic");
+    cubeMesh = gResourceManager->getMesh("cube");
+    basicShader = gResourceManager->getShader("basic");
 
     customMesh = gResourceManager->reserveMesh("custom1");
     MeshBuilder().loadMesh("assets/models/Sheep.obj").build(*customMesh);
@@ -40,9 +40,9 @@ void ContentManager::init()
 Entity& ContentManager::createPlayer(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-    MeshResource& customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
+    MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
     TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/charidle.png", "char");
-    ShaderResource& basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+    ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
     Entity* entity = FikaServers::getECSManager().addEntity("player");
 
@@ -55,7 +55,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager->addComponent(entity, MeshComponent::componentId));
-    meshCmp->setup(customMesh, basicShader, customTexture);
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
     meshCmp->setTexture(*customTexture);
 
     // Sprite sheet
@@ -72,9 +72,9 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 Entity& ContentManager::createWall(glm::vec3 position, bool solid)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-    MeshResource& customMesh = gResourceManager.getMesh("crate");
-    TextureResource& customTexture = gResourceManager.getTexture("crate");
-    ShaderResource& basicShader = gResourceManager.getShader("basic");
+    MeshResource* customMesh = gResourceManager.getMesh("crate");
+    TextureResource* customTexture = gResourceManager.getTexture("crate");
+    ShaderResource* basicShader = gResourceManager.getShader("basic");
 
     Entity* entity = FikaServers::getECSManager().addEntity("wall");
 
@@ -89,8 +89,7 @@ Entity& ContentManager::createWall(glm::vec3 position, bool solid)
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager->addComponent(entity, MeshComponent::componentId));
-    meshCmp->setup(customMesh, basicShader, &customTexture);
-    meshCmp->setTexture(customTexture);
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
 
     return *entity;
 }

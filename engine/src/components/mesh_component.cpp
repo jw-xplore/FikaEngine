@@ -80,15 +80,45 @@ namespace FikaEngine
 
 	void MeshComponent::deserialize(nlohmann::json js)
 	{
-		std::string meshStr = js["meshTag"];
-		MeshResource& mesh = FikaServers::getGPUResourceManager().getMesh(meshStr);
-		std::string texStr = js["textureTag"];
-		TextureResource& texture = FikaServers::getGPUResourceManager().getTexture(texStr);
-		std::string shaderStr = js["shaderTag"];
-		ShaderResource& shader = FikaServers::getGPUResourceManager().getShader(shaderStr);
+		GPUResourceManager& gpuResMngr = FikaServers::getGPUResourceManager();
 
-		setup(mesh, shader, &texture);
-		setTexture(texture);
+		// Mesh
+		std::string meshTag = js["meshTag"];
+		MeshResource* mesh = gpuResMngr.getMesh(meshTag);
+
+		if (!mesh)
+		{
+			std::string meshPath = js["meshPath"];
+			gpuResMngr.loadMesh(meshPath.c_str(), meshTag.c_str());
+			mesh = gpuResMngr.getMesh(meshTag);
+		}
+
+		// Texture
+		std::string texTag = js["textureTag"];
+		TextureResource* texture = gpuResMngr.getTexture(texTag);
+
+		if (!texture)
+		{
+			std::string textPath = js["texturePath"];
+			gpuResMngr.loadTexture(textPath.c_str(), texTag.c_str());
+			texture = gpuResMngr.getTexture(texTag);
+		}
+
+		// Shader
+		std::string shaderTag = js["shaderTag"];
+		ShaderResource* shader = gpuResMngr.getShader(shaderTag);
+
+		/*
+		if (!shader)
+		{
+			std::string shaderVPath = js["shaderVPath"];
+			std::string shaderFPath = js["shaderFPath"];
+			// TODO: Shader load
+		}
+		*/
+
+		setup(*mesh, *shader, texture);
+		//setTexture(texture);
 	}
 
 	void MeshComponent::setup(MeshResource& meshRes, ShaderResource& shader, TextureResource* texture)

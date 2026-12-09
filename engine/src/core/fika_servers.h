@@ -11,6 +11,7 @@
 #include "audio/audio_manager.h"
 #include "dev/debug_console.h"
 #include "core/game_manager.h"
+#include "core/level_manager.h"
 
 namespace FikaEngine
 {
@@ -31,6 +32,7 @@ namespace FikaEngine
 		AudioManager audioManager;
 		DebugConsole debugConsole;
 		GameManager gameManager;
+		LevelManager levelManager;
 
 	public:
 		FikaServers();
@@ -54,5 +56,6 @@ namespace FikaEngine
 		static AudioManager& getAudioManager()					{ return FikaServers::getInstance()->audioManager; }
 		static DebugConsole& getDebugConsole()					{ return FikaServers::getInstance()->debugConsole; }
 		static GameManager& getGameManager()					{ return FikaServers::getInstance()->gameManager; }
+		static LevelManager& getLevelManager()					{ return FikaServers::getInstance()->levelManager; }
 	};
 } // namespace FikaEngine

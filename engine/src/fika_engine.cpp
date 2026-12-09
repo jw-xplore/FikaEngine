@@ -169,6 +169,7 @@ namespace FikaEngine
             FikaServers::getPhysicsSolver().update(dt);
             FikaServers::getMainRenderer().render(mainCamera->getViewProjection());
             FikaServers::getAudioManager().update(dt);
+            FikaServers::getLevelManager().updateCurrentLevel(dt);
 
             // Debug
 #if SHOW_DEBUG_MESHES == 1

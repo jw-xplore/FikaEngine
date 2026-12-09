@@ -34,7 +34,7 @@ namespace FikaEngine
 		ShaderResource shader = ShaderResource(lineShaderVert, lineShaderFrag);
 		int shaderID = gResMngr.storeShader("Line", shader);
 
-		linesData.shader = &gResMngr.getShader(shaderID);
+		linesData.shader = gResMngr.getShader(shaderID);
 
 		// Setup lines buffer
 		linesData.vertices.reserve(linesData.lines.getSize() * 2);

@@ -2,6 +2,7 @@
 #include "core/ecs/component.h"
 #include "core/ecs/component_updater.h"
 #include "core/pool_allocator.h"
+#include <fika_engine.h>
 
 using namespace FikaEngine;
 

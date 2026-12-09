@@ -169,12 +169,12 @@ namespace FikaEngine
 		int textureHandle(std::string name);
 		int shaderHandle(std::string name);
 
-		MeshResource& getMesh(int handle);
-		MeshResource& getMesh(std::string handle);
-		TextureResource& getTexture(int handle);
-		TextureResource& getTexture(std::string handle);
-		ShaderResource& getShader(int handle);
-		ShaderResource& getShader(std::string handle);
+		MeshResource* getMesh(int handle);
+		MeshResource* getMesh(std::string handle);
+		TextureResource* getTexture(int handle);
+		TextureResource* getTexture(std::string handle);
+		ShaderResource* getShader(int handle);
+		ShaderResource* getShader(std::string handle);
 
 		static std::string fileExtension(std::string path);
 

@@ -33,13 +33,17 @@ namespace FikaEngine
 	{
 		nlohmann::json js = nlohmann::json::object();
 		js["id"] = componentId;
+		js["rows"] = rows;
+		js["columns"] = columns;
 
 		return js;
 	}
 
 	void SpritesheetComponent::deserialize(nlohmann::json js)
 	{
-
+		int r = js["rows"];
+		int c  = js["columns"];
+		setupSheet(r, c);
 	}
 
 	void SpritesheetComponent::setupSheet(int rows, int columns)

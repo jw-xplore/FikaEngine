@@ -216,14 +216,32 @@ namespace FikaEngine
 		}
 	}
 
-	void ECSManager::loadEntities(const char* filePath)
+	bool ECSManager::saveEntities(const char* filePath)
+	{
+		nlohmann::json entitiesJson = serializeEntities();
+
+		std::ofstream file(filePath);
+
+		if (!file.is_open())
+		{
+			std::cout << "Can't save entities as levels folder/file is not found \n";
+			return false;
+		}
+
+		file << std::setw(4) << entitiesJson;
+		file.close();
+
+		return true;
+	}
+
+	bool ECSManager::loadEntities(const char* filePath)
 	{
 		// Read json
 		std::ifstream file(filePath);
 		if (!file.is_open())
 		{
 			std::cout << "Failed to load level \n";
-			return;
+			return false;
 		}
 
 		// Parse data
@@ -232,9 +250,13 @@ namespace FikaEngine
 
 		// Create entities
 		nlohmann::json jsonEntities = jsonRes["entities"];
+
 		for (auto& jsEnt : jsonEntities.items())
 		{
-			addEntityFromJson(jsEnt.value());
+			nlohmann::json value = jsEnt.value();
+			addEntityFromJson(value);
 		}
+
+		return true;
 	}
 } // namespace FikaEngine

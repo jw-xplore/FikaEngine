@@ -186,7 +186,7 @@ namespace FikaEditor
         editorCamera = EditorCamera(camera, window);
 
         GPUResourceManager& gResMgnr = FikaServers::getGPUResourceManager();
-        placingCube = FikaServers::getMainRenderer().addMeshInstance(&placingTransform, gResMgnr.getMesh("cube"), gResMgnr.getShader("basic"));
+        placingCube = FikaServers::getMainRenderer().addMeshInstance(&placingTransform, *gResMgnr.getMesh("cube"), *gResMgnr.getShader("basic"));
 
         //loadProject();
     }
@@ -432,7 +432,7 @@ namespace FikaEditor
     void Editor::placeObject(glm::vec3 position)
     {
         GPUResourceManager& gpuResourceManager = FikaServers::getGPUResourceManager();
-        ShaderResource& basicShader = gpuResourceManager.getShader("basic");
+        ShaderResource* basicShader = gpuResourceManager.getShader("basic");
         //MeshResource& customMesh = gResourceManager->getMesh("cube");
 
         Entity* entity = FikaServers::getECSManager().addEntity();
@@ -456,7 +456,7 @@ namespace FikaEditor
         if (meshPath != "")
         {
             meshPath = workingDirectory + meshPath;
-            meshRes = &gpuResourceManager.getMesh(meshPath);
+            meshRes = gpuResourceManager.getMesh(meshPath);
         }
         else
         {
@@ -465,7 +465,7 @@ namespace FikaEditor
 
             if (meshTag != "")
             {
-                meshRes = &gpuResourceManager.getMesh(meshTag);
+                meshRes = gpuResourceManager.getMesh(meshTag);
             }
         }
 
@@ -476,7 +476,7 @@ namespace FikaEditor
         if (texturePath != "")
         {
             texturePath = workingDirectory + texturePath;
-            textureRes = &gpuResourceManager.getTexture(texturePath);
+            textureRes = gpuResourceManager.getTexture(texturePath);
         }
         else
         {
@@ -485,13 +485,13 @@ namespace FikaEditor
 
             if (textureTag != "")
             {
-                textureRes = &gpuResourceManager.getTexture(textureTag);
+                textureRes = gpuResourceManager.getTexture(textureTag);
             }
         }
 
         // Create mesh component
         MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(FikaServers::getECSManager().addComponent(entity, MeshComponent::componentId));
-        meshCmp->setup(*meshRes, basicShader, nullptr);
+        meshCmp->setup(*meshRes, *basicShader, nullptr);
         meshCmp->setTexture(*textureRes);
     }
 

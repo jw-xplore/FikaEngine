@@ -388,37 +388,52 @@ namespace FikaEngine
 		return shaderHandles[name];
 	}
 
-	MeshResource& GPUResourceManager::getMesh(int handle)
+	MeshResource* GPUResourceManager::getMesh(int handle)
 	{
-		return meshes[handle];
+		return &meshes[handle];
 	}
 
-	MeshResource& GPUResourceManager::getMesh(std::string handle)
+	MeshResource* GPUResourceManager::getMesh(std::string handle)
 	{
 		int id = meshHandle(handle);
-		return meshes[id];
+		if (id == -1)
+		{
+			return nullptr;
+		}
+
+		return &meshes[id];
 	}
 
-	TextureResource& GPUResourceManager::getTexture(int handle)
+	TextureResource* GPUResourceManager::getTexture(int handle)
 	{
-		return textures[handle];
+		return &textures[handle];
 	}
 
-	TextureResource& GPUResourceManager::getTexture(std::string handle)
+	TextureResource* GPUResourceManager::getTexture(std::string handle)
 	{
 		int id = textureHandle(handle);
-		return textures[id];
+		if (id == -1)
+		{
+			return nullptr;
+		}
+
+		return &textures[id];
 	}
 
-	ShaderResource& GPUResourceManager::getShader(int handle)
+	ShaderResource* GPUResourceManager::getShader(int handle)
 	{
-		return shaders[handle];
+		return &shaders[handle];
 	}
 
-	ShaderResource& GPUResourceManager::getShader(std::string handle)
+	ShaderResource* GPUResourceManager::getShader(std::string handle)
 	{
 		int id = shaderHandle(handle);
-		return shaders[id];
+		if (id == -1)
+		{
+			return nullptr;
+		}
+
+		return &shaders[id];
 	}
 
 	void GPUResourceManager::init()

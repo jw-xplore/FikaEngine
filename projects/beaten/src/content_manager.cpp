@@ -41,9 +41,9 @@ void ContentManager::init()
 Entity& ContentManager::createPlayer(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-    MeshResource& customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
+    MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
     TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/cobol.png", "char");
-    ShaderResource& basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+    ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
     ECSManager& ecsManager = FikaServers::getECSManager();
 
@@ -62,30 +62,15 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
-    meshCmp->setup(customMesh, basicShader, customTexture);
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
 
     // Melee
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
     meleeCmp->setAttackCollisionLayer(LAYER_ENEMY);
 
-    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 20.0f, 0.5f));
-
-    float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
-    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime();
-
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
     spriteSheetCmp->setupSheet(4, 8);
-    spriteSheetCmp->addAnimation("attack1", 5, attackTime0);
-    spriteSheetCmp->addAnimation("attack", 5, attackTime1);
-    spriteSheetCmp->addAnimation("run", 6, 0.75f);
-    spriteSheetCmp->addAnimation("idle", 6, 1.0f);
-
-    //spriteSheetCmp->selectAnimation("run");
-    spriteSheetCmp->setAnimationPlaying(true);
 
     // Health
     HealthComponent* healthCmp = dynamic_cast<HealthComponent*>(ecsManager.addComponent(entity, HealthComponent::componentId));
@@ -99,9 +84,9 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 Entity& ContentManager::createWall(glm::vec3 position, bool solid)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-    MeshResource& customMesh = gResourceManager.getMesh("crate");
-    TextureResource& customTexture = gResourceManager.getTexture("crate");
-    ShaderResource& basicShader = gResourceManager.getShader("basic");
+    MeshResource* customMesh = gResourceManager.getMesh("crate");
+    TextureResource* customTexture = gResourceManager.getTexture("crate");
+    ShaderResource* basicShader = gResourceManager.getShader("basic");
 
     ECSManager& ecsManager = FikaServers::getECSManager();
 
@@ -126,7 +111,7 @@ Entity& ContentManager::createWall(glm::vec3 position, bool solid)
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
-    meshCmp->setup(customMesh, basicShader, &customTexture);
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
 
     return *entity;
 }
@@ -134,9 +119,9 @@ Entity& ContentManager::createWall(glm::vec3 position, bool solid)
 Entity& ContentManager::createEnemy(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-    MeshResource& customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
+    MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
     TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/cobol_red.png", "enemy");
-    ShaderResource& basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+    ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
     ECSManager& ecsManager = FikaServers::getECSManager();
 
@@ -155,7 +140,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
-    meshCmp->setup(customMesh, basicShader, customTexture);
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
 
     // Melee
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));

@@ -23,6 +23,23 @@ void PlayerComponent::start()
     meshCmp = static_cast<MeshComponent*>(FikaServers::getECSManager().findComponent(*owner, MeshComponent::componentId));
     healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(*owner, HealthComponent::componentId));
 
+    // Melee setup
+    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 20.0f, 0.5f));
+
+    // Animation setup
+    float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
+    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime();
+
+    spritesheetCmp->addAnimation("attack1", 5, attackTime0);
+    spritesheetCmp->addAnimation("attack", 5, attackTime1);
+    spritesheetCmp->addAnimation("run", 6, 0.75f);
+    spritesheetCmp->addAnimation("idle", 6, 1.0f);
+
+    spritesheetCmp->setAnimationPlaying(true);
+
     character.init(*owner);
     FikaServers::getGameManager().setPlayerEntity(*owner);
 

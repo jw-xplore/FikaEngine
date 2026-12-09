@@ -160,10 +160,10 @@ namespace FikaEngine
 
 		// Debug
 		GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-		MeshResource& meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_SPHERE);
-		ShaderResource& basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+		MeshResource* meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_SPHERE);
+		ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
-		MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&body.transform.getGlobalTransform(), meshRes, basicShader);
+		MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&body.transform.getGlobalTransform(), *meshRes, *basicShader);
 		mesh->setCustomScale(glm::vec3(radius));
 		debugMeshes[collider] = mesh;
 
@@ -182,10 +182,10 @@ namespace FikaEngine
 
 		// Debug
 		GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-		MeshResource& meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_CUBE);
-		ShaderResource& basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+		MeshResource* meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_CUBE);
+		ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
-		MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&body.transform.getGlobalTransform(), meshRes, basicShader);
+		MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&body.transform.getGlobalTransform(), *meshRes, *basicShader);
 		mesh->setCustomScale(glm::vec3(volume));
 		debugMeshes[collider] = mesh;
 
@@ -205,10 +205,10 @@ namespace FikaEngine
 
 		// Debug
 		GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
-		MeshResource& meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_CYLINDER);
-		ShaderResource& basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+		MeshResource* meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_CYLINDER);
+		ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
-		MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&body.transform.getGlobalTransform(), meshRes, basicShader);
+		MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&body.transform.getGlobalTransform(), *meshRes, *basicShader);
 		mesh->setCustomScale(glm::vec3(radius, height, radius));
 		debugMeshes[collider] = mesh;
 
