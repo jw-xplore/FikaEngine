@@ -97,5 +97,6 @@ namespace FikaEngine
 		static void applyForce(Body& body, const glm::vec3& force);
 		static void bodyFreezeMovement(Body& body, bool x, bool y, bool z);
 		static void bodyFreezeRotation(Body& body, bool x, bool y, bool z);
+		static void immidiateBodyTranslate(Body& body, const glm::vec3& translation);
 	};
 } // namespace FikaEngine

@@ -33,6 +33,30 @@ namespace FikaEngine
 			body.freezeRotation = (EAxes)(body.freezeRotation | EAxes::Z);
 	}
 
+	void PhysicsSolver::immidiateBodyTranslate(Body& body, const glm::vec3& translation)
+	{
+		float x = translation.x;
+		float y = translation.y;
+		float z = translation.z;
+
+		// Ignore freezed axes
+		EAxes xTest = (EAxes)(EAxes::X & body.freezeMovement);
+		EAxes yTest = (EAxes)(EAxes::Y & body.freezeMovement);
+		EAxes zTest = (EAxes)(EAxes::Z & body.freezeMovement);
+
+		if (xTest == EAxes::X)
+			x = 0;
+
+		if (yTest == EAxes::Y)
+			y = 0;
+
+		if (zTest == EAxes::Z)
+			z = 0;
+
+		glm::vec3 newMove = glm::vec3(x, y, z);
+		body.transform.translate(newMove);
+	}
+
 	PhysicsSolver::PhysicsSolver()
 	{
 		tags.resize(16);
@@ -114,8 +138,6 @@ namespace FikaEngine
 			z = 0;
 
 		glm::vec3 newForce = glm::vec3(x, y, z);
-
-		//body.transform = glm::translate(body.transform, newForce);
 		body.transform.translate(newForce * dt);
 	}
 

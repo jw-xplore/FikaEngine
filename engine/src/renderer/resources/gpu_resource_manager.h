@@ -115,9 +115,9 @@ namespace FikaEngine
 	class TextureResource
 	{
 	public:
-		std::string sourcePath;
-		std::string tag;
-		unsigned int texture;
+		std::string sourcePath = "";
+		std::string tag = "";
+		unsigned int texture = 0;
 
 		TextureResource();
 		~TextureResource();

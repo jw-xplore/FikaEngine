@@ -62,7 +62,7 @@ void Character::move(float dt, glm::vec3 direction)
 
     if (glm::length(body->velocity) > speed)
     {
-        //body->velocity = direction * speed;
+        body->velocity = direction * speed;
     }
 
     // Direction
@@ -130,6 +130,6 @@ void Character::slowdown(float dt)
     body->velocity -= prevDir * decceleration * dt;
     if (glm::dot(body->velocity, prevDir) < 1)
     {
-        //body->velocity = glm::vec3(0.0f);
+        body->velocity = glm::vec3(0.0f);
     }
 }
