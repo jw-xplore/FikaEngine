@@ -25,10 +25,11 @@ namespace FikaEngine
 
 	public:
 		LevelManager() {}
-		~LevelManager() {}
+		~LevelManager();
 
 		bool addLevel(std::string name, std::string path, GameMode* gameMode);
 		bool loadLevel(std::string name);
+		void useLevel(std::string name);
 
 		void updateCurrentLevel(float dt);
 

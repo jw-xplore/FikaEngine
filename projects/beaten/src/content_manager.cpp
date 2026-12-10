@@ -5,6 +5,7 @@
 #include "components/player_component.h"
 #include "components/enemy_component.h"
 #include "components/health_component.h"
+#include "components/arena_component.h"
 
 static std::string LAYER_ENVIRONMENT = "Environment";
 static std::string LAYER_PLAYER = "Player";
@@ -169,6 +170,22 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     // Enemy
     EnemyComponent* enemyCmp = dynamic_cast<EnemyComponent*>(ecsManager.addComponent(entity, EnemyComponent::componentId));
     enemyCmp->getCharacter().setSpeed(6);
+
+    return *entity;
+}
+
+Entity& ContentManager::createArena(glm::vec2 position, glm::vec2 size)
+{
+    ECSManager& ecsManager = FikaServers::getECSManager();
+    Entity* entity = ecsManager.addEntity("arena");
+
+    // RB
+    RigidBodyComponent* rb = dynamic_cast<RigidBodyComponent*>(ecsManager.addComponent(entity, RigidBodyComponent::componentId));
+    rb->setType(EBodyType::Trigger);
+
+    // Arena
+    ArenaComponent* arenaCmp = dynamic_cast<ArenaComponent*>(ecsManager.addComponent(entity, ArenaComponent::componentId));
+    arenaCmp->setup(position, size);
 
     return *entity;
 }

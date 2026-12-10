@@ -5,6 +5,7 @@
 #include "fika_engine.h"
 #include "../gameplay/character.h"
 #include "../gameplay/player_hud.h"
+#include "../gameplay/gamemode_story.h"
 
 #include "melee_component.h"
 
@@ -26,6 +27,8 @@ private:
 	Body* body;
 	RigidBodyComponent* rbCmp;
 
+	GameModeStory* gameMode = nullptr;
+
 	float speed = 10;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
 	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
@@ -46,6 +49,7 @@ public:
 	void deserialize(nlohmann::json js) override;
 
 	void movement(float dt);
+	void updateCamera(float dt);
 	void attack(float dt);
 	void animationHandling(float dt);
 	void hudUpdate(float dt);

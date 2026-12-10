@@ -6,6 +6,8 @@
 
 using namespace FikaEngine;
 
+class GameModeStory;
+
 //-------------------------------------------------------
 // Component
 //-------------------------------------------------------
@@ -13,7 +15,6 @@ using namespace FikaEngine;
 struct ArenaWave
 {
 	int spawnCount = 1;
-	glm::vec2 size = glm::vec2(10, 4);
 };
 
 /**
@@ -22,10 +23,16 @@ struct ArenaWave
 class ArenaComponent : public ECSComponent
 {
 private:
+	GameModeStory* gameMode = nullptr;
+
 	std::vector<ArenaWave> waves;
+	glm::vec2 size = glm::vec2(10, 4);
+
+	RigidBodyComponent* rbCmp;
 
 public:
 	ArenaComponent() {}
+
 	static const unsigned int componentId = 31612; // Do not change id
 	unsigned int getComponentId() const override { return componentId; }
 	void start() override;
@@ -33,6 +40,10 @@ public:
 	void onRemove() override;
 	nlohmann::json serialize() override;
 	void deserialize(nlohmann::json js) override;
+
+	void setup(glm::vec2 position, glm::vec2 size);
+	glm::vec2 getSize() { return size; }
+
 };
 
 //-------------------------------------------------------

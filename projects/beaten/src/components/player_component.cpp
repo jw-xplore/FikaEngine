@@ -3,6 +3,8 @@
 #include "core/ecs/ecs_manager.h"
 #include "core/ecs/entity.h"
 #include <string>
+#include "arena_component.h"
+#include "../gameplay/gamemode_story.h"
 
 const unsigned int PlayerComponent::componentId;
 
@@ -47,6 +49,9 @@ void PlayerComponent::start()
     hud.init();
     hud.hpProgress->setMaxValue(healthCmp->getMaxHp());
     hud.hpProgress->setValue(healthCmp->getHp());
+
+    // Game mode
+    gameMode = static_cast<GameModeStory*>(FikaServers::getLevelManager().getCurrentLevel()->gameMode);
 }
 
 void PlayerComponent::update(float dt)
@@ -56,13 +61,8 @@ void PlayerComponent::update(float dt)
     animationHandling(dt);
     hudUpdate(dt);
 
-    glm::vec3 pos = body->transform.getLocalPosition();
-
     // Cam move
-    FikaServers::getCameraManager().getMainCamera()->setPosition(pos + cameraOffset);
-
-    // Update sound listener
-    FikaServers::getAudioManager().setListenerPosition(pos);
+    updateCamera(dt);
 }
 
 nlohmann::json PlayerComponent::serialize()
@@ -122,6 +122,14 @@ void PlayerComponent::movement(float dt)
 
         character.dash(lastDirection);
     }
+}
+
+void PlayerComponent::updateCamera(float dt)
+{
+    glm::vec3 pos = body->transform.getLocalPosition();
+
+    FikaServers::getCameraManager().getMainCamera()->setPosition(pos + cameraOffset);
+    FikaServers::getAudioManager().setListenerPosition(pos);
 }
 
 void PlayerComponent::attack(float dt)

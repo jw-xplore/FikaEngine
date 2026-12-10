@@ -15,9 +15,10 @@ public:
 	Entity* planeEnt = nullptr;
 
 	void init();
+	void makePrefabs();
+
 	static Entity& createPlayer(glm::vec3 position);
 	static Entity& createWall(glm::vec3 position, bool solid = true);
 	static Entity& createEnemy(glm::vec3 position);
-
-	void makePrefabs();
+	static Entity& createArena(glm::vec2 position, glm::vec2 size);
 };

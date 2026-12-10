@@ -6,6 +6,8 @@
 #include "components/health_component.h"
 #include "components/melee_component.h"
 #include "components/enemy_component.h"
+#include "components/arena_component.h"
+#include "gameplay/gamemode_story.h"
 #include <ctime>
 
 using namespace FikaEngine;
@@ -40,22 +42,26 @@ void componentsInit()
     HealthComponentUpdater::init(POOL_DEFAULT_SIZE);
     PlayerComponentUpdater::init(1);
     EnemyComponentUpdater::init(POOL_DEFAULT_SIZE);
+    ArenaComponentUpdater::init(16);
 
     contentManager.init();
 
     bool load = false; 
 
+    FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
+
     if (!load)
     {
+        FikaServers::getLevelManager().useLevel("test");
+
         Entity& player = contentManager.createPlayer(glm::vec3(0, 0, 0));
         Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
+        contentManager.createArena(glm::vec2(0, 0), glm::vec2(12, 4));
 
         FikaServers::getECSManager().saveEntities("assets/levels/oneCreateLevel.json");
     }
     else
     {
-        //FikaServers::getECSManager().loadEntities("assets/levels/oneCreateLevel.json");
-        FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", nullptr);
         FikaServers::getLevelManager().loadLevel("test");
     }
 

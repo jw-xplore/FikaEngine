@@ -2,6 +2,7 @@
 #include "core/fika_servers.h"
 #include "core/ecs/ecs_manager.h"
 #include "core/ecs/entity.h"
+#include "../gameplay/gamemode_story.h"
 
 const unsigned int ArenaComponent::componentId;
 
@@ -11,7 +12,11 @@ const unsigned int ArenaComponent::componentId;
 
 void ArenaComponent::start()
 {
+	gameMode = static_cast<GameModeStory*>(FikaServers::getLevelManager().getCurrentLevel()->gameMode);
+	rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
 
+	// Test
+	gameMode->setCurrentArena(this);
 }
 
 void ArenaComponent::update(float dt)
@@ -35,6 +40,14 @@ nlohmann::json ArenaComponent::serialize()
 void ArenaComponent::deserialize(nlohmann::json js)
 {
 
+}
+
+void ArenaComponent::setup(glm::vec2 position, glm::vec2 size)
+{
+	this->size = size;
+
+	rbCmp->getTransform()->setLocalPosition(glm::vec3(position.x, 0, position.y));
+	rbCmp->setBoxCollider(glm::vec3(size.x, 2, size.y));
 }
 
 //-------------------------------------------------------

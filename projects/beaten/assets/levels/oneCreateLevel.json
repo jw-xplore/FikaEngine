@@ -93,7 +93,7 @@
                             -2.0,
                             1.0
                         ],
-                        "type": 1
+                        "type": 0
                     },
                     {
                         "id": 8974,
@@ -114,13 +114,13 @@
                 "components": [
                     {
                         "id": 7099,
-                        "interactiveLayers": 7,
+                        "interactiveLayers": 1,
                         "layers": 1,
                         "shape": {
                             "type": 2,
-                            "x": 2.0,
+                            "x": 12.0,
                             "y": 2.0,
-                            "z": 2.0
+                            "z": 4.0
                         },
                         "tag": 0,
                         "transform": [
@@ -136,25 +136,18 @@
                             0.0,
                             1.0,
                             0.0,
-                            2.0,
                             0.0,
-                            -2.0,
+                            0.0,
+                            0.0,
                             1.0
                         ],
-                        "type": 1
+                        "type": 2
                     },
                     {
-                        "id": 8974,
-                        "meshPath": "assets/models/crate.obj",
-                        "meshTag": "crate",
-                        "shaderFPath": "assets/common/shaders/basic.frag",
-                        "shaderTag": "basic",
-                        "shaderVPath": "assets/common/shaders/basic.vert",
-                        "texturePath": "assets/textures/crate.jpg",
-                        "textureTag": "crate"
+                        "id": 31612
                     }
                 ],
-                "name": "wall"
+                "name": "arena"
             }
         }
     ]

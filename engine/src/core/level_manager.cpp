@@ -3,6 +3,16 @@
 
 namespace FikaEngine
 {
+	LevelManager::~LevelManager()
+	{
+		for (auto level : levels)
+		{
+			delete level.second.gameMode;
+		}
+
+		levels.clear();
+	}
+
 	bool LevelManager::addLevel(std::string name, std::string path, GameMode* gameMode)
 	{
 		auto it = levels.find(name);
@@ -44,6 +54,18 @@ namespace FikaEngine
 		}
 
 		return true;
+	}
+
+	void LevelManager::useLevel(std::string name)
+	{
+		auto it = levels.find(name);
+		if (it == levels.end())
+		{
+			std::cout << "Failed to use level: '" << name << "' not found\n";
+			return;
+		}
+
+		currentLevel = &levels[name];
 	}
 
 	void LevelManager::updateCurrentLevel(float dt)
