@@ -88,6 +88,7 @@ namespace FikaEngine
 		void setLayerNameById(std::string name, unsigned int id);
 		void setLayerNameByBit(std::string name, unsigned int bit);
 		unsigned int getLayerNameBit(std::string name);
+		unsigned int getAllLayersSum();
 
 		void addBodyLayer(Body& body, std::string name);
 		void removeBodyLayer(Body& body, std::string name);

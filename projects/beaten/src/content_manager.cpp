@@ -10,6 +10,7 @@
 static std::string LAYER_ENVIRONMENT = "Environment";
 static std::string LAYER_PLAYER = "Player";
 static std::string LAYER_ENEMY = "Enemy";
+static std::string LAYER_ARENA_WALLS = "ArenaWalls";
 
 ContentManager::ContentManager()
 {
@@ -28,6 +29,7 @@ void ContentManager::init()
     physics.setLayerNameById(LAYER_ENVIRONMENT, 0);
     physics.setLayerNameById(LAYER_PLAYER, 1);
     physics.setLayerNameById(LAYER_ENEMY, 2);
+    physics.setLayerNameById(LAYER_ARENA_WALLS, 3);
 
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
     ECSManager& ecsManager = FikaServers::getECSManager();
@@ -60,6 +62,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
     rb->addInteractiveLayer(LAYER_ENVIRONMENT);
     rb->addInteractiveLayer(LAYER_PLAYER);
     //rb->addInteractiveLayer(LAYER_ENEMY);
+    rb->addInteractiveLayer(LAYER_ARENA_WALLS);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));

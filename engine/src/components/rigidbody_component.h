@@ -42,6 +42,7 @@ namespace FikaEngine
 		void setLayer(std::string name);
 		void addLayer(std::string name);
 		void removeLayer(std::string name);
+		void addAllInteractiveLayers();
 		void addInteractiveLayer(std::string name);
 		void removeInteractiveLayer(std::string name);
 	};

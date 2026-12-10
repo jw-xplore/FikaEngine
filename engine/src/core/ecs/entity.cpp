@@ -1,5 +1,6 @@
 #include "entity.h"
 #include <iostream>
+#include "core/fika_servers.h"
 
 namespace FikaEngine
 {
@@ -32,4 +33,10 @@ namespace FikaEngine
 
 		this->id = id;
 	}
+
+	ECSComponent* Entity::addComponent(unsigned int componentId)
+	{
+		return FikaServers::getECSManager().addComponent(this, componentId);
+	}
+
 } // namespace FikaEngine

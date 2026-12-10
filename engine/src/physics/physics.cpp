@@ -198,6 +198,18 @@ namespace FikaEngine
 		return 0;
 	}
 
+	unsigned int PhysicsSolver::getAllLayersSum()
+	{
+		unsigned number = 0;
+
+		for (size_t i = 0; i < layers.size(); i++)
+		{
+			number |= (int)std::pow(2, i);
+		}
+
+		return number;
+	}
+
 	void PhysicsSolver::addBodyLayer(Body& body, std::string name)
 	{
 		unsigned int bit = getLayerNameBit(name);

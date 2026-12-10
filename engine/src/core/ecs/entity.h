@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "component.h"
 
 namespace FikaEngine
 {
@@ -25,5 +26,7 @@ namespace FikaEngine
 		std::string getName() { return name; }
 		void setSourcePrefab(Prefab* prefab) { sourcePrefab = prefab; }
 		Prefab* getSourcePrefab() { return sourcePrefab; }
+
+		ECSComponent* addComponent(unsigned int componentId);
 	};
 } // namespace FikaEngine

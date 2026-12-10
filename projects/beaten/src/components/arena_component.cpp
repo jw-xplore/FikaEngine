@@ -3,6 +3,8 @@
 #include "core/ecs/ecs_manager.h"
 #include "core/ecs/entity.h"
 #include "../gameplay/gamemode_story.h"
+#include "../content_manager.h"
+#include "health_component.h"
 
 const unsigned int ArenaComponent::componentId;
 
@@ -17,11 +19,59 @@ void ArenaComponent::start()
 
 	// Test
 	gameMode->setCurrentArena(this);
+	addWave(2, 2);
+	addWave(4, 1);
+	isActive = true;
 }
 
 void ArenaComponent::update(float dt)
 {
+	if (!isActive)
+	{
+		return;
+	}
 
+	// Stop if all wave has been processed 
+	if (currentWave >= waves.size())
+	{
+		gameMode->setCurrentArena(nullptr);
+		isActive = false;
+
+		for (Entity* wall : walls)
+		{
+			FikaServers::getECSManager().removeEntity(*wall);
+		}
+
+		FikaServers::getECSManager().removeEntity(*owner);
+
+		return;
+	}
+
+	// Progress wave spawning
+	ArenaWave& wave = waves[currentWave];
+
+	if (!wave.wasSpawned)
+	{
+		if (waveTimer < wave.spawnDelay)
+		{
+			waveTimer += dt;
+		}
+		else
+		{
+			spawnCurrentWave();
+			wave.wasSpawned = true;
+		}
+	}
+
+	// Progress to next wave
+	if (wave.wasSpawned)
+	{
+		if (wave.aliveEnemies <= 0)
+		{
+			currentWave++;
+			waveTimer = 0;
+		}
+	}
 }
 
 void ArenaComponent::onRemove()
@@ -48,6 +98,68 @@ void ArenaComponent::setup(glm::vec2 position, glm::vec2 size)
 
 	rbCmp->getTransform()->setLocalPosition(glm::vec3(position.x, 0, position.y));
 	rbCmp->setBoxCollider(glm::vec3(size.x, 2, size.y));
+
+	// Left
+	walls.push_back(addWall(glm::vec3(position.x - size.x * 0.5f - 1, 0, position.y), glm::vec3(2, 2, size.y)));
+	// Right
+	walls.push_back(addWall(glm::vec3(position.x + size.x * 0.5f + 1, 0, position.y), glm::vec3(2, 2, size.y)));
+	// Back
+	walls.push_back(addWall(glm::vec3(position.x, 0, position.y - size.y * 0.5f - 1), glm::vec3(size.x, 2, 2)));
+	// Front
+	walls.push_back(addWall(glm::vec3(position.x, 0, position.y + size.y * 0.5f + 1), glm::vec3(size.x, 2, 2)));
+}
+
+void ArenaComponent::addWave(int spawnCount, float spawnDelay)
+{
+	ArenaWave wave;
+	wave.spawnCount = spawnCount;
+	wave.aliveEnemies = spawnCount;
+	wave.spawnDelay = spawnDelay;
+
+	waves.push_back(wave);
+}
+
+Entity* ArenaComponent::addWall(glm::vec3 position, glm::vec3 size)
+{
+	Entity* wall = FikaServers::getECSManager().addEntity("ArenaWall");
+
+	RigidBodyComponent* rb = static_cast<RigidBodyComponent*>(wall->addComponent(RigidBodyComponent::componentId));
+	rb->setType(EBodyType::Static);
+	rb->setBoxCollider(size);
+	rb->getTransform()->setPosition(position);
+
+	rb->addLayer("ArenaWalls");
+	rb->addAllInteractiveLayers();
+	rb->removeInteractiveLayer("Enemy");
+
+	return wall;
+}
+
+void ArenaComponent::spawnCurrentWave()
+{
+	ArenaWave& wave = waves[currentWave];
+
+	for (size_t i = 0; i < wave.spawnCount; i++)
+	{
+		const int max = size.y * 0.5f;
+		const int min = 0;
+
+		srand(static_cast<unsigned int>(std::time(nullptr)) + i);
+		int y = rand() % (max - min + 1) + min;
+
+		glm::vec3 pos = rbCmp->getTransform()->getLocalPosition() + glm::vec3(size.x * 0.5f, 0, y);
+		Entity& enemy = ContentManager::createEnemy(pos);
+		
+		// Setup dying callback
+		HealthComponent* healthCmp = dynamic_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(enemy, HealthComponent::componentId));
+
+		healthCmp->onDeath.addListener(
+			[this](Entity& entity)
+			{
+				waves[currentWave].aliveEnemies--;
+			}
+		);
+	}
 }
 
 //-------------------------------------------------------

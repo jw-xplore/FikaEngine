@@ -112,6 +112,11 @@ namespace FikaEngine
 		FikaServers::getPhysicsSolver().addBodyInteractiveLayer(*body, name);
 	}
 
+	void RigidBodyComponent::addAllInteractiveLayers()
+	{
+		body->interactiveLayers = FikaServers::getPhysicsSolver().getAllLayersSum();
+	}
+
 	void RigidBodyComponent::removeInteractiveLayer(std::string name)
 	{
 		FikaServers::getPhysicsSolver().removeBodyInteractiveLayer(*body, name);

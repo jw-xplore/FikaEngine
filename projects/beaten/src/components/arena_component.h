@@ -15,6 +15,9 @@ class GameModeStory;
 struct ArenaWave
 {
 	int spawnCount = 1;
+	int aliveEnemies = 0;
+	float spawnDelay = 0;
+	bool wasSpawned = false;
 };
 
 /**
@@ -23,12 +26,19 @@ struct ArenaWave
 class ArenaComponent : public ECSComponent
 {
 private:
+	bool isActive = false;
+	int currentWave = 0;
+	float waveTimer = 0;
+
 	GameModeStory* gameMode = nullptr;
 
 	std::vector<ArenaWave> waves;
 	glm::vec2 size = glm::vec2(10, 4);
 
 	RigidBodyComponent* rbCmp;
+	std::vector<Entity*> walls;
+
+	Entity* addWall(glm::vec3 position, glm::vec3 size);
 
 public:
 	ArenaComponent() {}
@@ -43,6 +53,9 @@ public:
 
 	void setup(glm::vec2 position, glm::vec2 size);
 	glm::vec2 getSize() { return size; }
+	void addWave(int spawnCount, float spawnDelay);
+
+	void spawnCurrentWave();
 
 };
 
