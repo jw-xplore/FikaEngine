@@ -151,17 +151,17 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
     meleeCmp->setAttackCollisionLayer(LAYER_PLAYER);
 
-    meleeCmp->getAttacks().push_back(MeleeAttack(5, 2.0f, 0.75f, 0.0f, 0.0f));
-    meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.75f, 5.0f, 0.25f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(20, 2.0f, 1.0f, 20.0f, 1.0f));
+    //meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.75f, 5.0f, 0.25f));
 
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
-    float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
+    //float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
 
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
     spriteSheetCmp->setupSheet(4, 8);
-    spriteSheetCmp->addAnimation("attack1", 5, attackTime0);
-    spriteSheetCmp->addAnimation("attack", 5, attackTime1);
+    //spriteSheetCmp->addAnimation("attack1", 5, attackTime0);
+    spriteSheetCmp->addAnimation("attack", 5, attackTime0);
     spriteSheetCmp->addAnimation("run", 6, 0.75f);
     spriteSheetCmp->addAnimation("idle", 6, 1.0f);
 

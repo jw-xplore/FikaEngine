@@ -13,12 +13,12 @@ void Character::init(Entity& owner)
     meshCmp = static_cast<MeshComponent*>(FikaServers::getECSManager().findComponent(owner, MeshComponent::componentId));
 
     healthCmp = static_cast<HealthComponent*>(FikaServers::getECSManager().findComponent(owner, HealthComponent::componentId));
-    healthCmp->onDeath.addListener([this](Entity& entity) { onDeath(entity); });
+    //healthCmp->onDeath.addListener([this](Entity& entity) { onDeath(entity); });
 }
 
 void Character::onDeath(Entity& entity)
 {
-    FikaServers::getECSManager().removeEntity(entity);
+    //FikaServers::getECSManager().removeEntity(entity);
 }
 
 void Character::move(float dt, glm::vec3 direction)

@@ -25,7 +25,7 @@ void ArenaComponent::start()
 	);
 
 	// Test setup
-	addWave(1, 2);
+	addWave(1, 0);
 	addWave(1, 1);
 }
 

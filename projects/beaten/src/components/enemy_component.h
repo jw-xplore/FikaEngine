@@ -32,6 +32,8 @@ private:
 	Transform* transform = nullptr;
 	Transform* playerTransform = nullptr;
 
+	float dyingTimer = 0.0f;
+
 public:
 	EnemyComponent() {}
 	static const unsigned int componentId = 23227; // Do not change id

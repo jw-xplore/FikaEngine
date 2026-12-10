@@ -22,7 +22,8 @@ void HealthComponent::update(float dt)
 
 void HealthComponent::onRemove()
 {
-
+	onDamage.clearListeners();
+	onDeath.clearListeners();
 }
 
 nlohmann::json HealthComponent::serialize()

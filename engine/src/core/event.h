@@ -48,12 +48,19 @@ namespace FikaEngine
             return false;
         }
 
+        void clearListeners()
+        {
+            listeners.clear();
+        }
+
         void broadcast(Args... args)
         {
             for (auto& listener : listeners) 
             {
                 if (auto* callback = std::get_if<Listener>(&*listener))
+                {
                     (*callback)(args...);
+                }
             }
         }
 	};

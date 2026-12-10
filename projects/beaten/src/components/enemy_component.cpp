@@ -24,10 +24,27 @@ void EnemyComponent::start()
 	// Find player ref
 	Entity& playerEntity = FikaServers::getGameManager().getPlayerEnity();
 	playerTransform = FikaServers::getECSManager().findEntityTransform(playerEntity);
+
+	dyingTimer = 3.0f;
 }
 
 void EnemyComponent::update(float dt)
 {
+	if (!healthCmp->isAlive())
+	{
+		spritesheetCmp->selectAnimation("idle");
+		spritesheetCmp->setAnimationTime(0);
+		character.slowdown(dt);
+
+		dyingTimer -= dt;
+		if (dyingTimer <= 0)
+		{
+			FikaServers::getECSManager().removeEntity(*owner);
+		}
+
+		return;
+	}
+
 	movement(dt);
 	attack(dt);
 	animationHandling(dt);

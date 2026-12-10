@@ -150,6 +150,9 @@ namespace FikaEngine
 
 		bodiesOwners.erase(& body);
 		bodies.remove(&body);
+		
+		body.onEnterEvent.clearListeners();
+		body.onExitEvent.clearListeners();
 	}
 
 	Entity* PhysicsSolver::getBodyEntity(Body& body)
