@@ -38,6 +38,7 @@ private:
 	RigidBodyComponent* rbCmp;
 	std::vector<Entity*> walls;
 
+	void onBodyEnter(Body& body);
 	Entity* addWall(glm::vec3 position, glm::vec3 size);
 
 public:

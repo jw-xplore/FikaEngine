@@ -12,6 +12,7 @@ const unsigned int HealthComponent::componentId;
 void HealthComponent::start()
 {
 	hp = maxHp;
+	isDying = false;
 }
 
 void HealthComponent::update(float dt)

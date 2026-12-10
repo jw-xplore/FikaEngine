@@ -17,11 +17,16 @@ void ArenaComponent::start()
 	gameMode = static_cast<GameModeStory*>(FikaServers::getLevelManager().getCurrentLevel()->gameMode);
 	rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
 
-	// Test
-	gameMode->setCurrentArena(this);
-	addWave(2, 2);
-	addWave(4, 1);
-	isActive = true;
+	rbCmp->getBody()->onEnterEvent.addListener(
+		[this](Body& body)
+		{
+			onBodyEnter(body);
+		}
+	);
+
+	// Test setup
+	addWave(1, 2);
+	addWave(1, 1);
 }
 
 void ArenaComponent::update(float dt)
@@ -98,15 +103,6 @@ void ArenaComponent::setup(glm::vec2 position, glm::vec2 size)
 
 	rbCmp->getTransform()->setLocalPosition(glm::vec3(position.x, 0, position.y));
 	rbCmp->setBoxCollider(glm::vec3(size.x, 2, size.y));
-
-	// Left
-	walls.push_back(addWall(glm::vec3(position.x - size.x * 0.5f - 1, 0, position.y), glm::vec3(2, 2, size.y)));
-	// Right
-	walls.push_back(addWall(glm::vec3(position.x + size.x * 0.5f + 1, 0, position.y), glm::vec3(2, 2, size.y)));
-	// Back
-	walls.push_back(addWall(glm::vec3(position.x, 0, position.y - size.y * 0.5f - 1), glm::vec3(size.x, 2, 2)));
-	// Front
-	walls.push_back(addWall(glm::vec3(position.x, 0, position.y + size.y * 0.5f + 1), glm::vec3(size.x, 2, 2)));
 }
 
 void ArenaComponent::addWave(int spawnCount, float spawnDelay)
@@ -117,6 +113,32 @@ void ArenaComponent::addWave(int spawnCount, float spawnDelay)
 	wave.spawnDelay = spawnDelay;
 
 	waves.push_back(wave);
+}
+
+void ArenaComponent::onBodyEnter(Body& body)
+{
+	Entity* entity = FikaServers::getPhysicsSolver().getBodyEntity(body);
+
+	if (!entity || entity->getName() != "player")
+	{
+		return;
+	}
+
+	// Add walls
+	glm::vec3 position = rbCmp->getTransform()->getLocalPosition();
+
+	// Left
+	walls.push_back(addWall(glm::vec3(position.x - size.x * 0.5f - 1, 0, position.z), glm::vec3(2, 2, size.y)));
+	// Right
+	walls.push_back(addWall(glm::vec3(position.x + size.x * 0.5f + 1, 0, position.z), glm::vec3(2, 2, size.y)));
+	// Back
+	walls.push_back(addWall(glm::vec3(position.x, 0, position.z - size.y * 0.5f - 1), glm::vec3(size.x, 2, 2)));
+	// Front
+	walls.push_back(addWall(glm::vec3(position.x, 0, position.z + size.y * 0.5f + 1), glm::vec3(size.x, 2, 2)));
+
+	// Activate
+	gameMode->setCurrentArena(this);
+	isActive = true;
 }
 
 Entity* ArenaComponent::addWall(glm::vec3 position, glm::vec3 size)
@@ -142,9 +164,9 @@ void ArenaComponent::spawnCurrentWave()
 	for (size_t i = 0; i < wave.spawnCount; i++)
 	{
 		const int max = size.y * 0.5f;
-		const int min = 0;
+		const int min = -size.y * 0.5f;
 
-		srand(static_cast<unsigned int>(std::time(nullptr)) + i);
+		srand(static_cast<unsigned int>(std::time(0)) + i);
 		int y = rand() % (max - min + 1) + min;
 
 		glm::vec3 pos = rbCmp->getTransform()->getLocalPosition() + glm::vec3(size.x * 0.5f, 0, y);

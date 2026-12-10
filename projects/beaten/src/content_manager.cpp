@@ -141,6 +141,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     rb->addInteractiveLayer(LAYER_ENVIRONMENT);
     //rb->addInteractiveLayer(LAYER_PLAYER);
     rb->addInteractiveLayer(LAYER_ENEMY);
+    PhysicsSolver::bodyFreezeMovement(*rb->getBody(), false, true, false);
 
     // Mesh
     MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));

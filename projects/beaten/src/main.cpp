@@ -56,7 +56,8 @@ void componentsInit()
 
         Entity& player = contentManager.createPlayer(glm::vec3(0, 0, 0));
         Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
-        contentManager.createArena(glm::vec2(0, 0), glm::vec2(12, 4));
+        contentManager.createArena(glm::vec2(10, 0), glm::vec2(12, 4));
+        contentManager.createArena(glm::vec2(25, 0), glm::vec2(12, 4));
 
         FikaServers::getECSManager().saveEntities("assets/levels/oneCreateLevel.json");
     }
