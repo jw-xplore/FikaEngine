@@ -14,7 +14,7 @@ const unsigned int PlayerComponent::componentId;
 
 void PlayerComponent::start()
 {
-    FikaServers::getCameraManager().getMainCamera()->rotate(180, -10);
+    FikaServers::getCameraManager().getMainCamera()->setRotation(270, -10);
 
     // Setup components
     rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));

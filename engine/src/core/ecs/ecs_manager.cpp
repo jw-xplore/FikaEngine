@@ -9,6 +9,7 @@
 #include <fstream>
 #include "core/game_resource_manager.h"
 #include "core/fika_servers.h"
+#include "core/filemanagement/file_manager.h"
 
 namespace FikaEngine
 {
@@ -217,39 +218,43 @@ namespace FikaEngine
 		}
 	}
 
-	bool ECSManager::saveEntities(const char* filePath)
+	bool ECSManager::saveEntity(Entity& entity, const char* filePath)
 	{
-		nlohmann::json entitiesJson = serializeEntities();
+		nlohmann::json entityJson = serializeEntity(entity);
+		bool saved = FileManager::saveJson(entityJson, filePath);
 
-		std::ofstream file(filePath);
-
-		if (!file.is_open())
+		if (!saved)
 		{
-			std::cout << "Can't save entities as levels folder/file is not found \n";
 			return false;
 		}
-
-		file << std::setw(4) << entitiesJson;
-		file.close();
-
 
 #ifndef NDEBUG
 		// Create copy inside source folder
-		nlohmann::json sourceEntitiesJson = serializeEntities();
-
 		ProjectMetaData& metaData = FikaServers::getGameResourceManager().getProjectMetaData();
 		std::string sourceFilePath = metaData.sourcePath + "/" + filePath;
 
-		std::ofstream sourcefile(sourceFilePath);
+		FileManager::saveJson(entityJson, sourceFilePath.c_str());
+#endif
 
-		if (!sourcefile.is_open())
+		return true;
+	}
+
+	bool ECSManager::saveEntities(const char* filePath)
+	{
+		nlohmann::json entitiesJson = serializeEntities();
+		bool saved = FileManager::saveJson(entitiesJson, filePath);
+
+		if (!saved)
 		{
-			std::cout << "Can't save entities as (source) levels folder/file is not found \n";
 			return false;
 		}
 
-		sourcefile << std::setw(4) << sourceEntitiesJson;
-		sourcefile.close();
+#ifndef NDEBUG
+		// Create copy inside source folder
+		ProjectMetaData& metaData = FikaServers::getGameResourceManager().getProjectMetaData();
+		std::string sourceFilePath = metaData.sourcePath + "/" + filePath;
+
+		FileManager::saveJson(entitiesJson, sourceFilePath.c_str());
 #endif
 
 		return true;
@@ -257,17 +262,13 @@ namespace FikaEngine
 
 	bool ECSManager::loadEntities(const char* filePath)
 	{
-		// Read json
-		std::ifstream file(filePath);
-		if (!file.is_open())
+		nlohmann::json jsonRes;
+		bool loaded = FileManager::loadJson(jsonRes, filePath);
+
+		if (!loaded)
 		{
-			std::cout << "Failed to load level \n";
 			return false;
 		}
-
-		// Parse data
-		nlohmann::ordered_json jsonRes = nlohmann::ordered_json::parse(file);
-		file.close();
 
 		// Create entities
 		nlohmann::json jsonEntities = jsonRes["entities"];

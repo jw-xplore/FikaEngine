@@ -47,6 +47,21 @@ namespace FikaEngine
         lookAt(position + direction);
     }
 
+    void Camera::setRotation(float yaw, float pitch, float pitchLimit)
+    {
+        this->yaw = yaw;
+        this->pitch = pitch;
+
+        if (pitchLimit != -1)
+        {
+            if (this->pitch > pitchLimit) this->pitch = pitchLimit;
+            if (this->pitch < -pitchLimit) this->pitch = -pitchLimit;
+        }
+
+        updateVectors();
+        lookAt(position + direction);
+    }
+
     void Camera::rotate(float yaw, float pitch, float pitchLimit)
     {
         this->yaw += yaw;

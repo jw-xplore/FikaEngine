@@ -42,6 +42,7 @@ namespace FikaEngine
         void move(glm::vec3 position, glm::vec3 direction);
 
         void translate(glm::vec3 move);
+        void setRotation(float yaw, float pitch, float pitchLimit = -1);
         void rotate(float yaw, float pitch, float pitchLimit = -1);
 
         /**

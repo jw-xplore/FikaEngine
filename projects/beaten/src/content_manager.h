@@ -1,6 +1,8 @@
 #pragma once
 #include <glm/glm.hpp>
 #include <fika_engine.h>
+#include <initializer_list>
+#include "core/ecs/entity.h"
 
 using namespace FikaEngine;
 
@@ -15,7 +17,7 @@ public:
 	Entity* planeEnt = nullptr;
 
 	void init();
-	void makePrefabs();
+	void makePrefabs(std::initializer_list<Entity*> entities);
 
 	static Entity& createPlayer(glm::vec3 position);
 	static Entity& createWall(glm::vec3 position, bool solid = true);

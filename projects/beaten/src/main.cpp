@@ -43,17 +43,28 @@ void componentsInit()
     PlayerComponentUpdater::init(1);
     EnemyComponentUpdater::init(POOL_DEFAULT_SIZE);
     ArenaComponentUpdater::init(16);
+}
 
+void start()
+{
+    componentsInit();
     contentManager.init();
-
-    bool load = false; 
-
+   
     FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
+    FikaServers::getLevelManager().useLevel("test");
+
+    /*
+    contentManager.makePrefabs({ 
+        &contentManager.createPlayer(glm::vec3(0)),
+        &contentManager.createWall(glm::vec3(0)),
+        });
+
+    */
+
+    bool load = false;
 
     if (!load)
     {
-        FikaServers::getLevelManager().useLevel("test");
-
         Entity& player = contentManager.createPlayer(glm::vec3(0, 0, 0));
         Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
         contentManager.createArena(glm::vec2(10, 0), glm::vec2(12, 4));
@@ -75,11 +86,6 @@ void componentsInit()
 
     // Stress test
     stressTest(0);
-}
-
-void start()
-{
-    componentsInit();
 }
 
 void update(float dt)

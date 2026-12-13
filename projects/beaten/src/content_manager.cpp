@@ -6,6 +6,7 @@
 #include "components/enemy_component.h"
 #include "components/health_component.h"
 #include "components/arena_component.h"
+#include "core/prefab_builder.h"
 
 static std::string LAYER_ENVIRONMENT = "Environment";
 static std::string LAYER_PLAYER = "Player";
@@ -39,6 +40,27 @@ void ContentManager::init()
     gResourceManager.loadTexture("assets/textures/crate.jpg", "crate");
 
     gResourceManager.debugPrint();
+}
+
+void ContentManager::makePrefabs(std::initializer_list<Entity*> entities)
+{
+    ECSManager& ecsManager = FikaServers::getECSManager();
+    const char* folder = "assets/prefabs/";
+
+    // Make player
+    for (auto entity : entities)
+    {
+        std::string path = folder + entity->getName() + ".json";
+        ecsManager.saveEntity(*entity, path.c_str());
+        ecsManager.removeEntity(*entity);
+    }
+
+    /*
+    // Make player
+    Entity& player = createPlayer(glm::vec3(0));
+    ecsManager.saveEntity(player, "assets/prefabs/player.json");
+    ecsManager.removeEntity(player);
+    */
 }
 
 Entity& ContentManager::createPlayer(glm::vec3 position)
