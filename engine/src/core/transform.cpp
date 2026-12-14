@@ -127,6 +127,10 @@ namespace FikaEngine
             globalTransform = mat * localToMatrix();
         }
 
+        localPosition = matrixToPosition(mat);
+        localRotation = matrixToRotation(mat);
+        localScale = matrixToScale(mat);
+
         for (auto& child : children)
         {
             child->setGlobalTransform(globalTransform);

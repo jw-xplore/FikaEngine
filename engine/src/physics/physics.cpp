@@ -98,6 +98,14 @@ namespace FikaEngine
 		collisionsSolver.update(dt);
 	}
 
+	void PhysicsSolver::clear()
+	{
+		collisionsSolver.clear();
+
+		bodies.deallocate();
+		bodiesOwners.clear();
+	}
+
 	Body& PhysicsSolver::addBody(Entity& owner)
 	{
 		Body* body = bodies.allocate();

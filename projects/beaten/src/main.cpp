@@ -106,6 +106,7 @@ void update(float dt)
         FikaServers::getMainRenderer().clear();
         FikaServers::getDebugRenderer().clear();
         FikaServers::getECSManager().clearEntities();
+        FikaServers::getPhysicsSolver().clear();
         FikaServers::getLevelManager().loadLevel("test");
     }
 }

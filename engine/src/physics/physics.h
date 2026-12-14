@@ -71,6 +71,7 @@ namespace FikaEngine
 
 		void init();
 		void update(float dt);
+		void clear();
 
 		Body& addBody(Entity& owner);
 		void removeBody(Body& body);

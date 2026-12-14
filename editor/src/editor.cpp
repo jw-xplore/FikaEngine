@@ -196,7 +196,7 @@ namespace FikaEditor
         editorCamera = EditorCamera(camera, window);
 
         GPUResourceManager& gResMgnr = FikaServers::getGPUResourceManager();
-        placingCube = FikaServers::getMainRenderer().addMeshInstance(&placingTransform, *gResMgnr.getMesh("cube"), *gResMgnr.getShader("basic"));
+        placingCube = FikaServers::getDebugRenderer().addMeshInstance(&placingTransform, *gResMgnr.getMesh("cube"), *gResMgnr.getShader("basic"));
 
         //loadProject();
     }

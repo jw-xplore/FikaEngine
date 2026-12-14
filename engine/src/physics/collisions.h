@@ -101,6 +101,7 @@ namespace FikaEngine
 
 		void init(PoolAllocator<Body>* bodies);
 		void update(float dt);
+		void clear();
 
 		std::map<ColliderShape*, MeshInstance*>& getDebugMeshes() { return debugMeshes; }
 

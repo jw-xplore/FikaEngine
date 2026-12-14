@@ -149,6 +149,15 @@ namespace FikaEngine
 		}
 	}
 
+	void CollisionSolver::clear()
+	{
+		sphereColliders.deallocate();
+		boxColliders.deallocate();
+		capsuleColliders.deallocate();
+		bodiesRef->deallocate();
+		ongoingOverlaps.deallocate();
+	}
+
 	Sphere* CollisionSolver::addSphereCollider(Body& body, float radius)
 	{
 		// Collider
@@ -173,6 +182,8 @@ namespace FikaEngine
 
 	Box* CollisionSolver::addBoxCollider(Body& body, glm::vec3 volume)
 	{
+		volume *= body.transform.getLocalScale();
+
 		// Collider
 		Box* collider = boxColliders.allocate();
 		collider->body = &body;

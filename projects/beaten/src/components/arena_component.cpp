@@ -38,7 +38,7 @@ void ArenaComponent::start()
 	);
 
 	// Test setup
-	addWave(1, 1);
+	//addWave(1, 1);
 }
 
 void ArenaComponent::update(float dt)
@@ -157,13 +157,13 @@ void ArenaComponent::onBodyEnter(Body& body)
 	glm::vec3 position = rbCmp->getTransform()->getLocalPosition();
 
 	// Left
-	walls.push_back(addWall(glm::vec3(position.x - size.x * 0.5f - 1, 0, position.z), glm::vec3(2, 2, size.y + 4)));
+	walls.push_back(addWall(glm::vec3(position.x - size.x * 0.5f - 2, 0, position.z), glm::vec3(2, 2, size.y + 4)));
 	// Right
-	walls.push_back(addWall(glm::vec3(position.x + size.x * 0.5f + 1, 0, position.z), glm::vec3(2, 2, size.y + 4)));
+	walls.push_back(addWall(glm::vec3(position.x + size.x * 0.5f + 2, 0, position.z), glm::vec3(2, 2, size.y + 4)));
 	// Back
-	walls.push_back(addWall(glm::vec3(position.x, 0, position.z - size.y * 0.5f - 1), glm::vec3(size.x + 4, 2, 2)));
+	walls.push_back(addWall(glm::vec3(position.x, 0, position.z - size.y * 0.5f - 2), glm::vec3(size.x + 4, 2, 2)));
 	// Front
-	walls.push_back(addWall(glm::vec3(position.x, 0, position.z + size.y * 0.5f + 1), glm::vec3(size.x + 4, 2, 2)));
+	walls.push_back(addWall(glm::vec3(position.x, 0, position.z + size.y * 0.5f + 2), glm::vec3(size.x + 4, 2, 2)));
 
 	// Activate
 	gameMode->setCurrentArena(this);
