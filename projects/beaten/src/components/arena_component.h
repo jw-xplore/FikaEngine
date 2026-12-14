@@ -52,7 +52,6 @@ public:
 	nlohmann::json serialize() override;
 	void deserialize(nlohmann::json js) override;
 
-	void setup(glm::vec2 position, glm::vec2 size);
 	glm::vec2 getSize() { return size; }
 	void addWave(int spawnCount, float spawnDelay);
 

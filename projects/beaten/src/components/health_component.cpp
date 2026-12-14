@@ -30,13 +30,16 @@ nlohmann::json HealthComponent::serialize()
 {
 	nlohmann::json js = nlohmann::json::object();
 	js["id"] = componentId;
+	js["hp"] = hp;
+	js["maxHp"] = maxHp;
 
 	return js;
 }
 
 void HealthComponent::deserialize(nlohmann::json js)
 {
-
+	hp = js["hp"];
+	maxHp = js["maxHp"];
 }
 
 void HealthComponent::dealDamage(int dmg)

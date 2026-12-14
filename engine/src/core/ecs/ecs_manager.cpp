@@ -167,10 +167,11 @@ namespace FikaEngine
 
 	void ECSManager::addEntityFromJson(nlohmann::json js)
 	{
-		Entity* entity = addEntity();
+		nlohmann::json jsonEntity = js["entity"];
+		std::string name = jsonEntity["name"];
+		Entity* entity = addEntity(name);
 
 		// Components
-		nlohmann::json jsonEntity = js["entity"];
 		nlohmann::json jsonComponents = jsonEntity["components"];
 
 		for (auto& jsComp : jsonComponents.items())

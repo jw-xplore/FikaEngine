@@ -42,6 +42,7 @@
                 "textureTag": "char"
             },
             {
+                "attackCollisionLayers": 4,
                 "id": 31550
             },
             {
@@ -50,7 +51,9 @@
                 "rows": 8
             },
             {
-                "id": 32176
+                "hp": 100,
+                "id": 32176,
+                "maxHp": 100
             },
             {
                 "id": 11740

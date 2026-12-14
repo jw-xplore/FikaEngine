@@ -17,6 +17,19 @@ void ArenaComponent::start()
 	gameMode = static_cast<GameModeStory*>(FikaServers::getLevelManager().getCurrentLevel()->gameMode);
 	rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
 
+	// Setup scale
+	glm::vec3 rbScale = rbCmp->getTransform()->getLocalScale();
+	glm::vec2 scale = glm::vec2(rbScale.x, rbScale.z);
+	this->size = size;
+	Box* boxCollider = static_cast<Box*>(rbCmp->getBody()->shape);
+
+	if (boxCollider)
+	{
+		boxCollider->volume = rbScale;
+		FikaServers::getPhysicsSolver().getCollisionSolver().getDebugMeshes()[boxCollider]->setCustomScale(rbScale);
+		rbCmp->getTransform()->setLocalScale(glm::vec3(1.0f));
+	}
+
 	rbCmp->getBody()->onEnterEvent.addListener(
 		[this](Body& body)
 		{
@@ -119,14 +132,6 @@ void ArenaComponent::deserialize(nlohmann::json js)
 		addWave(spawnCount, spawnDelay);
 	}
 
-}
-
-void ArenaComponent::setup(glm::vec2 position, glm::vec2 size)
-{
-	this->size = size;
-
-	rbCmp->getTransform()->setLocalPosition(glm::vec3(position.x, 0, position.y));
-	rbCmp->setBoxCollider(glm::vec3(size.x, 2, size.y));
 }
 
 void ArenaComponent::addWave(int spawnCount, float spawnDelay)

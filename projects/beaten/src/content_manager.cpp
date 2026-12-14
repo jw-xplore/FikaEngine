@@ -264,10 +264,12 @@ Entity& ContentManager::createArena(glm::vec2 position, glm::vec2 size)
     // RB
     RigidBodyComponent* rb = dynamic_cast<RigidBodyComponent*>(ecsManager.addComponent(entity, RigidBodyComponent::componentId));
     rb->setType(EBodyType::Trigger);
+    rb->setBoxCollider(glm::vec3(size.x, 4, size.y));
+    rb->getTransform()->setLocalPosition(glm::vec3(position.x, 0, position.y));
+    rb->getTransform()->setScale(glm::vec3(size.x, 4, size.y));
 
     // Arena
     ArenaComponent* arenaCmp = dynamic_cast<ArenaComponent*>(ecsManager.addComponent(entity, ArenaComponent::componentId));
-    arenaCmp->setup(position, size);
 
     return *entity;
 }

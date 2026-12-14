@@ -32,13 +32,14 @@ nlohmann::json MeleeComponent::serialize()
 {
 	nlohmann::json js = nlohmann::json::object();
 	js["id"] = componentId;
+	js["attackCollisionLayers"] = attackCollisionLayers;
 
 	return js;
 }
 
 void MeleeComponent::deserialize(nlohmann::json js)
 {
-
+	attackCollisionLayers = js["attackCollisionLayers"];
 }
 
 void MeleeComponent::executeActiveAttack(float dt)

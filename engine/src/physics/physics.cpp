@@ -213,6 +213,11 @@ namespace FikaEngine
 		return number;
 	}
 
+	bool PhysicsSolver::bodyHasLayer(Body& body, std::string name)
+	{
+		return (body.layers & getLayerNameBit(name)) != 0;
+	}
+
 	void PhysicsSolver::addBodyLayer(Body& body, std::string name)
 	{
 		unsigned int bit = getLayerNameBit(name);

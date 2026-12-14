@@ -90,6 +90,7 @@ namespace FikaEngine
 		unsigned int getLayerNameBit(std::string name);
 		unsigned int getAllLayersSum();
 
+		bool bodyHasLayer(Body& body, std::string name);
 		void addBodyLayer(Body& body, std::string name);
 		void removeBodyLayer(Body& body, std::string name);
 		void addBodyInteractiveLayer(Body& body, std::string name);
