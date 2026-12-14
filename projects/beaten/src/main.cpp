@@ -53,13 +53,19 @@ void start()
     FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
     FikaServers::getLevelManager().useLevel("test");
 
-    /*
-    contentManager.makePrefabs({ 
-        &contentManager.createPlayer(glm::vec3(0)),
-        &contentManager.createWall(glm::vec3(0)),
-        });
+    bool makePrefabs = true;
 
-    */
+    if (makePrefabs)
+    {
+        contentManager.makePrefabs({
+            &contentManager.createPlayer(glm::vec3(0)),
+            &contentManager.createWall(glm::vec3(0)),
+            &contentManager.createGround(glm::vec3(0), glm::vec2(0)),
+            &contentManager.createArena(glm::vec2(0), glm::vec2(0)),
+            &contentManager.createHouse(glm::vec3(0))
+            });
+    }
+
 
     bool load = false;
 
@@ -67,8 +73,10 @@ void start()
     {
         Entity& player = contentManager.createPlayer(glm::vec3(0, 0, 0));
         Entity& crate = contentManager.createWall(glm::vec3(0, 0, -2));
-        contentManager.createArena(glm::vec2(10, 0), glm::vec2(12, 4));
-        contentManager.createArena(glm::vec2(25, 0), glm::vec2(12, 4));
+        contentManager.createHouse(glm::vec3(0, 0, -8));
+        contentManager.createGround(glm::vec3(0, -1, 0), glm::vec2(100, 20));
+        contentManager.createArena(glm::vec2(10, 0), glm::vec2(15, 8));
+        contentManager.createArena(glm::vec2(36, 0), glm::vec2(15, 8));
 
         FikaServers::getECSManager().saveEntities("assets/levels/oneCreateLevel.json");
     }

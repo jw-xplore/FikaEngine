@@ -5,7 +5,7 @@
                 "components": [
                     {
                         "id": 7099,
-                        "interactiveLayers": 11,
+                        "interactiveLayers": 15,
                         "layers": 2,
                         "shape": {
                             "height": 2.0,
@@ -31,7 +31,7 @@
                             0.0,
                             1.0
                         ],
-                        "type": 1
+                        "type": 0
                     },
                     {
                         "id": 8974,
@@ -114,13 +114,99 @@
                 "components": [
                     {
                         "id": 7099,
-                        "interactiveLayers": 1,
+                        "interactiveLayers": 7,
                         "layers": 1,
                         "shape": {
                             "type": 2,
-                            "x": 12.0,
+                            "x": 8.0,
                             "y": 2.0,
                             "z": 4.0
+                        },
+                        "tag": 0,
+                        "transform": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            0.0,
+                            -1.0,
+                            -8.0,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "id": 8974,
+                        "meshPath": "assets/models/ph_house0.obj",
+                        "meshTag": "house0",
+                        "shaderFPath": "assets/common/shaders/basic.frag",
+                        "shaderTag": "basic",
+                        "shaderVPath": "assets/common/shaders/basic.vert",
+                        "texturePath": "assets/textures/ph_house0.png",
+                        "textureTag": "house0"
+                    }
+                ],
+                "name": "house0"
+            }
+        },
+        {
+            "entity": {
+                "components": [
+                    {
+                        "id": 2058,
+                        "transform": [
+                            0.9999999403953552,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            -4.371138828673793e-08,
+                            1.0,
+                            0.0,
+                            0.0,
+                            -1.0,
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            -1.0,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    {
+                        "id": 8974,
+                        "meshPath": "",
+                        "meshTag": "quad",
+                        "shaderFPath": "assets/common/shaders/basic.frag",
+                        "shaderTag": "basic",
+                        "shaderVPath": "assets/common/shaders/basic.vert",
+                        "texturePath": "assets/textures/ground.png",
+                        "textureTag": "ground"
+                    }
+                ],
+                "name": "ground"
+            }
+        },
+        {
+            "entity": {
+                "components": [
+                    {
+                        "id": 7099,
+                        "interactiveLayers": 11,
+                        "layers": 2,
+                        "shape": {
+                            "type": 2,
+                            "x": 15.0,
+                            "y": 2.0,
+                            "z": 8.0
                         },
                         "tag": 0,
                         "transform": [
@@ -144,7 +230,17 @@
                         "type": 2
                     },
                     {
-                        "id": 31612
+                        "id": 31612,
+                        "waves": [
+                            {
+                                "spawnCount": 1,
+                                "spawnDelay": 1.0
+                            },
+                            {
+                                "spawnCount": 1,
+                                "spawnDelay": 1.0
+                            }
+                        ]
                     }
                 ],
                 "name": "arena"
@@ -159,9 +255,9 @@
                         "layers": 1,
                         "shape": {
                             "type": 2,
-                            "x": 12.0,
+                            "x": 15.0,
                             "y": 2.0,
-                            "z": 4.0
+                            "z": 8.0
                         },
                         "tag": 0,
                         "transform": [
@@ -177,7 +273,7 @@
                             0.0,
                             1.0,
                             0.0,
-                            25.0,
+                            36.0,
                             0.0,
                             0.0,
                             1.0
@@ -185,7 +281,13 @@
                         "type": 2
                     },
                     {
-                        "id": 31612
+                        "id": 31612,
+                        "waves": [
+                            {
+                                "spawnCount": 1,
+                                "spawnDelay": 1.0
+                            }
+                        ]
                     }
                 ],
                 "name": "arena"

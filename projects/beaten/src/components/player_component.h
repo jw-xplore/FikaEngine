@@ -31,7 +31,7 @@ private:
 
 	float speed = 10;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
-	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
+	glm::vec3 cameraOffset = glm::vec3(0, 1, 6);
 
 	// Components
 	MeshComponent* meshCmp = nullptr;

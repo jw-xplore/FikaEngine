@@ -32,12 +32,12 @@ void PlayerComponent::start()
     meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 20.0f, 0.5f));
 
     // Animation setup
-    float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
-    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime();
+    float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime() * 1.5f;
+    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime() * 1.0f;;
 
-    spritesheetCmp->addAnimation("die", 1, 0.1f);
+    spritesheetCmp->addAnimation("die", 3, 0.8f);
     spritesheetCmp->addAnimation("damaged", 1, 1.0f);
-    spritesheetCmp->addAnimation("attack3", 3, attackTime0);
+    spritesheetCmp->addAnimation("attack3", 3, attackTime1);
     spritesheetCmp->addAnimation("attack2", 2, attackTime0);
     spritesheetCmp->addAnimation("attack1", 2, attackTime0);
     spritesheetCmp->addAnimation("attack0", 2, attackTime0);
@@ -60,8 +60,19 @@ void PlayerComponent::start()
 
 void PlayerComponent::update(float dt)
 {
-    movement(dt);
+    if (!healthCmp->isAlive())
+    {
+        spritesheetCmp->selectAnimation("die");
+        spritesheetCmp->setAnimationLooping(false);
+        character.slowdown(dt);
+        meleeCmp->cancelCurrentAttack();
+
+        updateCamera(dt);
+        return;
+    }
+
     attack(dt);
+    movement(dt);
     animationHandling(dt);
     hudUpdate(dt);
 
@@ -115,7 +126,13 @@ void PlayerComponent::movement(float dt)
         lastDirection = glm::normalize(lastDirection);
     }
 
-    glm::vec3 velocity = glm::vec3(right, 0, forward) * speed;
+    glm::vec3 velocity = glm::vec3(0);
+    
+    if (!meleeCmp->isAttacking())
+    {
+        velocity = glm::vec3(right, 0, forward)* speed;
+    }
+
     character.move(dt, velocity);
 
     // Dashing

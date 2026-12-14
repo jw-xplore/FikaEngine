@@ -25,7 +25,6 @@ void ArenaComponent::start()
 	);
 
 	// Test setup
-	addWave(1, 0);
 	addWave(1, 1);
 }
 
@@ -89,11 +88,36 @@ nlohmann::json ArenaComponent::serialize()
 	nlohmann::json js = nlohmann::json::object();
 	js["id"] = componentId;
 
+	size_t size = waves.size();
+
+	nlohmann::json jsonWaves = nlohmann::json::array();
+
+	for (ArenaWave& wave : waves)
+	{
+		nlohmann::json jsonWave = nlohmann::json();
+		jsonWave["spawnCount"] = wave.spawnCount;
+		jsonWave["spawnDelay"] = wave.spawnDelay;
+		jsonWaves.push_back(jsonWave);
+	}
+
+	js["waves"] = jsonWaves;
+
 	return js;
 }
 
 void ArenaComponent::deserialize(nlohmann::json js)
 {
+	nlohmann::json jsonWaves = js["waves"];
+
+	for (auto& jsonWave : jsonWaves.items())
+	{
+		nlohmann::json value = jsonWave.value();
+
+		int spawnCount = value["spawnCount"];
+		float spawnDelay = value["spawnCount"];
+
+		addWave(spawnCount, spawnDelay);
+	}
 
 }
 

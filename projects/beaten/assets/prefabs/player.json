@@ -38,16 +38,16 @@
                 "shaderFPath": "assets/common/shaders/basic.frag",
                 "shaderTag": "basic",
                 "shaderVPath": "assets/common/shaders/basic.vert",
-                "texturePath": "assets/textures/cobol.png",
+                "texturePath": "assets/textures/playersheet0.png",
                 "textureTag": "char"
             },
             {
                 "id": 31550
             },
             {
-                "columns": 8,
+                "columns": 4,
                 "id": 5488,
-                "rows": 4
+                "rows": 8
             },
             {
                 "id": 32176

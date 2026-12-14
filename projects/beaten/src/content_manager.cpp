@@ -63,6 +63,30 @@ void ContentManager::makePrefabs(std::initializer_list<Entity*> entities)
     */
 }
 
+Entity& ContentManager::createGround(glm::vec3 position, glm::vec2 scale)
+{
+    GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
+    MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
+    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/ground.png", "ground");
+    ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+
+    ECSManager& ecsManager = FikaServers::getECSManager();
+
+    Entity* entity = FikaServers::getECSManager().addEntity("ground");
+
+    // Transform
+    TransformComponent* transformCmp = dynamic_cast<TransformComponent*>(ecsManager.addComponent(entity, TransformComponent::componentId));
+    transformCmp->getTransform()->setPosition(position);
+    transformCmp->getTransform()->setRotation(glm::vec3(90, 0, 0));
+
+    // Mesh
+    MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
+    meshCmp->getMeshInstance()->setCustomScale(glm::vec3(scale.x, scale.y, 1));
+
+    return *entity;
+}
+
 Entity& ContentManager::createPlayer(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
@@ -142,6 +166,37 @@ Entity& ContentManager::createWall(glm::vec3 position, bool solid)
     return *entity;
 }
 
+Entity& ContentManager::createHouse(glm::vec3 position)
+{
+    GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
+    MeshResource* customMesh = gResourceManager.loadMesh("assets/models/ph_house0.obj", "house0");
+    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/ph_house0.png", "house0");
+    ShaderResource* basicShader = gResourceManager.getShader("basic");
+
+    ECSManager& ecsManager = FikaServers::getECSManager();
+
+    Entity* entity = FikaServers::getECSManager().addEntity("house0");
+
+    // RB
+    RigidBodyComponent* rb = dynamic_cast<RigidBodyComponent*>(ecsManager.addComponent(entity, RigidBodyComponent::componentId));
+    rb->setBoxCollider(glm::vec3(8, 2, 4));
+    rb->setType(EBodyType::Static);
+
+    position += glm::vec3(0, -1, 0);
+    rb->getTransform()->setPosition(position);
+
+    rb->setLayer(LAYER_ENVIRONMENT);
+    rb->addInteractiveLayer(LAYER_ENVIRONMENT);
+    rb->addInteractiveLayer(LAYER_PLAYER);
+    rb->addInteractiveLayer(LAYER_ENEMY);
+
+    // Mesh
+    MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(ecsManager.addComponent(entity, MeshComponent::componentId));
+    meshCmp->setup(*customMesh, *basicShader, customTexture);
+
+    return *entity;
+}
+
 Entity& ContentManager::createEnemy(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
@@ -184,7 +239,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     spritesheetCmp->setupSheet(5, 4);
     spritesheetCmp->addAnimation("die", 3, 0.8f);
     spritesheetCmp->addAnimation("damaged", 1, 1.0f);
-    spritesheetCmp->addAnimation("attack", 3, attackTime0);
+    spritesheetCmp->addAnimation("attack", 3, attackTime0 * 0.9f);
     spritesheetCmp->addAnimation("run", 4, 0.75f);
     spritesheetCmp->addAnimation("idle", 2, 1.0f);
 

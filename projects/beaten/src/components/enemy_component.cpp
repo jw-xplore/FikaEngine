@@ -35,6 +35,7 @@ void EnemyComponent::update(float dt)
 		spritesheetCmp->selectAnimation("die");
 		spritesheetCmp->setAnimationLooping(false);
 		character.slowdown(dt);
+		meleeCmp->cancelCurrentAttack();
 
 		dyingTimer -= dt;
 		if (dyingTimer <= 0)

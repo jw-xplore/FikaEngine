@@ -292,6 +292,12 @@ namespace FikaEditor
         nlohmann::json meshCmpJson = meshJsonFromPrefab(prefabToLoad);
         std::cout << meshCmpJson;
 
+        // Meshless
+        if (meshCmpJson == "")
+        {
+            return;
+        }
+
         // Meshes
         std::string meshPath = meshCmpJson["meshPath"];
 
@@ -446,6 +452,12 @@ namespace FikaEditor
 
         if (meshCmpJson == "")
         {
+            // Add debug cube
+            GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
+            MeshResource* meshRes = gResourceManager.getMesh(GPUResourceManager::MESH_CUBE);
+            ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
+
+            MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&transform->getTransform()->getGlobalTransform(), *meshRes, *basicShader);
             return;
         }
 

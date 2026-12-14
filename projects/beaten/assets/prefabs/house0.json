@@ -1,0 +1,48 @@
+{
+    "entity": {
+        "components": [
+            {
+                "id": 7099,
+                "interactiveLayers": 7,
+                "layers": 1,
+                "shape": {
+                    "type": 2,
+                    "x": 8.0,
+                    "y": 2.0,
+                    "z": 4.0
+                },
+                "tag": 0,
+                "transform": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    -1.0,
+                    0.0,
+                    1.0
+                ],
+                "type": 0
+            },
+            {
+                "id": 8974,
+                "meshPath": "assets/models/ph_house0.obj",
+                "meshTag": "house0",
+                "shaderFPath": "assets/common/shaders/basic.frag",
+                "shaderTag": "basic",
+                "shaderVPath": "assets/common/shaders/basic.vert",
+                "texturePath": "assets/textures/ph_house0.png",
+                "textureTag": "house0"
+            }
+        ],
+        "name": "house0"
+    }
+}

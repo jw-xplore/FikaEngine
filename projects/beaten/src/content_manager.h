@@ -20,7 +20,9 @@ public:
 	void makePrefabs(std::initializer_list<Entity*> entities);
 
 	static Entity& createPlayer(glm::vec3 position);
+	static Entity& createGround(glm::vec3 position, glm::vec2 scale);
 	static Entity& createWall(glm::vec3 position, bool solid = true);
+	static Entity& createHouse(glm::vec3 position);
 	static Entity& createEnemy(glm::vec3 position);
 	static Entity& createArena(glm::vec2 position, glm::vec2 size);
 };
