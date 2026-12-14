@@ -35,6 +35,7 @@ namespace FikaEngine
 		int registerUpdaters(ComponentUpdater* system);
 		Entity* addEntity(std::string name = "");
 		void removeEntity(Entity& entity);
+		void clearEntities();
 		ECSComponent* addComponent(Entity* entity, unsigned int componentId);
 		ECSComponent* findComponent(Entity& entity, unsigned int componentId);
 		Transform* findEntityTransform(Entity& entity);
@@ -47,6 +48,7 @@ namespace FikaEngine
 		nlohmann::json serializeEntities();
 		nlohmann::json serializeEditorEntities();
 		void overrideJsonEntityTransform(nlohmann::json& jsonEntity, glm::mat4& transform);
+		Transform& transformFromJsonEntity(nlohmann::json& jsonEntity);
 		bool saveEntity(Entity& entity, const char* filePath);
 		bool saveEntities(const char* filePath);
 		bool loadEntities(const char* filePath);

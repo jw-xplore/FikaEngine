@@ -72,6 +72,17 @@ namespace FikaEngine
 		entities.remove(&entity);
   	}
 
+	void ECSManager::clearEntities()
+	{
+		for (auto& updators : componentIdUpdaters)
+		{
+			updators.second->clear();
+		}
+
+		entities.deallocate();
+		entityComponets.clear();
+	}
+
 	ECSComponent* ECSManager::addComponent(Entity* entity, unsigned int componentId)
 	{
 		bool systemExist = componentIdUpdaters.find(componentId) != componentIdUpdaters.end();
@@ -141,6 +152,15 @@ namespace FikaEngine
 		jsonEntity["name"] = entity.getName();
 		jsonEntity["components"] = jsonComponents;
 
+		std::string prefabPath = "";
+		if (entity.getSourcePrefab())
+		{
+			Prefab* pref = entity.getSourcePrefab();
+			prefabPath = pref->path;
+		}
+
+		jsonEntity["prefab"] = prefabPath;
+
 		js["entity"] = jsonEntity;
 		return js;
 	}
@@ -193,6 +213,16 @@ namespace FikaEngine
 			Transform* transform = findEntityTransform(entity);
 
 			nlohmann::json jsonEntity = entity.getSourcePrefab()->data;
+
+			std::string prefabPath = "";
+			if (entity.getSourcePrefab())
+			{
+				Prefab* pref = entity.getSourcePrefab();
+				prefabPath = pref->path;
+			}
+
+			jsonEntity["entity"]["prefab"] = prefabPath;
+
 			overrideJsonEntityTransform(jsonEntity, transform->getGlobalTransform());
 			jsonEntities.push_back(jsonEntity);
 		}
@@ -216,6 +246,24 @@ namespace FikaEngine
 				return;
 			}
 		}
+	}
+
+	Transform& ECSManager::transformFromJsonEntity(nlohmann::json& jsonEntity)
+	{
+		Transform transform;
+		nlohmann::json& jsonComponent = jsonEntity["entity"]["components"];
+
+		for (auto& jsComp : jsonComponent.items())
+		{
+			unsigned int id = jsComp.value()["id"];
+			if (id == TransformComponent::componentId || id == RigidBodyComponent::componentId)
+			{
+				transform.deserialize(jsComp.value()["transform"]);
+				return transform;
+			}
+		}
+
+		return transform;
 	}
 
 	bool ECSManager::saveEntity(Entity& entity, const char* filePath)

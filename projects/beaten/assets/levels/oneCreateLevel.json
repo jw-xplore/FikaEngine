@@ -58,7 +58,8 @@
                         "id": 11740
                     }
                 ],
-                "name": "player"
+                "name": "player",
+                "prefab": ""
             }
         },
         {
@@ -106,7 +107,8 @@
                         "textureTag": "crate"
                     }
                 ],
-                "name": "wall"
+                "name": "wall",
+                "prefab": ""
             }
         },
         {
@@ -154,7 +156,8 @@
                         "textureTag": "house0"
                     }
                 ],
-                "name": "house0"
+                "name": "house0",
+                "prefab": ""
             }
         },
         {
@@ -192,7 +195,8 @@
                         "textureTag": "ground"
                     }
                 ],
-                "name": "ground"
+                "name": "ground",
+                "prefab": ""
             }
         },
         {
@@ -243,7 +247,8 @@
                         ]
                     }
                 ],
-                "name": "arena"
+                "name": "arena",
+                "prefab": ""
             }
         },
         {
@@ -290,7 +295,8 @@
                         ]
                     }
                 ],
-                "name": "arena"
+                "name": "arena",
+                "prefab": ""
             }
         }
     ]

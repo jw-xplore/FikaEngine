@@ -246,3 +246,9 @@ void ArenaComponentUpdater::removeComponent(ECSComponent& component)
 	assert(casted != nullptr);
 	components.remove(casted);
 }
+
+void ArenaComponentUpdater::clear()
+{
+	entityOwnedComponents.clear();
+	components.deallocate();
+}

@@ -14,7 +14,7 @@ namespace FikaEngine
 		unsigned int id = 0;
 		std::string name;
 		void setId(unsigned int id);
-		Prefab* sourcePrefab;
+		Prefab* sourcePrefab = nullptr;
 
 	public:
 		Entity();

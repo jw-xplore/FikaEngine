@@ -43,6 +43,7 @@
                 "textureTag": "crate"
             }
         ],
-        "name": "wall"
+        "name": "wall",
+        "prefab": ""
     }
 }

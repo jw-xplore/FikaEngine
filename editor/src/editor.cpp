@@ -10,6 +10,7 @@
 #include "platform/inputs/input_manager.h"
 #include "glm/ext/matrix_projection.hpp"
 #include <limits>
+#include "core/filemanagement/file_manager.h"
 
 #include "fika_engine.h"
 
@@ -69,6 +70,15 @@ namespace FikaEditor
                 levelPathBinary += levelName;
                 saveLevel(levelPathSource.c_str());
                 saveLevel(levelPathBinary.c_str());
+            }
+
+            // Load level
+            if (ImGui::Button("Load level"))
+            {
+                std::string levelPathBinary = workingDirectory;
+                levelPathBinary += "assets/levels/";
+                levelPathBinary += levelName;
+                loadLevel(levelPathBinary.c_str());
             }
 
             // Run game
@@ -223,7 +233,9 @@ namespace FikaEditor
                 return;
             }
 
-            placeObject(pos);
+            Transform* placedTransform = nullptr;
+            placeObject(*activePrefab, placedTransform);
+            placedTransform->setLocalPosition(pos);
         }
     }
 
@@ -318,6 +330,44 @@ namespace FikaEditor
         }
 
         // TODO: Shaders
+    }
+
+    bool Editor::loadLevel(const char* path)
+    {
+        nlohmann::json jsonRes;
+        bool loaded = FileManager::loadJson(jsonRes, path);
+
+        if (!loaded)
+        {
+            return false;
+        }
+
+        // Cleanup
+        FikaServers::getECSManager().clearEntities();
+
+        // Create entities
+        nlohmann::json jsonEntities = jsonRes["entities"];
+
+        for (auto& jsEnt : jsonEntities.items())
+        {
+            nlohmann::json value = jsEnt.value();
+            std::string prefabPath = value["entity"]["prefab"];
+            Prefab* prefab = FikaServers::getGameResourceManager().getLoadedPrefab(prefabPath);
+
+            if (!prefab)
+            {
+                std::cout << "loadLevel - failed to place prefab: " << path << "\n";
+                continue;
+            }
+
+            Transform* placedTransform = nullptr;
+            glm::mat4 targetTransform = FikaServers::getECSManager().transformFromJsonEntity(value).getGlobalTransform();
+
+            placeObject(*prefab, placedTransform);
+            placedTransform->setGlobalTransform(targetTransform);
+        }
+
+        return true;
     }
 
     void Editor::saveLevel(const char* path)
@@ -435,20 +485,20 @@ namespace FikaEditor
     }
 
 
-    void Editor::placeObject(glm::vec3 position)
+    Entity* Editor::placeObject(Prefab& prefab, Transform*& outTransform)
     {
         GPUResourceManager& gpuResourceManager = FikaServers::getGPUResourceManager();
         ShaderResource* basicShader = gpuResourceManager.getShader("basic");
         //MeshResource& customMesh = gResourceManager->getMesh("cube");
 
         Entity* entity = FikaServers::getECSManager().addEntity();
-        entity->setSourcePrefab(activePrefab);
+        entity->setSourcePrefab(&prefab);
 
         TransformComponent* transform = dynamic_cast<TransformComponent*>(FikaServers::getECSManager().addComponent(entity, TransformComponent::componentId));
-        transform->getTransform()->setPosition(position);
+        outTransform = transform->getTransform();
 
         // Translate mesh instance 
-        nlohmann::json meshCmpJson = meshJsonFromPrefab(*activePrefab);
+        nlohmann::json meshCmpJson = meshJsonFromPrefab(prefab);
 
         if (meshCmpJson == "")
         {
@@ -458,7 +508,7 @@ namespace FikaEditor
             ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
             MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&transform->getTransform()->getGlobalTransform(), *meshRes, *basicShader);
-            return;
+            return entity;
         }
 
         // Mesh
@@ -505,6 +555,8 @@ namespace FikaEditor
         MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(FikaServers::getECSManager().addComponent(entity, MeshComponent::componentId));
         meshCmp->setup(*meshRes, *basicShader, nullptr);
         meshCmp->setTexture(*textureRes);
+
+        return entity;
     }
 
     nlohmann::json Editor::meshJsonFromPrefab(Prefab& prefab)

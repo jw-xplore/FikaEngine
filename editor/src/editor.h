@@ -49,13 +49,14 @@ namespace FikaEditor
 		bool loadProject();
 		void loadProjectPrefabs();
 		void loadPrefab(Prefab& prefabToLoad);
+		bool loadLevel(const char* path);
 		void saveLevel(const char* path);
 		void runGame();
 		void debugUI(GLFWwindow* window);
 
 		glm::vec3 positionFromScreenSpace();
 		glm::vec3 screenToWorldGround(const glm::vec2 mouse, const glm::vec2 screenSize, const glm::mat4& view, const glm::mat4& projection);
-		void placeObject(glm::vec3 position);
+		Entity* placeObject(Prefab& prefab, Transform*& outTransform);
 		nlohmann::json meshJsonFromPrefab(Prefab& prefab);
 
 		void selectPrefab();

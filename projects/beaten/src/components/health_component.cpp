@@ -103,3 +103,9 @@ void HealthComponentUpdater::removeComponent(ECSComponent& component)
 	assert(casted != nullptr);
 	components.remove(casted);
 }
+
+void HealthComponentUpdater::clear()
+{
+	entityOwnedComponents.clear();
+	components.deallocate();
+}

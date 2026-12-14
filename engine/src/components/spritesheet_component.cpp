@@ -167,4 +167,10 @@ namespace FikaEngine
 		assert(casted != nullptr);
 		components.remove(casted);
 	}
+
+	void SpritesheetComponentUpdater::clear()
+	{
+		entityOwnedComponents.clear();
+		components.deallocate();
+	}
 }

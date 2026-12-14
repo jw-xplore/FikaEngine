@@ -179,3 +179,9 @@ void EnemyComponentUpdater::removeComponent(ECSComponent& component)
 	assert(casted != nullptr);
 	components.remove(casted);
 }
+
+void EnemyComponentUpdater::clear()
+{
+	entityOwnedComponents.clear();
+	components.deallocate();
+}

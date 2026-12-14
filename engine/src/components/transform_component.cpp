@@ -78,4 +78,9 @@ namespace FikaEngine
 		components.remove(casted);
 	}
 
+	void TransformComponentUpdater::clear()
+	{
+		entityOwnedComponents.clear();
+		components.deallocate();
+	}
 } // namespace FikaEngine

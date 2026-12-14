@@ -54,5 +54,6 @@ namespace FikaEngine
 		void update(float dt) override;
 		ECSComponent* addComponent() override;
 		void removeComponent(ECSComponent& component) override;
+		void clear() override;
 	};
 } // namespace FikaEngine

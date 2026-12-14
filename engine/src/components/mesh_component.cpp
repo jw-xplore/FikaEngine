@@ -164,4 +164,11 @@ namespace FikaEngine
 		assert(casted != nullptr);
 		components.remove(casted);
 	}
+
+	void MeshComponentUpdater::clear()
+	{
+		entityOwnedComponents.clear();
+		components.deallocate();
+	}
+
 } // namespace FikaEngine

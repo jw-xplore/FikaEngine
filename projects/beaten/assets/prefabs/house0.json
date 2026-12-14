@@ -43,6 +43,7 @@
                 "textureTag": "house0"
             }
         ],
-        "name": "house0"
+        "name": "house0",
+        "prefab": ""
     }
 }

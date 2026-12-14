@@ -33,6 +33,7 @@
                 "textureTag": "ground"
             }
         ],
-        "name": "ground"
+        "name": "ground",
+        "prefab": ""
     }
 }

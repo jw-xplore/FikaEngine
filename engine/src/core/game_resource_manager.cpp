@@ -107,7 +107,8 @@ namespace FikaEngine
 		for (const auto& entry : std::filesystem::directory_iterator(path))
 		{
 			Prefab pref;
-			std::string prefPath = entry.path().string();
+			std::string strPath(path);
+			std::string prefPath = strPath + "/" + entry.path().filename().string();
 			loadPrefab(prefPath.c_str(), pref);
 
 			loadedPrefabs[prefPath] = pref;

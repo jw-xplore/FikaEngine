@@ -160,4 +160,10 @@ namespace FikaEngine
 		assert(casted != nullptr);
 		components.remove(casted);
 	}
+
+	void RigidBodyComponentUpdater::clear()
+	{
+		entityOwnedComponents.clear();
+		components.deallocate();
+	}
 } // namespace FikaEngine

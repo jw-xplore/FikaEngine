@@ -218,3 +218,9 @@ void MeleeComponentUpdater::removeComponent(ECSComponent& component)
 	assert(casted != nullptr);
 	components.remove(casted);
 }
+
+void MeleeComponentUpdater::clear()
+{
+	entityOwnedComponents.clear();
+	components.deallocate();
+}

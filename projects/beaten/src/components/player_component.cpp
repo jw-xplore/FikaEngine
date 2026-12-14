@@ -256,3 +256,9 @@ void PlayerComponentUpdater::removeComponent(ECSComponent& component)
     assert(casted != nullptr);
     components.remove(casted);
 }
+
+void PlayerComponentUpdater::clear()
+{
+    entityOwnedComponents.clear();
+    components.deallocate();
+}
