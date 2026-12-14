@@ -146,6 +146,165 @@
                 "name": "wall",
                 "prefab": "C:/Projects/Prog/FikaEngine/projects/beaten/assets/prefabs/wall.json"
             }
+        },
+        {
+            "entity": {
+                "components": [
+                    {
+                        "id": 7099,
+                        "interactiveLayers": 11,
+                        "layers": 2,
+                        "shape": {
+                            "height": 2.0,
+                            "radius": 0.5,
+                            "type": 3
+                        },
+                        "tag": 0,
+                        "transform": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            -3.0,
+                            0.0,
+                            -3.0,
+                            1.0
+                        ],
+                        "type": 1
+                    },
+                    {
+                        "id": 8974,
+                        "meshPath": "",
+                        "meshTag": "quad",
+                        "shaderFPath": "assets/common/shaders/basic.frag",
+                        "shaderTag": "basic",
+                        "shaderVPath": "assets/common/shaders/basic.vert",
+                        "texturePath": "assets/textures/playersheet0.png",
+                        "textureTag": "char"
+                    },
+                    {
+                        "id": 31550
+                    },
+                    {
+                        "columns": 4,
+                        "id": 5488,
+                        "rows": 8
+                    },
+                    {
+                        "id": 32176
+                    },
+                    {
+                        "id": 11740
+                    }
+                ],
+                "name": "player",
+                "prefab": "C:/Projects/Prog/FikaEngine/projects/beaten/assets/prefabs/player.json"
+            }
+        },
+        {
+            "entity": {
+                "components": [
+                    {
+                        "id": 7099,
+                        "interactiveLayers": 7,
+                        "layers": 1,
+                        "shape": {
+                            "type": 2,
+                            "x": 8.0,
+                            "y": 2.0,
+                            "z": 4.0
+                        },
+                        "tag": 0,
+                        "transform": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            -8.300000190734863,
+                            0.0,
+                            -9.19999885559082,
+                            1.0
+                        ],
+                        "type": 0
+                    },
+                    {
+                        "id": 8974,
+                        "meshPath": "assets/models/ph_house0.obj",
+                        "meshTag": "house0",
+                        "shaderFPath": "assets/common/shaders/basic.frag",
+                        "shaderTag": "basic",
+                        "shaderVPath": "assets/common/shaders/basic.vert",
+                        "texturePath": "assets/textures/ph_house0.png",
+                        "textureTag": "house0"
+                    }
+                ],
+                "name": "house0",
+                "prefab": "C:/Projects/Prog/FikaEngine/projects/beaten/assets/prefabs/house0.json"
+            }
+        },
+        {
+            "entity": {
+                "components": [
+                    {
+                        "id": 7099,
+                        "interactiveLayers": 1,
+                        "layers": 1,
+                        "shape": {
+                            "type": 2,
+                            "x": 0.0,
+                            "y": 2.0,
+                            "z": 0.0
+                        },
+                        "tag": 0,
+                        "transform": [
+                            8.399995803833008,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            3.9999983310699463,
+                            0.0,
+                            10.5,
+                            0.0,
+                            -3.0,
+                            1.0
+                        ],
+                        "type": 2
+                    },
+                    {
+                        "id": 31612,
+                        "waves": [
+                            {
+                                "spawnCount": 1,
+                                "spawnDelay": 1.0
+                            }
+                        ]
+                    }
+                ],
+                "name": "arena",
+                "prefab": "C:/Projects/Prog/FikaEngine/projects/beaten/assets/prefabs/arena.json"
+            }
         }
     ]
 }

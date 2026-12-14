@@ -66,6 +66,7 @@ namespace FikaEngine
 		~Renderer();
 
 		void init();
+		void clear();
 
 		/**
 		 * @brief Render all mesh instances in list withing given projection.

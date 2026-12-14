@@ -56,6 +56,13 @@ namespace FikaEngine
 		glBindVertexArray(0);
 	}
 
+	void Renderer::clear()
+	{
+		meshes.deallocate();
+		canvases.deallocate();
+		linesData.lines.deallocate();
+	}
+
 	void Renderer::render(glm::mat4 mvp)
 	{
 		// Meshes

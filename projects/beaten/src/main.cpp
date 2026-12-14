@@ -50,10 +50,11 @@ void start()
     componentsInit();
     contentManager.init();
    
-    FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
+    //FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
+    FikaServers::getLevelManager().addLevel("test", "assets/levels/testLevel.json", new GameModeStory());
     FikaServers::getLevelManager().useLevel("test");
 
-    bool makePrefabs = true;
+    bool makePrefabs = false;
 
     if (makePrefabs)
     {
@@ -67,7 +68,7 @@ void start()
     }
 
 
-    bool load = false;
+    bool load = true;
 
     if (!load)
     {
@@ -78,7 +79,7 @@ void start()
         contentManager.createArena(glm::vec2(10, 0), glm::vec2(15, 8));
         contentManager.createArena(glm::vec2(36, 0), glm::vec2(15, 8));
 
-        FikaServers::getECSManager().saveEntities("assets/levels/oneCreateLevel.json");
+        //FikaServers::getECSManager().saveEntities("assets/levels/oneCreateLevel.json");
     }
     else
     {
@@ -98,7 +99,15 @@ void start()
 
 void update(float dt)
 {
-
+    // Test reload
+    InputManager input = FikaServers::getInputManager();
+    if (input.isKeyPressed(Key::R) || input.isGamepadButtonPressed(Gamepad::DPAD_Left))
+    {
+        FikaServers::getMainRenderer().clear();
+        FikaServers::getDebugRenderer().clear();
+        FikaServers::getECSManager().clearEntities();
+        FikaServers::getLevelManager().loadLevel("test");
+    }
 }
 
 int main()
