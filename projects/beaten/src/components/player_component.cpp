@@ -35,10 +35,14 @@ void PlayerComponent::start()
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();
     float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime();
 
-    spritesheetCmp->addAnimation("attack1", 5, attackTime0);
-    spritesheetCmp->addAnimation("attack", 5, attackTime1);
-    spritesheetCmp->addAnimation("run", 6, 0.75f);
-    spritesheetCmp->addAnimation("idle", 6, 1.0f);
+    spritesheetCmp->addAnimation("die", 1, 0.1f);
+    spritesheetCmp->addAnimation("damaged", 1, 1.0f);
+    spritesheetCmp->addAnimation("attack3", 3, attackTime0);
+    spritesheetCmp->addAnimation("attack2", 2, attackTime0);
+    spritesheetCmp->addAnimation("attack1", 2, attackTime0);
+    spritesheetCmp->addAnimation("attack0", 2, attackTime0);
+    spritesheetCmp->addAnimation("run", 4, 0.75f);
+    spritesheetCmp->addAnimation("idle", 3, 1.5f);
 
     spritesheetCmp->setAnimationPlaying(true);
 
@@ -160,16 +164,21 @@ void PlayerComponent::attack(float dt)
 
 void PlayerComponent::animationHandling(float dt)
 {
-    // Attack
-    if (meleeCmp->getCurrentAttack() >= 0 && meleeCmp->getCurrentAttack() < 3)
+    // Stunned
+    if (character.isStunned())
     {
-        spritesheetCmp->selectAnimation("attack");
+        spritesheetCmp->selectAnimation("damaged");
         spritesheetCmp->setAnimationLooping(false);
         return;
     }
-    else if (meleeCmp->getCurrentAttack() == 3)
+
+    // Attack
+    int currentAttack = meleeCmp->getCurrentAttack();
+
+    if (currentAttack >= 0)
     {
-        spritesheetCmp->selectAnimation("attack1");
+        std::string anim = "attack" + std::to_string(currentAttack);
+        spritesheetCmp->selectAnimation(anim);
         spritesheetCmp->setAnimationLooping(false);
         return;
     }

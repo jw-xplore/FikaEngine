@@ -67,7 +67,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
     MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
-    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/cobol.png", "char");
+    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/playersheet0.png", "char");
     ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
     ECSManager& ecsManager = FikaServers::getECSManager();
@@ -96,7 +96,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
-    spriteSheetCmp->setupSheet(4, 8);
+    spriteSheetCmp->setupSheet(8, 4);
 
     // Health
     HealthComponent* healthCmp = dynamic_cast<HealthComponent*>(ecsManager.addComponent(entity, HealthComponent::componentId));
@@ -146,7 +146,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
     MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
-    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/cobol_red.png", "enemy");
+    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/enemysheet0.png", "enemy");
     ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
     ECSManager& ecsManager = FikaServers::getECSManager();
@@ -180,15 +180,16 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     //float attackTime1 = meleeCmp->getAttacks()[1].getAttackTime();
 
     // Sprite sheet
-    SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
-    spriteSheetCmp->setupSheet(4, 8);
-    //spriteSheetCmp->addAnimation("attack1", 5, attackTime0);
-    spriteSheetCmp->addAnimation("attack", 5, attackTime0);
-    spriteSheetCmp->addAnimation("run", 6, 0.75f);
-    spriteSheetCmp->addAnimation("idle", 6, 1.0f);
+    SpritesheetComponent* spritesheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
+    spritesheetCmp->setupSheet(5, 4);
+    spritesheetCmp->addAnimation("die", 3, 0.8f);
+    spritesheetCmp->addAnimation("damaged", 1, 1.0f);
+    spritesheetCmp->addAnimation("attack", 3, attackTime0);
+    spritesheetCmp->addAnimation("run", 4, 0.75f);
+    spritesheetCmp->addAnimation("idle", 2, 1.0f);
 
-    spriteSheetCmp->selectAnimation("idle");
-    spriteSheetCmp->setAnimationPlaying(true);
+    spritesheetCmp->selectAnimation("idle");
+    spritesheetCmp->setAnimationPlaying(true);
 
     // Health
     HealthComponent* healthCmp = dynamic_cast<HealthComponent*>(ecsManager.addComponent(entity, HealthComponent::componentId));

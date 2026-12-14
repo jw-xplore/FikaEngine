@@ -51,7 +51,7 @@ void HealthComponent::dealDamage(int dmg)
 
 	if (hp <= 0 && !isDying)
 	{
-		onDeath.broadcast(*owner);
+ 		onDeath.broadcast(*owner);
 		isDying = true;
 	}
 }

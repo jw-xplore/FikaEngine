@@ -32,8 +32,8 @@ void EnemyComponent::update(float dt)
 {
 	if (!healthCmp->isAlive())
 	{
-		spritesheetCmp->selectAnimation("idle");
-		spritesheetCmp->setAnimationTime(0);
+		spritesheetCmp->selectAnimation("die");
+		spritesheetCmp->setAnimationLooping(false);
 		character.slowdown(dt);
 
 		dyingTimer -= dt;
@@ -111,16 +111,18 @@ void EnemyComponent::attack(float dt)
 
 void EnemyComponent::animationHandling(float dt)
 {
+	// Stunned
+	if (character.isStunned())
+	{
+		spritesheetCmp->selectAnimation("damaged");
+		spritesheetCmp->setAnimationLooping(false);
+		return;
+	}
+
 	// Attack
 	if (meleeCmp->getCurrentAttack() == 0)
 	{
 		spritesheetCmp->selectAnimation("attack");
-		spritesheetCmp->setAnimationLooping(false);
-		return;
-	}
-	else if (meleeCmp->getCurrentAttack() == 1)
-	{
-		spritesheetCmp->selectAnimation("attack1");
 		spritesheetCmp->setAnimationLooping(false);
 		return;
 	}

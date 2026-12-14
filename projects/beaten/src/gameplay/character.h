@@ -45,6 +45,7 @@ public:
 	void tossAway(glm::vec3 force, float stunTime = 0.0f);
 	void slowdown(float dt);
 
+	bool isStunned() { return stunTimer > 0.0f; }
 	bool isDashing() { return dashTimer > 0.0f; }
 	bool canDash();
 
