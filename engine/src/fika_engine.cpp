@@ -178,8 +178,6 @@ namespace FikaEngine
             glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
             FikaServers::getDebugRenderer().render(mainCamera->getViewProjection());
             glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-#elif
-            FikaServers::getDebugRenderer().render(mainCamera->getViewProjection());
 #endif
             debugUI(window.getHandle());
             

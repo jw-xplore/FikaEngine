@@ -198,7 +198,13 @@ void ArenaComponent::spawnCurrentWave()
 		srand(static_cast<unsigned int>(std::time(0)) + i);
 		int y = rand() % (max - min + 1) + min;
 
-		glm::vec3 pos = rbCmp->getTransform()->getLocalPosition() + glm::vec3(size.x * 0.5f, 0, y);
+		int side = rand() % (1 - 0 + 1) + 0;
+		if (side == 0)
+		{
+			side = -1;
+		}
+
+		glm::vec3 pos = rbCmp->getTransform()->getLocalPosition() + glm::vec3(side * size.x * 0.5f, 0, y);
 		Entity& enemy = ContentManager::createEnemy(pos);
 		
 		// Setup dying callback

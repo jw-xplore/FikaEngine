@@ -10,14 +10,14 @@ class Character
 private:
 	Body* body = nullptr;
 	RigidBodyComponent* rbCmp = nullptr;
-	float speed = 10.0f;
+	float speed = 6.0f;
 	float acceleration = 60.0f;
 	float decceleration = 80.0f;
 	glm::vec3 lastDirection = glm::vec3(-1, 0, 0);
 	glm::vec3 cameraOffset = glm::vec3(0, 2, 10);
 	
-	float dashSpeed = 20.0f;
-	float maxDashTime = 0.15f;
+	float dashSpeed = 14.0f;
+	float maxDashTime = 0.2f;
 	glm::vec3 dashDirection = glm::vec3(0.0f);
 	float dashTimer = 0.0f;
 
