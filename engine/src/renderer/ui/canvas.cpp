@@ -15,6 +15,11 @@ namespace FikaEngine
 		return true;
 	}
 
+	void Canvas::clear()
+	{
+		nodes.clear();
+	}
+
 	void Canvas::render()
 	{
 		for (const auto& node : nodes)

@@ -14,6 +14,10 @@ const unsigned int ArenaComponent::componentId;
 
 void ArenaComponent::start()
 {
+	isActive = false;
+	currentWave = 0;
+	waveTimer = 0;
+
 	gameMode = static_cast<GameModeStory*>(FikaServers::getLevelManager().getCurrentLevel()->gameMode);
 	rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
 

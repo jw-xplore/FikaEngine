@@ -78,6 +78,7 @@ namespace FikaEditor
                 std::string levelPathBinary = workingDirectory;
                 levelPathBinary += "assets/levels/";
                 levelPathBinary += levelName;
+
                 loadLevel(levelPathBinary.c_str());
             }
 
@@ -268,7 +269,8 @@ namespace FikaEditor
         metaData.name = js["project"];
         metaData.sourcePath = js["source_dir"];
 
-        std::string prefPath = metaData.sourcePath + "/assets/prefabs";
+        std::string prefPath(workingDirectory);
+        prefPath += "assets/prefabs";
         projectPrefabPath = prefPath.c_str();
 
         // Prefabs
@@ -352,11 +354,12 @@ namespace FikaEditor
         {
             nlohmann::json value = jsEnt.value();
             std::string prefabPath = value["entity"]["prefab"];
+            prefabPath = workingDirectory + prefabPath;
             Prefab* prefab = FikaServers::getGameResourceManager().getLoadedPrefab(prefabPath);
 
             if (!prefab)
             {
-                std::cout << "loadLevel - failed to place prefab: " << path << "\n";
+                std::cout << "loadLevel - failed to place prefab: " << prefabPath << "\n";
                 continue;
             }
 

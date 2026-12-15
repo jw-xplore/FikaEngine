@@ -80,6 +80,11 @@ void PlayerComponent::update(float dt)
     updateCamera(dt);
 }
 
+void PlayerComponent::onRemove()
+{
+    hud.canvas->clear();
+}
+
 nlohmann::json PlayerComponent::serialize()
 {
     nlohmann::json js = nlohmann::json::object();

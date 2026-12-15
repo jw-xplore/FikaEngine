@@ -35,6 +35,11 @@ namespace FikaEngine
 		{
 			if (!nextPool)
 			{
+				if (name == "Bodies overlaps")
+				{
+					int a = 5;
+				}
+
 				nextPool = new PoolAllocator<T>(name, size);
 				nextPool->depth = depth + 1;
 				unsigned int recommendation = (depth + 2) * size;

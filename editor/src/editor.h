@@ -21,7 +21,7 @@ namespace FikaEditor
 	class Editor
 	{
 	private:
-		char workingDirectory[256] = "C:/Projects/Prog/FikaEngine/build/projects/beaten/Debug/";
+		char workingDirectory[256] = "C:/Users/jakwer-4-local/LTUData/Personal/FikaEngine/build/projects/beaten/Debug/";
 		char executable[256] = "beaten.exe";
 		char levelName[256] = "testLevel.json";
 		//char activePrefabPath[256] = "C:/Projects/Prog/FikaEngine/build/projects/testgame/Debug/assets/prefabs/wall.json";

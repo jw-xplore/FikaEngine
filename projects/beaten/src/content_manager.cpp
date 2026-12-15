@@ -228,7 +228,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
     MeleeComponent* meleeCmp = dynamic_cast<MeleeComponent*>(ecsManager.addComponent(entity, MeleeComponent::componentId));
     meleeCmp->setAttackCollisionLayer(LAYER_PLAYER);
 
-    meleeCmp->getAttacks().push_back(MeleeAttack(20, 2.0f, 1.0f, 20.0f, 1.0f));
+    meleeCmp->getAttacks().push_back(MeleeAttack(20, 2.0f, 1.0f, 8.0f, 1.0f));
     //meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.75f, 5.0f, 0.25f));
 
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime();

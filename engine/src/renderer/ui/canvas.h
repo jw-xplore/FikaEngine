@@ -21,6 +21,7 @@ namespace FikaEngine
 		}
 
 		bool removeNode(const UINode& node);
+		void clear();
 
 		void render();
 	};
