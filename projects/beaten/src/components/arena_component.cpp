@@ -150,6 +150,11 @@ void ArenaComponent::addWave(int spawnCount, float spawnDelay)
 
 void ArenaComponent::onBodyEnter(Body& body)
 {
+	if (isActive)
+	{
+		return;
+	}
+
 	Entity* entity = FikaServers::getPhysicsSolver().getBodyEntity(body);
 
 	if (!entity || entity->getName() != "player")
