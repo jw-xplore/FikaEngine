@@ -53,6 +53,8 @@ private:
 
 	int currentAttack = -1;
 	std::vector<MeleeAttack> attacks;
+	bool usingHeavyAttack = false;
+	MeleeAttack heavyAttack;
 
 	void executeActiveAttack(float dt);
 
@@ -68,6 +70,7 @@ public:
 
 	bool canHit();
 	void startAttack(int attackId);
+	void startHeavyAttack();
 	void cancelCurrentAttack();
 	EMeleeAttackState getAttackState() { return attackState; }
 	void setDirection(const glm::vec3& direction) { attackDirection = direction; }
@@ -75,6 +78,9 @@ public:
 	int getCurrentAttack() { return currentAttack; }
 	int getNextAttack();
 	std::vector<MeleeAttack>& getAttacks() { return attacks; }
+	void setHeavyAttack(const MeleeAttack& attack);
+	MeleeAttack& getHeavyAttack() { return heavyAttack; }
+	bool isUsingHeavyAttack() { return usingHeavyAttack; }
 	void setAttackCollisionLayer(std::string name);
 };
 

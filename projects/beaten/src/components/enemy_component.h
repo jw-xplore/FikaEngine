@@ -4,6 +4,7 @@
 #include "core/pool_allocator.h"
 #include <fika_engine.h>
 #include "../gameplay/character.h"
+#include "../components/player_component.h"
 
 #include "melee_component.h"
 #include "health_component.h"
@@ -30,6 +31,7 @@ private:
 	HealthComponent* healthCmp = nullptr;
 
 	Transform* transform = nullptr;
+	PlayerComponent* player = nullptr;
 	Transform* playerTransform = nullptr;
 
 	float dyingTimer = 0.0f;

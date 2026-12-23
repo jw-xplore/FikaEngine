@@ -251,7 +251,7 @@ Entity& ContentManager::createEnemy(glm::vec3 position)
 
     // Enemy
     EnemyComponent* enemyCmp = dynamic_cast<EnemyComponent*>(ecsManager.addComponent(entity, EnemyComponent::componentId));
-    enemyCmp->getCharacter().setSpeed(6);
+    enemyCmp->getCharacter().setSpeed(3);
 
     return *entity;
 }

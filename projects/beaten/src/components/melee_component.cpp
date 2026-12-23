@@ -51,7 +51,12 @@ void MeleeComponent::executeActiveAttack(float dt)
 
 	attackTimer += dt;
 
+	// Select used attack
 	MeleeAttack& activeAttack = attacks[currentAttack];
+	if (usingHeavyAttack)
+	{
+		activeAttack = heavyAttack;
+	}
 
 	float collisionCheckTime = activeAttack.attackDelay + activeAttack.attackCheckTime;
 	float hangTime = collisionCheckTime + activeAttack.postAttackDelay;
@@ -125,6 +130,7 @@ void MeleeComponent::executeActiveAttack(float dt)
 		// Done
 		currentAttack = -1;
 		hitCheckDone = false;
+		usingHeavyAttack = false;
 		attackTimer = 0.0f;
 		attackState = EMeleeAttackState::None;
 	}
@@ -154,6 +160,13 @@ void MeleeComponent::startAttack(int attackId)
 	currentAttack = attackId;
 	hitCheckDone = false;
 	attackTimer = 0.0f;
+	usingHeavyAttack = false;
+}
+
+void MeleeComponent::startHeavyAttack()
+{
+	startAttack(0);
+	usingHeavyAttack = true;
 }
 
 void MeleeComponent::cancelCurrentAttack()
@@ -173,6 +186,17 @@ int MeleeComponent::getNextAttack()
 	}
 
 	return id;
+}
+
+void MeleeComponent::setHeavyAttack(const MeleeAttack& attack)
+{
+	heavyAttack = MeleeAttack(
+		attack.damage,
+		attack.distance,
+		attack.attackDelay,
+		attack.knockback,
+		attack.stunTime
+		);
 }
 
 void MeleeComponent::setAttackCollisionLayer(std::string name)

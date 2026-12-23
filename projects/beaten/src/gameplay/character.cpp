@@ -81,7 +81,7 @@ void Character::move(float dt, glm::vec3 direction)
     }
 }
 
-void Character::attack()
+void Character::attack(bool heavy)
 {
     // Stunned
     if (stunTimer > 0.0f)
@@ -92,7 +92,16 @@ void Character::attack()
 
     // Start next attack
     int attackId = meleeCmp->getNextAttack();
-    meleeCmp->startAttack(attackId);
+
+    if (heavy)
+    {
+        meleeCmp->startHeavyAttack();
+    }
+    else
+    {
+        meleeCmp->startAttack(attackId);
+    }
+
     spritesheetCmp->setAnimationTime(0.0f);
 }
 

@@ -30,10 +30,11 @@ void PlayerComponent::start()
     meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
     meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
     meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 20.0f, 0.5f));
+    meleeCmp->setHeavyAttack(MeleeAttack(20, 3.0f, 0.5f, 20.0f, 0.5f));
 
     // Animation setup
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime() * 1.5f;
-    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime() * 1.0f;;
+    float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime() * 1.0f;
 
     spritesheetCmp->addAnimation("die", 3, 0.8f);
     spritesheetCmp->addAnimation("damaged", 1, 1.0f);
@@ -125,19 +126,21 @@ void PlayerComponent::movement(float dt)
 
     // Apply movement
     lastDirection = glm::vec3(right, 0, forward);
+    bool isMoving = false;
 
-    if (right != 0 && forward != 0)
+    if (right != 0 || forward != 0)
     {
         lastDirection = glm::normalize(lastDirection);
+        isMoving = true;
     }
-
-    glm::vec3 velocity = glm::vec3(0);
     
-    if (!meleeCmp->isAttacking())
+    // Cancel attack
+    if (isMoving && meleeCmp->isAttacking())
     {
-        velocity = glm::vec3(right, 0, forward)* speed;
+        meleeCmp->cancelCurrentAttack();
     }
 
+    glm::vec3 velocity = glm::vec3(right, 0, forward) * speed;
     character.move(dt, velocity);
 
     // Dashing
@@ -164,6 +167,7 @@ void PlayerComponent::attack(float dt)
 
     // Keyboard
     bool attackInput = inputMngr.isKeyPressed(Key::Space);
+    bool heavyAttackInput = inputMngr.isKeyPressed(Key::F);
 
     // Gamepad
     if (!attackInput)
@@ -171,7 +175,12 @@ void PlayerComponent::attack(float dt)
         attackInput = inputMngr.isGamepadButtonPressed(Gamepad::A);
     }
 
-    if (!attackInput)
+    if (!heavyAttackInput)
+    {
+        heavyAttackInput = inputMngr.isGamepadButtonPressed(Gamepad::Y);
+    }
+
+    if (!attackInput && !heavyAttackInput)
     {
         return;
     }
@@ -180,7 +189,7 @@ void PlayerComponent::attack(float dt)
     EMeleeAttackState state = meleeCmp->getAttackState();
     if (state == EMeleeAttackState::None || state == EMeleeAttackState::Hanging)
     {
-        character.attack();
+        character.attack(heavyAttackInput);
     }
 }
 
@@ -199,9 +208,17 @@ void PlayerComponent::animationHandling(float dt)
 
     if (currentAttack >= 0)
     {
+        spritesheetCmp->setAnimationLooping(false);
+
+        // Heavy attck
+        if (meleeCmp->isUsingHeavyAttack())
+        {
+            spritesheetCmp->selectAnimation("attack3");
+            return;
+        }
+
         std::string anim = "attack" + std::to_string(currentAttack);
         spritesheetCmp->selectAnimation(anim);
-        spritesheetCmp->setAnimationLooping(false);
         return;
     }
 

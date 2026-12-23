@@ -39,7 +39,7 @@ public:
 
 	void init(Entity& owner);
 	void move(float dt, glm::vec3 direction);
-	void attack();
+	void attack(bool heavy = false);
 	void applyDamage(int damage);
 	void dash(glm::vec3 direction);
 	void tossAway(glm::vec3 force, float stunTime = 0.0f);

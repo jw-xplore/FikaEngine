@@ -23,6 +23,7 @@ void EnemyComponent::start()
 
 	// Find player ref
 	Entity& playerEntity = FikaServers::getGameManager().getPlayerEnity();
+	player = static_cast<PlayerComponent*>(FikaServers::getECSManager().findComponent(playerEntity, PlayerComponent::componentId));
 	playerTransform = FikaServers::getECSManager().findEntityTransform(playerEntity);
 
 	dyingTimer = 3.0f;
@@ -90,6 +91,11 @@ void EnemyComponent::movement(float dt)
 void EnemyComponent::attack(float dt)
 {
 	EMeleeAttackState state = meleeCmp->getAttackState();
+
+	if (player->getCharacter().isStunned())
+	{
+		return;
+	}
 
 	// Check is attacking
 	if (state == EMeleeAttackState::Attacking || state == EMeleeAttackState::Hitting)
