@@ -14,7 +14,10 @@ const unsigned int PlayerComponent::componentId;
 
 void PlayerComponent::start()
 {
-    FikaServers::getCameraManager().getMainCamera()->setRotation(270, -10);
+    Camera* camera = FikaServers::getCameraManager().getMainCamera();
+    cameraOffset = glm::vec3(0, 5, 25);
+    camera->setFov(10);
+    camera->setRotation(270, -10);
 
     // Setup components
     rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
@@ -30,7 +33,7 @@ void PlayerComponent::start()
     meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
     meleeCmp->getAttacks().push_back(MeleeAttack(10, 2.0f, 0.1f, 0.0f, 0.25f));
     meleeCmp->getAttacks().push_back(MeleeAttack(15, 2.0f, 0.2f, 20.0f, 0.5f));
-    meleeCmp->setHeavyAttack(MeleeAttack(20, 3.0f, 0.5f, 20.0f, 0.5f));
+    meleeCmp->setHeavyAttack(MeleeAttack(20, 3.0f, 0.3f, 20.0f, 0.5f));
 
     // Animation setup
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime() * 1.5f;

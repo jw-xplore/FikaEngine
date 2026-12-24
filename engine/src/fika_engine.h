@@ -32,6 +32,7 @@ Includes
 #include "renderer/camera/camera_manager.h"
 #include "renderer/camera/camera.h"
 #include "renderer/ui/ui_widgets.h"
+#include "renderer/skybox.h"
 
 // Physics
 #include "physics/physics.h"
@@ -80,6 +81,7 @@ namespace FikaEngine
 		float getDeltaTime();
 
 	private:
+		Skybox skybox;
 		float deltaTime = 1;
 
 		// Functions

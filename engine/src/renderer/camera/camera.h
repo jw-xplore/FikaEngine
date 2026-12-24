@@ -58,6 +58,8 @@ namespace FikaEngine
             lookAt(position + direction);
         }
 
+        void setFov(float fov) { this->fov = fov; }
+
         glm::mat4 getView() { return view; }
         glm::mat4 getProjection() { return projection; }
         glm::mat4 getViewProjection() { return projection * view; }

@@ -99,6 +99,7 @@ namespace FikaEngine
         FikaServers::getInputManager().init(window.getHandle());
         setup();
         glEnable(GL_DEPTH_TEST);
+        skybox.init();
 
         // Setup cameras
         FikaServers::getCameraManager().init(window);
@@ -169,16 +170,22 @@ namespace FikaEngine
             // Base game update
             FikaServers::getECSManager().update(dt);
             FikaServers::getPhysicsSolver().update(dt);
+            skybox.render(mainCamera->getViewProjection(), mainCamera->getProjection());
             FikaServers::getMainRenderer().render(mainCamera->getViewProjection());
             FikaServers::getAudioManager().update(dt);
             FikaServers::getLevelManager().updateCurrentLevel(dt);
 
             // Debug
 #if SHOW_DEBUG_MESHES == 1
+            FikaServers::getDebugRenderer().setEnableRendering(true);
+#elif SHOW_DEBUG_MESHES == 0
+            FikaServers::getDebugRenderer().setEnableRendering(false);
+#endif
+
             glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
             FikaServers::getDebugRenderer().render(mainCamera->getViewProjection());
             glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-#endif
+
             debugUI(window.getHandle());
             
 #if SHOW_DEBUG_CONSOLE == 1

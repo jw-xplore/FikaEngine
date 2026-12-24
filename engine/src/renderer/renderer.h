@@ -57,6 +57,7 @@ namespace FikaEngine
 	class Renderer
 	{
 	private:
+		bool enableRendering = true;
 		PoolAllocator<MeshInstance> meshes = PoolAllocator<MeshInstance>("Meshes");
 		PoolAllocator<Canvas> canvases = PoolAllocator<Canvas>("Canvases", 16);
 		LinesRenderData linesData;
@@ -89,5 +90,8 @@ namespace FikaEngine
 		bool removeCanvas(Canvas& canvas);
 
 		Line* addLine(Line line);
+
+		void setEnableRendering(bool enable) { enableRendering = enable; }
+		bool getEnableRendering() { return enableRendering; }
 	};
 } // namespace FikaEngine

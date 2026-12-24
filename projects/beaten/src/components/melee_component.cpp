@@ -52,19 +52,19 @@ void MeleeComponent::executeActiveAttack(float dt)
 	attackTimer += dt;
 
 	// Select used attack
-	MeleeAttack& activeAttack = attacks[currentAttack];
+	MeleeAttack* activeAttack = &attacks[currentAttack];
 	if (usingHeavyAttack)
 	{
-		activeAttack = heavyAttack;
+		activeAttack = &heavyAttack;
 	}
 
-	float collisionCheckTime = activeAttack.attackDelay + activeAttack.attackCheckTime;
-	float hangTime = collisionCheckTime + activeAttack.postAttackDelay;
+	float collisionCheckTime = activeAttack->attackDelay + activeAttack->attackCheckTime;
+	float hangTime = collisionCheckTime + activeAttack->postAttackDelay;
 
 	attackState = EMeleeAttackState::Attacking;
 
 
-	if (attackTimer > activeAttack.attackDelay && attackTimer < collisionCheckTime)
+	if (attackTimer > activeAttack->attackDelay && attackTimer < collisionCheckTime)
 	{
 		if (hitCheckDone)
 		{
@@ -75,7 +75,7 @@ void MeleeComponent::executeActiveAttack(float dt)
 
 		// Check collision
 		glm::vec3 start = transform->getLocalPosition();
-		float distance = activeAttack.distance;
+		float distance = activeAttack->distance;
 		
 		std::vector<Contact> hits;
 		bool hitFound = FikaServers::getPhysicsSolver().getCollisionSolver().raycastMultiple(hits, start, attackDirection, distance, attackCollisionLayers);
@@ -98,7 +98,7 @@ void MeleeComponent::executeActiveAttack(float dt)
 
 				if (healthCmp)
 				{
-					healthCmp->dealDamage(activeAttack.damage);
+					healthCmp->dealDamage(activeAttack->damage);
 				}
 
 				// Knockback
@@ -107,13 +107,13 @@ void MeleeComponent::executeActiveAttack(float dt)
 				PlayerComponent* playerCmp = static_cast<PlayerComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, PlayerComponent::componentId));
 				if (playerCmp)
 				{
-					playerCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
+					playerCmp->getCharacter().tossAway(dir * activeAttack->knockback, activeAttack->stunTime);
 				}
 
 				EnemyComponent* enemyCmp = static_cast<EnemyComponent*>(FikaServers::getECSManager().findComponent(*hitEntity, EnemyComponent::componentId));
 				if (enemyCmp)
 				{
-					enemyCmp->getCharacter().tossAway(dir * activeAttack.knockback, activeAttack.stunTime);
+					enemyCmp->getCharacter().tossAway(dir * activeAttack->knockback, activeAttack->stunTime);
 				}
 			}
 		}

@@ -65,6 +65,12 @@ namespace FikaEngine
 
 	void Renderer::render(glm::mat4 mvp)
 	{
+		if (!enableRendering)
+		{
+			linesData.lines.deallocate();
+			return;
+		}
+
 		// Meshes
 		for (size_t i = 0; i < meshes.getUsedAmount(); i++)
 		{
