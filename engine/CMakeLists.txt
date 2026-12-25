@@ -16,6 +16,19 @@ target_link_libraries(${ENGINE_NAME}
     miniaudio
 )
 
+target_precompile_headers(${ENGINE_NAME} PRIVATE
+    <vector>
+    <string>
+    <memory>
+    <map>
+    <memory>
+    <glm/glm.hpp>
+    <glad/glad.h>
+    <GLFW/glfw3.h>
+    <miniaudio.h>
+    <imgui.h>
+)
+
 if(WIN32)
     target_link_libraries(${ENGINE_NAME} PUBLIC opengl32)
 else()

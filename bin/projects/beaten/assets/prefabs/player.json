@@ -1,0 +1,65 @@
+{
+    "entity": {
+        "components": [
+            {
+                "id": 7099,
+                "interactiveLayers": 11,
+                "layers": 2,
+                "shape": {
+                    "height": 2.0,
+                    "radius": 0.5,
+                    "type": 3
+                },
+                "tag": 0,
+                "transform": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "type": 1
+            },
+            {
+                "id": 8974,
+                "meshPath": "",
+                "meshTag": "quad",
+                "shaderFPath": "assets/common/shaders/basic.frag",
+                "shaderTag": "basic",
+                "shaderVPath": "assets/common/shaders/basic.vert",
+                "texturePath": "assets/textures/player0.png",
+                "textureTag": "char"
+            },
+            {
+                "attackCollisionLayers": 4,
+                "id": 31550
+            },
+            {
+                "columns": 6,
+                "id": 5488,
+                "rows": 3
+            },
+            {
+                "hp": 100,
+                "id": 32176,
+                "maxHp": 100
+            },
+            {
+                "id": 11740
+            }
+        ],
+        "name": "player",
+        "prefab": ""
+    }
+}

@@ -1,6 +1,8 @@
 /out
-bin/
 build/
 /.vs
+*.exe
+*.pdb
+*.ini
 .idea/
 CMakeSettings.json
