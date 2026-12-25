@@ -10,5 +10,7 @@ uniform vec4 colorB = vec4(0.0, 0.3, 0.8, 1.0);
 void main()
 {    
     //FragColor = texture(skybox, TexCoords);
-    FragColor = mix(colorA, colorB, TexCoords.y);
+    float t = clamp(normalize(TexCoords).y * 0.5 + 0.5, 0.0, 1.0);
+    //t = smoothstep(0.25, 0.75, t);
+    FragColor = mix(colorA, colorB, t);
 }

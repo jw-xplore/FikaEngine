@@ -39,14 +39,16 @@ void PlayerComponent::start()
     float attackTime0 = meleeCmp->getAttacks()[0].getAttackTime() * 1.5f;
     float attackTime1 = meleeCmp->getAttacks()[3].getAttackTime() * 1.0f;
 
+    /*
     spritesheetCmp->addAnimation("die", 3, 0.8f);
     spritesheetCmp->addAnimation("damaged", 1, 1.0f);
     spritesheetCmp->addAnimation("attack3", 3, attackTime1);
     spritesheetCmp->addAnimation("attack2", 2, attackTime0);
     spritesheetCmp->addAnimation("attack1", 2, attackTime0);
-    spritesheetCmp->addAnimation("attack0", 2, attackTime0);
-    spritesheetCmp->addAnimation("run", 4, 0.75f);
-    spritesheetCmp->addAnimation("idle", 3, 1.5f);
+    */
+    spritesheetCmp->addAnimation("attack0", 3, attackTime0);
+    spritesheetCmp->addAnimation("run", 7, 0.75f);
+    spritesheetCmp->addAnimation("idle", 2, 1.5f);
 
     spritesheetCmp->setAnimationPlaying(true);
 

@@ -13,33 +13,28 @@
                 },
                 "tag": 0,
                 "transform": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    0.0,
-                    1.0
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
                 ],
                 "type": 2
             },
             {
                 "id": 31612,
-                "waves": [
-                    {
-                        "spawnCount": 1,
-                        "spawnDelay": 1.0
-                    }
-                ]
+                "waves": []
             }
         ],
         "name": "arena",

@@ -119,7 +119,7 @@ namespace FikaEditor
 
     std::string EditorGUI::entityDisplayName(Entity& entity)
     {
-        std::string name = entity.getName();
+        std::string name = entity.getSourcePrefab()->name;
         if (name == "")
         {
             name = "Entity";

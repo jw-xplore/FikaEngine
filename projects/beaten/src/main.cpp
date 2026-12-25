@@ -68,7 +68,7 @@ void start()
     }
 
 
-    bool load = true;
+    bool load = false;
 
     if (!load)
     {

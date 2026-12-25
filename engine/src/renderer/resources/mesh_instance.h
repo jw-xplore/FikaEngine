@@ -21,6 +21,7 @@ namespace FikaEngine
 		TextureResource* texture = nullptr;
 		ShaderResource* shader = nullptr;
 		bool visible = true;
+		bool ignoreDepth = false;
 
 		glm::vec2 textureScale = glm::vec2(1.0f);
 		glm::vec2 textureOffset = glm::vec2(0.0f);
@@ -48,6 +49,8 @@ namespace FikaEngine
 
 		void setVisible(bool visible) { this->visible = visible; }
 		bool getVisible() { return visible; }
+		void setIgnoreDepth(bool ignore) { this->ignoreDepth = ignore; }
+		bool getIgnoreDepth() { return ignoreDepth; }
 
 		void draw(glm::mat4 mvp);
 	};

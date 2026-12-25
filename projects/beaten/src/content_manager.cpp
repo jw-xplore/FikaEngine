@@ -91,7 +91,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 {
     GPUResourceManager& gResourceManager = FikaServers::getGPUResourceManager();
     MeshResource* customMesh = gResourceManager.getMesh(GPUResourceManager::MESH_QUAD);
-    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/playersheet0.png", "char");
+    TextureResource* customTexture = gResourceManager.loadTexture("assets/textures/player0.png", "char");
     ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
     ECSManager& ecsManager = FikaServers::getECSManager();
@@ -120,7 +120,7 @@ Entity& ContentManager::createPlayer(glm::vec3 position)
 
     // Sprite sheet
     SpritesheetComponent* spriteSheetCmp = dynamic_cast<SpritesheetComponent*>(ecsManager.addComponent(entity, SpritesheetComponent::componentId));
-    spriteSheetCmp->setupSheet(8, 4);
+    spriteSheetCmp->setupSheet(3, 6);
 
     // Health
     HealthComponent* healthCmp = dynamic_cast<HealthComponent*>(ecsManager.addComponent(entity, HealthComponent::componentId));

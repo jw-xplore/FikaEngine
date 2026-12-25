@@ -198,6 +198,7 @@ namespace FikaEditor
 
         GPUResourceManager& gResMgnr = FikaServers::getGPUResourceManager();
         placingCube = FikaServers::getDebugRenderer().addMeshInstance(&placingTransform, *gResMgnr.getMesh("cube"), *gResMgnr.getShader("basic"));
+        placingCube->setIgnoreDepth(true);
 
         //loadProject();
     }

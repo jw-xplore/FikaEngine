@@ -38,7 +38,7 @@
                 "shaderFPath": "assets/common/shaders/basic.frag",
                 "shaderTag": "basic",
                 "shaderVPath": "assets/common/shaders/basic.vert",
-                "texturePath": "assets/textures/playersheet0.png",
+                "texturePath": "assets/textures/player0.png",
                 "textureTag": "char"
             },
             {
@@ -46,9 +46,9 @@
                 "id": 31550
             },
             {
-                "columns": 4,
+                "columns": 6,
                 "id": 5488,
-                "rows": 8
+                "rows": 3
             },
             {
                 "hp": 100,

@@ -27,6 +27,11 @@ namespace FikaEngine
 		glm::mat4 tr = glm::mat4(*transform);
 		tr = glm::scale(tr, customScale);
 
+		if (ignoreDepth)
+		{
+			glDisable(GL_DEPTH_TEST);
+		}
+
 		shader->use();
 		shader->setUniform("transform", tr);
 		shader->setUniform("MVP", mvp);
@@ -57,5 +62,10 @@ namespace FikaEngine
 		glDrawElements(GL_TRIANGLES, mesh->indicesCount, GL_UNSIGNED_INT, 0);
 		glBindTexture(GL_TEXTURE_2D, 0);
 		glBindVertexArray(0);
+
+		if (ignoreDepth)
+		{
+			glEnable(GL_DEPTH_TEST);
+		}
 	}
 } // namespace FikaEngine

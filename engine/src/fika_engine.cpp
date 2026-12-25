@@ -116,6 +116,13 @@ namespace FikaEngine
         ImGui::StyleColorsDark();
         ImGui_ImplGlfw_InitForOpenGL(window.getHandle(), true);
 
+        // Debug
+#if SHOW_DEBUG_MESHES == 1
+        FikaServers::getDebugRenderer().setEnableRendering(true);
+#elif SHOW_DEBUG_MESHES == 0
+        FikaServers::getDebugRenderer().setEnableRendering(false);
+#endif
+
 #if defined(_WIN32)
         ImGui_ImplOpenGL3_Init("#version 330");
 #elif defined(__linux__)
@@ -174,13 +181,6 @@ namespace FikaEngine
             FikaServers::getMainRenderer().render(mainCamera->getViewProjection());
             FikaServers::getAudioManager().update(dt);
             FikaServers::getLevelManager().updateCurrentLevel(dt);
-
-            // Debug
-#if SHOW_DEBUG_MESHES == 1
-            FikaServers::getDebugRenderer().setEnableRendering(true);
-#elif SHOW_DEBUG_MESHES == 0
-            FikaServers::getDebugRenderer().setEnableRendering(false);
-#endif
 
             glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
             FikaServers::getDebugRenderer().render(mainCamera->getViewProjection());

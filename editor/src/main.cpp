@@ -49,6 +49,7 @@ void update(float dt)
 void postUpdate(float dt)
 {
     editor.debugUI(glfwGetCurrentContext());
+    FikaServers::getDebugRenderer().setEnableRendering(true);
 }
 
 int main()
