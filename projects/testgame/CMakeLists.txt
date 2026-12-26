@@ -21,13 +21,6 @@ add_custom_command(TARGET ${APP_NAME} POST_BUILD
             $<TARGET_FILE_DIR:${APP_NAME}>/assets/common
 )
 
-# Copy project assets
-add_custom_command(TARGET ${APP_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-            ${APP_SOURCE_DIR}/assets
-            $<TARGET_FILE_DIR:${APP_NAME}>/assets
-)
-
 # Setup metadata
 configure_file(
     "${CMAKE_SOURCE_DIR}/engine/templates/projbuildmeta.json.in"
