@@ -45,13 +45,11 @@ namespace FikaEditor
 
         ImGui::Begin("Fika Editor");
         ImGui::InputText("Binaries folder", workingDirectory, 256);
-        //ImGui::InputText("Prefabs", projectPrefabPath, 256);
 
         // Load project
         if (ImGui::Button("Load project"))
         {
             loadProject();
-            //saveLevel(levelPath);
         }
 
         if (projectLoaded)
@@ -64,11 +62,7 @@ namespace FikaEditor
 
             if (ImGui::Button("Save"))
             {
-                std::string levelPathSource = metaData.sourcePath + "/assets/levels/" + levelName;
-                std::string levelPathBinary = workingDirectory;
-                levelPathBinary += "assets/levels/";
-                levelPathBinary += levelName;
-                saveLevel(levelPathSource.c_str());
+                std::string levelPathBinary = std::string(workingDirectory) + "/assets/levels/" + levelName;
                 saveLevel(levelPathBinary.c_str());
             }
 
@@ -243,38 +237,6 @@ namespace FikaEditor
 
     bool Editor::loadProject()
     {
-        // Load project
-        std::string path = workingDirectory;
-
-        int remove = path.size() - 2;
-        for (int i = remove; i > 0; i--)
-        {
-            if (path[i] == '/')
-                break;
-
-            remove = i;
-        }
-
-        path = path.substr(0, remove);
-        path += "meta.json";
-
-        std::ifstream file(path);
-        if (!file.is_open())
-        {
-            std::cout << "Failed to load project meta: " << path << "\n";
-            return false;
-        }
-
-        // Parse data
-        nlohmann::json js = nlohmann::ordered_json::parse(file);
-        metaData.name = js["project"];
-        metaData.sourcePath = js["source_dir"];
-
-        std::string prefPath(workingDirectory);
-        prefPath += "assets/prefabs";
-        projectPrefabPath = prefPath.c_str();
-
-        // Prefabs
         loadProjectPrefabs();
         projectLoaded = true;
 
@@ -284,7 +246,10 @@ namespace FikaEditor
     void Editor::loadProjectPrefabs()
     {
         // Load prefabs
-        FikaServers::getGameResourceManager().loadFolderPrefabs(projectPrefabPath);
+        std::string path = workingDirectory;
+        path += "/assets/prefabs";
+
+        FikaServers::getGameResourceManager().loadFolderPrefabs(path.c_str());
         projectPrefabs = FikaServers::getGameResourceManager().getLoadedPrefabsList();
 
         // Check success
@@ -318,7 +283,7 @@ namespace FikaEditor
 
         if (meshPath != "")
         {
-            meshPath = workingDirectory + meshPath;
+            meshPath = std::string(workingDirectory) + "/" + meshPath;
             MeshResource* meshRes = FikaServers::getGPUResourceManager().reserveMesh(meshPath.c_str());
             MeshBuilder().loadMesh(meshPath.c_str()).build(*meshRes);
         }
@@ -328,7 +293,7 @@ namespace FikaEditor
 
         if (texturePath != "")
         {
-            texturePath = workingDirectory + texturePath;
+            texturePath = std::string(workingDirectory) + "/" + texturePath;
             TextureResource* textureRes = FikaServers::getGPUResourceManager().loadTexture(texturePath.c_str(), texturePath.c_str());
         }
 
@@ -400,6 +365,7 @@ namespace FikaEditor
         // The command line buffer must be writable.
         char commandLine[128];
         std::string project = workingDirectory;
+        project += "/";
         project += executable;
 
         strcpy(commandLine, project.c_str());
@@ -521,7 +487,7 @@ namespace FikaEditor
         
         if (meshPath != "")
         {
-            meshPath = workingDirectory + meshPath;
+            meshPath = std::string(workingDirectory) + "/" + meshPath;
             meshRes = gpuResourceManager.getMesh(meshPath);
         }
         else
@@ -541,7 +507,7 @@ namespace FikaEditor
 
         if (texturePath != "")
         {
-            texturePath = workingDirectory + texturePath;
+            texturePath = std::string(workingDirectory) + "/" + texturePath;
             textureRes = gpuResourceManager.getTexture(texturePath);
         }
         else

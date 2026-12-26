@@ -45,29 +45,13 @@ namespace FikaEngine
 		return true;
 	}
 
-	void GameResourceManager::makePrefab(Entity& entity, const char* path)
-	{
-		nlohmann::json js = ecsManager->serializeEntity(entity);
-
-		std::ofstream file(path);
-
-		if (!file.is_open())
-		{
-			std::cout << "Can't serialize game objects as levels folder/file is not found \n";
-			return;
-		}
-
-		file << std::setw(2) << js;
-		file.close();
-	}
-
-	void GameResourceManager::loadPrefab(const char* path, Prefab& out)
+	void GameResourceManager::loadPrefab(const char* absPath, const char* relPath, Prefab& out)
 	{
 		// Read json
-		std::ifstream file(path);
+		std::ifstream file(absPath);
 		if (!file.is_open())
 		{
-			std::cout << "Failed to load prefab: " << path << "\n";
+			std::cout << "Failed to load prefab: " << absPath << "\n";
 			return;
 		}
 
@@ -77,7 +61,7 @@ namespace FikaEngine
 
 		nlohmann::json jsEntity = js["entity"];
 		out.name = jsEntity["name"];
-		out.path = path;
+		out.path = relPath;
 		out.data = js;
 	}
 
@@ -104,14 +88,21 @@ namespace FikaEngine
 
 	void GameResourceManager::loadFolderPrefabs(const char* path)
 	{
+		if (!std::filesystem::exists(path))
+		{
+			std::cout << "loadFolderPrefabs - failed to find path!/n";
+			return;
+		}
+
 		for (const auto& entry : std::filesystem::directory_iterator(path))
 		{
 			Prefab pref;
 			std::string strPath(path);
-			std::string prefPath = strPath + "/" + entry.path().filename().string();
-			loadPrefab(prefPath.c_str(), pref);
+			std::string absPath = strPath + "/" + entry.path().filename().string();
+			std::string relPath = "assets/prefabs/" + entry.path().filename().string();
+			loadPrefab(absPath.c_str(), relPath.c_str(), pref);
 
-			loadedPrefabs[prefPath] = pref;
+			loadedPrefabs[relPath] = pref;
 		}
 	}
 } // namespace FikaEngine

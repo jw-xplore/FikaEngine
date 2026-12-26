@@ -49,6 +49,8 @@ namespace FikaEngine
 
         ShaderResource basicShader = ShaderResource(basicShaderVert, basicShaderFrag);
         FikaServers::getGPUResourceManager().storeShader(GPUResourceManager::SHADER_BASIC, basicShader);
+
+        FikaServers::getGameResourceManager().loadFolderPrefabs("assets/prefabs");
 	}
 
     void Game::debugUI(GLFWwindow* window)

@@ -35,8 +35,7 @@ namespace FikaEngine
 
 		void init();
 		bool loadProject(ProjectMetaData& metaData);
-		void makePrefab(Entity& entity, const char* path);
-		void loadPrefab(const char* path, Prefab& out);
+		void loadPrefab(const char* absPath, const char* relPath, Prefab& out);
 		Prefab* getLoadedPrefab(std::string path);
 		std::vector<Prefab*> getLoadedPrefabsList();
 		void loadFolderPrefabs(const char* path);

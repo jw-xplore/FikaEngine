@@ -51,7 +51,7 @@ void start()
     contentManager.init();
    
     //FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
-    FikaServers::getLevelManager().addLevel("test", "assets/levels/testLevel.json", new GameModeStory());
+    FikaServers::getLevelManager().addLevel("test", "assets/levels/lvl1.json", new GameModeStory());
     FikaServers::getLevelManager().useLevel("test");
 
     bool makePrefabs = false;

@@ -28,5 +28,6 @@ namespace FikaEngine
 		Prefab* getSourcePrefab() { return sourcePrefab; }
 
 		ECSComponent* addComponent(unsigned int componentId);
+		static nlohmann::json emptyEntityJson();
 	};
 } // namespace FikaEngine

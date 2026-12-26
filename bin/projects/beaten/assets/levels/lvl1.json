@@ -1,0 +1,18 @@
+{
+    "entities": [
+        {
+            "entity": {
+                "components": null,
+                "name": "",
+                "prefab": "assets/prefabs/player.json"
+            }
+        },
+        {
+            "entity": {
+                "components": null,
+                "name": "",
+                "prefab": "assets/prefabs/wall.json"
+            }
+        }
+    ]
+}

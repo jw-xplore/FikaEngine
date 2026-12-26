@@ -39,4 +39,14 @@ namespace FikaEngine
 		return FikaServers::getECSManager().addComponent(this, componentId);
 	}
 
+	nlohmann::json Entity::emptyEntityJson()
+	{
+		nlohmann::json jsonEntity = nlohmann::json::object();
+		jsonEntity["entity"] = nlohmann::json::object();
+		jsonEntity["entity"]["name"] = "";
+		jsonEntity["entity"]["prefab"] = "";
+
+		return jsonEntity;
+	}
+
 } // namespace FikaEngine

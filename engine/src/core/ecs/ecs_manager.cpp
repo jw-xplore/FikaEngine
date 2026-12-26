@@ -173,6 +173,7 @@ namespace FikaEngine
 
 		// Components
 		nlohmann::json jsonComponents = jsonEntity["components"];
+		int cmpCount = jsonComponents.size();
 
 		for (auto& jsComp : jsonComponents.items())
 		{
@@ -213,16 +214,25 @@ namespace FikaEngine
 			Entity& entity = entities[i];
 			Transform* transform = findEntityTransform(entity);
 
-			nlohmann::json jsonEntity = entity.getSourcePrefab()->data;
+			//nlohmann::json jsonEntity = entity.getSourcePrefab()->data;
+			nlohmann::json jsonEntity = Entity::emptyEntityJson();
 
 			std::string prefabPath = "";
+
 			if (entity.getSourcePrefab())
 			{
+				// Use prefab
 				Prefab* pref = entity.getSourcePrefab();
 				prefabPath = pref->path;
-			}
 
-			jsonEntity["entity"]["prefab"] = prefabPath;
+				jsonEntity["entity"]["prefab"] = prefabPath;
+				jsonEntity["entity"]["name"] = entity.getName();
+			}
+			else
+			{
+				// Serialize whole object
+				// ...
+			}
 
 			overrideJsonEntityTransform(jsonEntity, transform->getGlobalTransform());
 			jsonEntities.push_back(jsonEntity);
@@ -321,13 +331,50 @@ namespace FikaEngine
 
 		// Create entities
 		nlohmann::json jsonEntities = jsonRes["entities"];
+		std::string prefabPath = "";
 
 		for (auto& jsEnt : jsonEntities.items())
 		{
 			nlohmann::json value = jsEnt.value();
+
+			// Try use prefab
+			std::string prefabPath = value["entity"]["prefab"];
+			if (prefabPath != "")
+			{
+				Prefab* prefab = FikaServers::getGameResourceManager().getLoadedPrefab(prefabPath);
+				nlohmann::json overridenEntity = prefabOverride(*prefab, value);
+				std::cout << "overridenEntity:/n" << overridenEntity << "/n";
+				addEntityFromJson(overridenEntity);
+
+				continue;
+			}
+
+			// Use normal entity
 			addEntityFromJson(value);
 		}
 
 		return true;
 	}
+
+	nlohmann::json ECSManager::prefabOverride(const Prefab& prefab, nlohmann::json overrideEntity)
+	{
+		nlohmann::json jsonEntity = prefab.data;
+		nlohmann::json& jsonComponent = jsonEntity["entity"]["components"];
+		nlohmann::json& jsonComponentOverride = overrideEntity["entity"]["components"];
+
+		for (auto& jsComp : jsonComponentOverride.items())
+		{
+			std::string compKey = jsComp.key();
+
+			// Read component values
+			for (auto& jsValue : jsComp.value().items())
+			{
+				std::string valueKey = jsValue.key();
+				jsonComponent[compKey][valueKey] = jsValue.value();
+			}
+		}
+
+		return jsonEntity;
+	}
+
 } // namespace FikaEngine
