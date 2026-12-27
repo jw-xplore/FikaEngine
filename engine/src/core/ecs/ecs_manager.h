@@ -38,6 +38,7 @@ namespace FikaEngine
 		void clearEntities();
 		ECSComponent* addComponent(Entity* entity, unsigned int componentId);
 		ECSComponent* findComponent(Entity& entity, unsigned int componentId);
+		ECSComponent* findEntityTransformComponent(Entity& entity);
 		Transform* findEntityTransform(Entity& entity);
 
 		ComponentUpdater* getUpdater(unsigned int componentId);

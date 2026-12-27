@@ -43,6 +43,7 @@ namespace FikaEngine
 	{
 		nlohmann::json jsonEntity = nlohmann::json::object();
 		jsonEntity["entity"] = nlohmann::json::object();
+		jsonEntity["entity"]["components"] = nlohmann::json::array();
 		jsonEntity["entity"]["name"] = "";
 		jsonEntity["entity"]["prefab"] = "";
 

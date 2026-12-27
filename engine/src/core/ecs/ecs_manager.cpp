@@ -112,6 +112,23 @@ namespace FikaEngine
 		return componentIdUpdaters[componentId]->getComponent(entity);
 	}
 
+	ECSComponent* ECSManager::findEntityTransformComponent(Entity& entity)
+	{
+		// Transform component
+		ECSComponent* cmp = componentIdUpdaters[TransformComponent::componentId]->getComponent(entity);
+		TransformComponent* transformCmp = static_cast<TransformComponent*>(cmp);
+		if (transformCmp)
+			return transformCmp;
+
+		// Rigidbody component
+		cmp = componentIdUpdaters[RigidBodyComponent::componentId]->getComponent(entity);
+		RigidBodyComponent* rbCmp = static_cast<RigidBodyComponent*>(cmp);
+		if (rbCmp)
+			return rbCmp;
+
+		return nullptr;
+	}
+
 	Transform* ECSManager::findEntityTransform(Entity& entity)
 	{
 		// Transform component
@@ -212,9 +229,7 @@ namespace FikaEngine
 		for (size_t i = 0; i < size; i++)
 		{
 			Entity& entity = entities[i];
-			Transform* transform = findEntityTransform(entity);
 
-			//nlohmann::json jsonEntity = entity.getSourcePrefab()->data;
 			nlohmann::json jsonEntity = Entity::emptyEntityJson();
 
 			std::string prefabPath = "";
@@ -233,6 +248,15 @@ namespace FikaEngine
 				// Serialize whole object
 				// ...
 			}
+
+			// Setup transform
+			Transform* transform = findEntityTransform(entity);
+			ECSComponent* transformSource = findEntityTransformComponent(entity);
+
+			nlohmann::json transformJson = nlohmann::json::object();
+			transformJson["id"] = transformSource->getComponentId();
+			transformJson["transform"] = transform->serialize();
+			jsonEntity["entity"]["components"].push_back(transformJson);
 
 			overrideJsonEntityTransform(jsonEntity, transform->getGlobalTransform());
 			jsonEntities.push_back(jsonEntity);
@@ -362,15 +386,17 @@ namespace FikaEngine
 		nlohmann::json& jsonComponent = jsonEntity["entity"]["components"];
 		nlohmann::json& jsonComponentOverride = overrideEntity["entity"]["components"];
 
+		std::cout << "jsonComponent " << jsonComponent;
+
 		for (auto& jsComp : jsonComponentOverride.items())
 		{
-			std::string compKey = jsComp.key();
-
 			// Read component values
 			for (auto& jsValue : jsComp.value().items())
 			{
 				std::string valueKey = jsValue.key();
-				jsonComponent[compKey][valueKey] = jsValue.value();
+				std::cout << "val: " << jsValue.value();
+				//std::string val = std::string(jsValue.value());
+				jsonComponent[valueKey];
 			}
 		}
 
