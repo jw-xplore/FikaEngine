@@ -50,6 +50,7 @@ namespace FikaEngine
 		nlohmann::json serializeEditorEntities();
 		void overrideJsonEntityTransform(nlohmann::json& jsonEntity, glm::mat4& transform);
 		Transform& transformFromJsonEntity(nlohmann::json& jsonEntity);
+		unsigned int transformComponentIdFromJsonEntity(nlohmann::json& jsonEntity);
 		bool saveEntity(Entity& entity, const char* filePath);
 		bool saveEntities(const char* filePath);
 		bool loadEntities(const char* filePath);

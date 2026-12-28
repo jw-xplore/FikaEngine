@@ -251,10 +251,10 @@ namespace FikaEngine
 
 			// Setup transform
 			Transform* transform = findEntityTransform(entity);
-			ECSComponent* transformSource = findEntityTransformComponent(entity);
+			unsigned int transformId = transformComponentIdFromJsonEntity(entity.getSourcePrefab()->data);
 
 			nlohmann::json transformJson = nlohmann::json::object();
-			transformJson["id"] = transformSource->getComponentId();
+			transformJson["id"] = transformId;
 			transformJson["transform"] = transform->serialize();
 			jsonEntity["entity"]["components"].push_back(transformJson);
 
@@ -299,6 +299,22 @@ namespace FikaEngine
 		}
 
 		return transform;
+	}
+
+	unsigned int ECSManager::transformComponentIdFromJsonEntity(nlohmann::json& jsonEntity)
+	{
+		nlohmann::json& jsonComponent = jsonEntity["entity"]["components"];
+
+		for (auto& jsComp : jsonComponent.items())
+		{
+			unsigned int id = jsComp.value()["id"];
+			if (id == TransformComponent::componentId || id == RigidBodyComponent::componentId)
+			{
+				return id;
+			}
+		}
+
+		return 0;
 	}
 
 	bool ECSManager::saveEntity(Entity& entity, const char* filePath)
@@ -367,7 +383,7 @@ namespace FikaEngine
 			{
 				Prefab* prefab = FikaServers::getGameResourceManager().getLoadedPrefab(prefabPath);
 				nlohmann::json overridenEntity = prefabOverride(*prefab, value);
-				std::cout << "overridenEntity:/n" << overridenEntity << "/n";
+				std::cout << "overridenEntity: " << overridenEntity << std::endl;
 				addEntityFromJson(overridenEntity);
 
 				continue;
@@ -383,20 +399,29 @@ namespace FikaEngine
 	nlohmann::json ECSManager::prefabOverride(const Prefab& prefab, nlohmann::json overrideEntity)
 	{
 		nlohmann::json jsonEntity = prefab.data;
-		nlohmann::json& jsonComponent = jsonEntity["entity"]["components"];
-		nlohmann::json& jsonComponentOverride = overrideEntity["entity"]["components"];
+		nlohmann::json& jsonComponents = jsonEntity["entity"]["components"];
+		nlohmann::json& jsonComponentsOverride = overrideEntity["entity"]["components"];
 
-		std::cout << "jsonComponent " << jsonComponent;
+		std::cout << "jsonComponents: " << std::endl << jsonComponents << std::endl;
+		std::cout << "jsonComponentsOverride: " << std::endl << jsonComponentsOverride << std::endl;
 
-		for (auto& jsComp : jsonComponentOverride.items())
+		for (auto& jsComp : jsonComponents.items())
 		{
-			// Read component values
-			for (auto& jsValue : jsComp.value().items())
+			for (auto& jsCompOver : jsonComponentsOverride.items())
 			{
-				std::string valueKey = jsValue.key();
-				std::cout << "val: " << jsValue.value();
-				//std::string val = std::string(jsValue.value());
-				jsonComponent[valueKey];
+				// Adjust components of same id
+				if (jsComp.value()["id"] == jsCompOver.value()["id"])
+				{
+					for (auto& jsValueOver : jsCompOver.value().items())
+					{
+						std::string valueKey = jsValueOver.key();
+						jsComp.value()[valueKey] = jsValueOver.value();
+					}
+
+					break;
+				}
+
+
 			}
 		}
 
