@@ -34,7 +34,7 @@ namespace FikaEngine
 		return transform;
 	}
 
-	void UINode::drawWindow()
+	void UINode::drawWindow(int canvasId, int order)
 	{
 		ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
 		ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f); // optional
@@ -42,7 +42,9 @@ namespace FikaEngine
 		ImGui::SetNextWindowPos(ImVec2(position.x, position.y));
 		ImGui::SetNextWindowSize(ImVec2(size.x, size.y));
 
-		ImGui::Begin("Window", nullptr, 
+		std::string name = "Canvas" + std::to_string(canvasId) + "_w" + std::to_string(order);
+
+		ImGui::Begin(name.c_str(), nullptr,
 			ImGuiWindowFlags_NoDecoration |
 			ImGuiWindowFlags_NoBackground |
 			ImGuiWindowFlags_NoSavedSettings);

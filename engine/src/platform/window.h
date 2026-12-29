@@ -27,5 +27,6 @@ namespace FikaEngine
         GLFWwindow* handle;
         int width = 0;
         int height = 0;
+        bool destroyed = false;
     };
 } // namespace FikaEngine

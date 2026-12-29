@@ -18,13 +18,23 @@ namespace FikaEngine
 	void Canvas::clear()
 	{
 		nodes.clear();
+		cleanupRequested = true;
 	}
 
-	void Canvas::render()
+	void Canvas::render(int canvasId)
 	{
+		int i = 0;
+
 		for (const auto& node : nodes)
 		{
-			node->drawWindow();
+			if (cleanupRequested)
+			{
+				cleanupRequested = false;
+				return;
+			}
+
+			node->drawWindow(canvasId, i);
+			i++;
 		}
 	}
 }

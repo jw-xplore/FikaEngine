@@ -40,6 +40,14 @@ namespace FikaEngine
 			return false;
 		}
 
+		// Unload previous level
+		if (currentLevel && currentLevel->gameMode)
+		{
+			clearLevel();
+			currentLevel->gameMode->unload();
+		}
+
+		// Load new level
 		currentLevel = &levels[name];
 
 		FikaServers::getECSManager().loadEntities(currentLevel->filePath.c_str());
@@ -54,6 +62,24 @@ namespace FikaEngine
 		}
 
 		return true;
+	}
+
+	void LevelManager::reloadCurrentLevel()
+	{
+		if (!currentLevel)
+		{
+			std::cout << "reloadCurrentLevel - Failed to reload level as no current level is selected!" << "/n";
+			return;
+		}
+
+		for (auto const& level : levels)
+		{
+			if (&level.second == currentLevel)
+			{
+				loadLevel(level.first);
+				return;
+			}
+		}
 	}
 
 	void LevelManager::useLevel(std::string name)
@@ -79,5 +105,13 @@ namespace FikaEngine
 		{
 			currentLevel->gameMode->update(dt);
 		}
+	}
+
+	void LevelManager::clearLevel()
+	{
+		FikaServers::getMainRenderer().clear();
+		FikaServers::getDebugRenderer().clear();
+		FikaServers::getECSManager().clearEntities();
+		FikaServers::getPhysicsSolver().clear();
 	}
 }

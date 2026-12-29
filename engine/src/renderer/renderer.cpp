@@ -59,6 +59,12 @@ namespace FikaEngine
 	void Renderer::clear()
 	{
 		meshes.deallocate();
+
+		for (size_t i = 0; i < canvases.getUsedAmount(); i++)
+		{
+			canvases[i].clear();
+		}
+
 		canvases.deallocate();
 		linesData.lines.deallocate();
 	}
@@ -112,7 +118,7 @@ namespace FikaEngine
 	{
 		for (size_t i = 0; i < canvases.getUsedAmount(); i++)
 		{
-			canvases[i].render();
+			canvases[i].render(i);
 		}
 	}
 
@@ -141,6 +147,7 @@ namespace FikaEngine
 
 	bool Renderer::removeCanvas(Canvas& canvas)
 	{
+		canvas.clear();
 		canvases.remove(&canvas);
 		return true;
 	}

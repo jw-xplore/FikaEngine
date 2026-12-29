@@ -31,6 +31,6 @@ namespace FikaEngine
 
 		glm::mat3 transformMatrix();
 		virtual void draw() {}
-		void drawWindow();
+		void drawWindow(int canvasId, int order);
 	};
 }

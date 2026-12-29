@@ -69,6 +69,11 @@ namespace FikaEngine
 
     bool Window::shouldClose() const
     {
+        if (destroyed)
+        {
+            return true;
+        }
+
         return glfwWindowShouldClose(handle);
     }
 
@@ -76,5 +81,6 @@ namespace FikaEngine
     {
         glfwDestroyWindow(handle);
         glfwTerminate();
+        destroyed = true;
     }
 } // namespace FikaEngine

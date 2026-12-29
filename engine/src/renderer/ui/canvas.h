@@ -9,6 +9,7 @@ namespace FikaEngine
 	{
 	private:
 		std::vector<std::unique_ptr<UINode>> nodes;
+		bool cleanupRequested = false;
 
 	public:
 		template <typename T>
@@ -23,6 +24,6 @@ namespace FikaEngine
 		bool removeNode(const UINode& node);
 		void clear();
 
-		void render();
+		void render(int canvasId);
 	};
 }

@@ -23,12 +23,15 @@ namespace FikaEngine
 		Level* currentLevel = nullptr;
 		std::map<std::string, Level> levels;
 
+		void clearLevel();
+
 	public:
 		LevelManager() {}
 		~LevelManager();
 
 		bool addLevel(std::string name, std::string path, GameMode* gameMode);
 		bool loadLevel(std::string name);
+		void reloadCurrentLevel();
 		void useLevel(std::string name);
 
 		void updateCurrentLevel(float dt);

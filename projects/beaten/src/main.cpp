@@ -8,6 +8,7 @@
 #include "components/enemy_component.h"
 #include "components/arena_component.h"
 #include "gameplay/gamemode_story.h"
+#include "gameplay/gamemode_menu.h"
 #include <ctime>
 
 using namespace FikaEngine;
@@ -50,9 +51,12 @@ void start()
     componentsInit();
     contentManager.init();
    
-    //FikaServers::getLevelManager().addLevel("test", "assets/levels/oneCreateLevel.json", new GameModeStory());
-    FikaServers::getLevelManager().addLevel("test", "assets/levels/lvl1.json", new GameModeStory());
-    FikaServers::getLevelManager().useLevel("test");
+    LevelManager& levelManager = FikaServers::getLevelManager();
+
+    levelManager.addLevel("menu", "", new GameModeMenu());
+    levelManager.addLevel("test", "assets/levels/lvl1.json", new GameModeStory());
+    //levelManager.useLevel("menu");
+    levelManager.loadLevel("menu");
 
     bool makePrefabs = false;
 
@@ -67,7 +71,7 @@ void start()
             });
     }
 
-
+    /*
     bool load = true;
 
     if (!load)
@@ -85,6 +89,7 @@ void start()
     {
         FikaServers::getLevelManager().loadLevel("test");
     }
+    */
 
     /*
     Entity& enemy = contentManager.createEnemy(glm::vec3(4, 0, 0));
@@ -103,11 +108,7 @@ void update(float dt)
     InputManager input = FikaServers::getInputManager();
     if (input.isKeyPressed(Key::R) || input.isGamepadButtonPressed(Gamepad::DPAD_Left))
     {
-        FikaServers::getMainRenderer().clear();
-        FikaServers::getDebugRenderer().clear();
-        FikaServers::getECSManager().clearEntities();
-        FikaServers::getPhysicsSolver().clear();
-        FikaServers::getLevelManager().loadLevel("test");
+        FikaServers::getLevelManager().reloadCurrentLevel();
     }
 }
 
