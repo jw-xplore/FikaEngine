@@ -31,6 +31,42 @@ void stressTest(int crates)
     }
 }
 
+void onConsoleCommand(std::string cmd)
+{
+    // Add level
+    if (cmd.substr(0, 4) == "addl")
+    {
+        int firstArgPos = cmd.find_first_of(' ', 0);
+        int secondArgPos = cmd.find_first_of(' ', firstArgPos + 1);
+
+        std::string name = cmd.substr(firstArgPos + 1, secondArgPos - firstArgPos - 1);
+        std::string file = "assets/levels/" + cmd.substr(secondArgPos + 1, cmd.length() - secondArgPos - 1) + ".json";
+
+        bool success = FikaServers::getLevelManager().addLevel(name, file, new GameModeStory());
+        if (success)
+        {
+            FikaServers::consolePrint("Added: ", { name });
+        }
+        else
+        {
+            FikaServers::consolePrint("Failed to add: ", { file });
+        }
+
+        return;
+    }
+
+    // Load level
+    if (cmd.substr(0, 3) == "lvl")
+    {
+        std::string lvlName = cmd.substr(4, cmd.length() - 4);
+        bool success = FikaServers::getLevelManager().loadLevel(lvlName);
+        if (!success)
+        {
+            FikaServers::consolePrint("Failed to load level: ", { lvlName });
+        }
+    }
+}
+
 void componentsInit()
 {
     TransformComponentUpdater::init(POOL_DEFAULT_SIZE);
@@ -98,6 +134,8 @@ void start()
     //contentManager.createEnemy(glm::vec3(5, 0, 0));
     */
 
+    FikaServers::getDebugConsole().addListener([](std::string cmd) { onConsoleCommand(cmd); });
+
     // Stress test
     stressTest(0);
 }
@@ -108,7 +146,7 @@ void update(float dt)
     InputManager input = FikaServers::getInputManager();
     if (input.isKeyPressed(Key::R) || input.isGamepadButtonPressed(Gamepad::DPAD_Left))
     {
-        FikaServers::getLevelManager().reloadCurrentLevel();
+        //FikaServers::getLevelManager().reloadCurrentLevel();
     }
 }
 

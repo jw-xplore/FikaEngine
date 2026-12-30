@@ -15,6 +15,15 @@ namespace FikaEngine
 
 	bool LevelManager::addLevel(std::string name, std::string path, GameMode* gameMode)
 	{
+		if (path != "")
+		{
+			if (!std::filesystem::exists(path))
+			{
+				std::cout << "addLevel - failed to find level: " << path << std::endl;
+				return false;
+			}
+		}
+
 		auto it = levels.find(name);
 		if (it != levels.end())
 		{
