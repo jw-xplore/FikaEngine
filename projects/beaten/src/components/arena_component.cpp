@@ -42,7 +42,7 @@ void ArenaComponent::start()
 	);
 
 	// Test setup
-	//addWave(1, 1);
+	addWave(1, 1);
 }
 
 void ArenaComponent::update(float dt)
@@ -213,7 +213,8 @@ void ArenaComponent::spawnCurrentWave()
 			side = -1;
 		}
 
-		glm::vec3 pos = rbCmp->getTransform()->getLocalPosition() + glm::vec3(side * size.x * 0.5f, 0, y);
+		const float offset = 10;
+		glm::vec3 pos = rbCmp->getTransform()->getLocalPosition() + glm::vec3(side * size.x * 0.5f + side * offset, 0, y);
 		Entity& enemy = ContentManager::createEnemy(pos);
 		
 		// Setup dying callback

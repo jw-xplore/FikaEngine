@@ -70,7 +70,7 @@ namespace FikaEditor
             if (ImGui::Button("Load level"))
             {
                 std::string levelPathBinary = workingDirectory;
-                levelPathBinary += "assets/levels/";
+                levelPathBinary += "/assets/levels/";
                 levelPathBinary += levelName;
 
                 loadLevel(levelPathBinary.c_str());
@@ -320,7 +320,6 @@ namespace FikaEditor
         {
             nlohmann::json value = jsEnt.value();
             std::string prefabPath = value["entity"]["prefab"];
-            prefabPath = workingDirectory + prefabPath;
             Prefab* prefab = FikaServers::getGameResourceManager().getLoadedPrefab(prefabPath);
 
             if (!prefab)

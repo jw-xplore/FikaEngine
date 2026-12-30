@@ -68,7 +68,7 @@ public:
 class PlayerComponentUpdater : public ComponentUpdater
 {
 private:
-	PoolAllocator<PlayerComponent> components = PoolAllocator<PlayerComponent>("Player Components");
+	PoolAllocator<PlayerComponent> components;
 
 public:
 	PlayerComponentUpdater();
