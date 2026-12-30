@@ -18,8 +18,8 @@ namespace FikaEngine
 	class MeshComponent : public ECSComponent
 	{
 	private:
-		MeshInstance* instance;
-		Transform* transform;
+		MeshInstance* instance = nullptr;
+		Transform* transform = nullptr;
 
 	public:
 		MeshComponent() {}
@@ -60,5 +60,6 @@ namespace FikaEngine
 		ECSComponent* addComponent() override;
 		void removeComponent(ECSComponent& component) override;
 		void clear() override;
+		ECSComponent* getComponentById(int id) override;
 	};
 } // namespace FikaEngine

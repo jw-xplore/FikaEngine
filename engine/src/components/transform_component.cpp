@@ -83,4 +83,9 @@ namespace FikaEngine
 		entityOwnedComponents.clear();
 		components.deallocate();
 	}
+
+	ECSComponent* TransformComponentUpdater::getComponentById(int id)
+	{
+		return &components[id];
+	}
 } // namespace FikaEngine

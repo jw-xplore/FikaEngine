@@ -273,3 +273,8 @@ void ArenaComponentUpdater::clear()
 	entityOwnedComponents.clear();
 	components.deallocate();
 }
+
+ECSComponent* ArenaComponentUpdater::getComponentById(int id)
+{
+	return &components[id];
+}

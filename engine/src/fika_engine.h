@@ -14,6 +14,7 @@ Includes
 #include "core/filemanagement/json.h"
 #include "core/game_resource_manager.h"
 #include "core/pool_allocator.h"
+#include "core/filemanagement/file_manager.h"
 
 #include "dev/fika_dev.h"
 #include "dev/debug_console.h"

@@ -55,5 +55,6 @@ namespace FikaEngine
 		bool saveEntities(const char* filePath);
 		bool loadEntities(const char* filePath);
 		nlohmann::json prefabOverride(const Prefab& prefab, nlohmann::json overrideEntity);
+		nlohmann::json makeEditorAttributesTable();
 	};
 } // namespace FikaEngine

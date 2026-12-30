@@ -31,5 +31,6 @@ namespace FikaEngine
 
 		unsigned int getTargetComponentId() { return targetComponentId; }
 		ECSComponent* getComponent(Entity& entity) { return entityOwnedComponents[entity.getId()]; }
+		virtual ECSComponent* getComponentById(int id) { assert(false); return nullptr; }
 	};
 } // namespace FikaEngine

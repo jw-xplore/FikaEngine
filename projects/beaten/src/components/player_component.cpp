@@ -289,3 +289,8 @@ void PlayerComponentUpdater::clear()
     entityOwnedComponents.clear();
     components.deallocate();
 }
+
+ECSComponent* PlayerComponentUpdater::getComponentById(int id)
+{
+	return &components[id];
+}

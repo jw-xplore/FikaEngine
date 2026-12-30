@@ -191,3 +191,8 @@ void EnemyComponentUpdater::clear()
 	entityOwnedComponents.clear();
 	components.deallocate();
 }
+
+ECSComponent* EnemyComponentUpdater::getComponentById(int id)
+{
+	return &components[id];
+}

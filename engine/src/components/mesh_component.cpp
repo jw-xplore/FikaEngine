@@ -48,23 +48,26 @@ namespace FikaEngine
 		std::string shaderVPath = "";
 		std::string shaderFPath = "";
 
-		if (instance->getMesh())
+		if (instance)
 		{
-			meshTag = instance->getMesh()->tag;
-			meshSourcePath = instance->getMesh()->sourcePath;
-		}
+			if (instance->getMesh())
+			{
+				meshTag = instance->getMesh()->tag;
+				meshSourcePath = instance->getMesh()->sourcePath;
+			}
 
-		if (instance->getTexture())
-		{
-			textureTag = instance->getTexture()->tag;
-			textureSourcePath = instance->getTexture()->sourcePath;
-		}
+			if (instance->getTexture())
+			{
+				textureTag = instance->getTexture()->tag;
+				textureSourcePath = instance->getTexture()->sourcePath;
+			}
 
-		if (instance->gettShader())
-		{
-			shaderTag = instance->gettShader()->tag;
-			shaderVPath = instance->gettShader()->lastVpath;
-			shaderFPath = instance->gettShader()->lastFpath;
+			if (instance->gettShader())
+			{
+				shaderTag = instance->gettShader()->tag;
+				shaderVPath = instance->gettShader()->lastVpath;
+				shaderFPath = instance->gettShader()->lastFpath;
+			}
 		}
 
 		js["meshTag"] = meshTag;
@@ -169,6 +172,11 @@ namespace FikaEngine
 	{
 		entityOwnedComponents.clear();
 		components.deallocate();
+	}
+
+	ECSComponent* MeshComponentUpdater::getComponentById(int id)
+	{
+		return &components[id];
 	}
 
 } // namespace FikaEngine

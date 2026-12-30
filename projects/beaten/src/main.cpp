@@ -80,6 +80,9 @@ void componentsInit()
     PlayerComponentUpdater::init(1);
     EnemyComponentUpdater::init(POOL_DEFAULT_SIZE);
     ArenaComponentUpdater::init(16);
+
+    nlohmann::json attributesJson = FikaServers::getECSManager().makeEditorAttributesTable();
+    FileManager::saveJson(attributesJson, "meta/attributes.json");
 }
 
 void start()

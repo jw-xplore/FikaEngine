@@ -112,3 +112,8 @@ void HealthComponentUpdater::clear()
 	entityOwnedComponents.clear();
 	components.deallocate();
 }
+
+ECSComponent* HealthComponentUpdater::getComponentById(int id)
+{
+	return &components[id];
+}

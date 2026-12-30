@@ -173,4 +173,9 @@ namespace FikaEngine
 		entityOwnedComponents.clear();
 		components.deallocate();
 	}
+
+	ECSComponent* SpritesheetComponentUpdater::getComponentById(int id)
+	{
+		return &components[id];
+	}
 }

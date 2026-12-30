@@ -249,3 +249,8 @@ void MeleeComponentUpdater::clear()
 	entityOwnedComponents.clear();
 	components.deallocate();
 }
+
+ECSComponent* MeleeComponentUpdater::getComponentById(int id)
+{
+	return &components[id];
+}

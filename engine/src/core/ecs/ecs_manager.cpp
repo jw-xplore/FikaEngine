@@ -428,4 +428,22 @@ namespace FikaEngine
 		return jsonEntity;
 	}
 
+	nlohmann::json ECSManager::makeEditorAttributesTable()
+	{
+		nlohmann::json js = nlohmann::json::object();
+		nlohmann::json jsonComponents = nlohmann::json::array();
+
+		for (auto& updater : updaters)
+		{
+			//jsonCmp["id"] = updater->getTargetComponentId();
+			ECSComponent* component = updater->getComponentById(0);
+			nlohmann::json jsonCmp = component->serialize();
+			jsonComponents.push_back(jsonCmp);
+		}
+
+		js["components"] = jsonComponents;
+
+		return js;
+	}
+
 } // namespace FikaEngine

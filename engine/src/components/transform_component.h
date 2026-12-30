@@ -55,5 +55,6 @@ namespace FikaEngine
 		ECSComponent* addComponent() override;
 		void removeComponent(ECSComponent& component) override;
 		void clear() override;
+		ECSComponent* getComponentById(int id) override;
 	};
 } // namespace FikaEngine

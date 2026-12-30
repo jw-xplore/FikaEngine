@@ -33,12 +33,25 @@ namespace FikaEngine
 	{
 		nlohmann::json js = nlohmann::json::object();
 		js["id"] = componentId;
-		js["transform"] = body->transform.serialize();
-		js["type"] = body->type;
-		js["shape"] = body->shape->serialize();
-		js["tag"] = body->tag;
-		js["layers"] = body->layers;
-		js["interactiveLayers"] = body->interactiveLayers;
+
+		if (body)
+		{
+			js["transform"] = body->transform.serialize();
+			js["type"] = body->type;
+			js["shape"] = body->shape->serialize();
+			js["tag"] = body->tag;
+			js["layers"] = body->layers;
+			js["interactiveLayers"] = body->interactiveLayers;
+		}
+		else
+		{
+			js["transform"] = nullptr;
+			js["type"] = 0;
+			js["shape"] = 0;
+			js["tag"] = "";
+			js["layers"] = 0;
+			js["interactiveLayers"] = 0;
+		}
 
 		return js;
 	}
@@ -166,4 +179,10 @@ namespace FikaEngine
 		entityOwnedComponents.clear();
 		components.deallocate();
 	}
+
+	ECSComponent* RigidBodyComponentUpdater::getComponentById(int id)
+	{
+		return &components[id];
+	}
+
 } // namespace FikaEngine
