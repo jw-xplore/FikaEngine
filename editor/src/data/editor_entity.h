@@ -1,0 +1,38 @@
+#pragma once
+#include <core/filemanagement/json.h>
+#include <variant>
+#include <vector>
+#include <string>
+#include <stdexcept>
+#include <fika_engine.h>
+
+using namespace FikaEngine;
+
+namespace FikaEditor
+{
+	using EditorEntityValue = std::variant<int, double, bool, std::string>;
+
+	struct EditorEntityAttribute
+	{
+		std::string name; 
+		EditorEntityValue value;
+	};
+
+	struct EditorEntityComponent
+	{
+		unsigned int id;
+		std::vector<EditorEntityAttribute> attributes;
+	};
+
+	class EditorEntity
+	{
+	private:
+		Entity* entity = nullptr;
+		std::vector<EditorEntityComponent> components;
+
+	public:
+		void init(Entity& entity);
+		std::vector<EditorEntityAttribute> attributeListFromJson(const nlohmann::json& j);
+		std::string valueToString(const EditorEntityValue& value);
+	};
+}

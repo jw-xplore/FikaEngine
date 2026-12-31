@@ -525,6 +525,11 @@ namespace FikaEditor
         meshCmp->setup(*meshRes, *basicShader, nullptr);
         meshCmp->setTexture(*textureRes);
 
+        // Test editor entity data
+        EditorEntity editorEntityData;
+        editorEntityData.init(*entity);
+        entitiesData.insert({ entity, editorEntityData });
+
         return entity;
     }
 

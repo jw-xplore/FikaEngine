@@ -106,6 +106,7 @@ namespace FikaEditor
 
         transform->setScale(scale);
 
+        displayEntityComponents(*entity);
         // Content end
 
         // Hover check 
@@ -117,6 +118,68 @@ namespace FikaEditor
         ImGui::End();
     }
 
+    void EditorGUI::displayEntityComponents(Entity& entity)
+    {
+        nlohmann::json& prefeabJson = entity.getSourcePrefab()->data;
+        nlohmann::json& componetsJson = prefeabJson["entity"]["components"];
+
+        for (auto& componentJson : componetsJson.items())
+        {
+            // Display component
+            int id = componentJson.value()["id"];
+            std::string cmpName = "Component " + std::to_string(id);
+            ImGui::Text(cmpName.c_str());
+
+            for (auto& valueJson : componentJson.value().items())
+            {
+                // Ignore id
+                if (valueJson.key() == "id")
+                {
+                    continue;
+                }
+
+                // Display component values
+                displayAttribute(valueJson.key().c_str(), valueJson.value());
+            }
+        }
+    }
+
+    void EditorGUI::displayAttribute(const char* name, nlohmann::json& valueJson)
+    {
+        if (valueJson.is_number_integer())
+        {
+            int iVal = valueJson;
+            ImGui::InputInt(name, &iVal, 0.1f);
+            return;
+        }
+
+        if (valueJson.is_number_float())
+        {
+            float fVal = valueJson;
+            ImGui::InputFloat(name, &fVal, 0.1f);
+            return;
+        }
+
+        if (valueJson.is_string())
+        {
+            const std::string s = valueJson.get<std::string>();
+            char cVal;
+            if (!s.empty()) {
+                cVal = s[0];
+            }
+
+            ImGui::InputText(name, &cVal, 256);
+            return;
+        }
+
+        if (valueJson.is_boolean())
+        {
+            bool bVal = valueJson;
+            ImGui::Checkbox(name, &bVal);
+            return;
+        }
+    }
+
     std::string EditorGUI::entityDisplayName(Entity& entity)
     {
         std::string name = entity.getSourcePrefab()->name;
@@ -125,6 +188,6 @@ namespace FikaEditor
             name = "Entity";
         }
 
-        return name + "(" + std::to_string(entity.getId()) + ")";
+        return name + "[" + std::to_string(entity.getId()) + "]";
     }
 }

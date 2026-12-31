@@ -23,6 +23,8 @@ namespace FikaEditor
 	public:
 		bool getCursorHover() { return cursorHover; }
 		void entityInspector(Entity* entity);
+		void displayEntityComponents(Entity& entity);
+		void displayAttribute(const char* name, nlohmann::json& valueJson);
 		static std::string entityDisplayName(Entity& entity);
 	};
 }

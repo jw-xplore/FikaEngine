@@ -7,6 +7,7 @@
 #include "editor_camera.h"
 #include "renderer/resources/mesh_instance.h"
 #include "gui/editor_gui.h"
+#include "data/editor_entity.h"
 
 using namespace FikaEngine;
 
@@ -32,6 +33,7 @@ namespace FikaEditor
 		ProjectMetaData metaData;
 
 		MeshInstance* placingCube = nullptr;
+		std::map<Entity*, EditorEntity> entitiesData;
 		glm::mat4 placingTransform = glm::mat4(1.95);
 		EditorCamera editorCamera;
 
