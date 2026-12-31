@@ -1,4 +1,5 @@
 #include "editor_gui.h"
+#include "../editor.h"
 
 namespace FikaEditor
 {
@@ -10,6 +11,11 @@ namespace FikaEditor
     void EditorGUI::entitiesList()
     {
         // TODO
+    }
+
+    void EditorGUI::init(Editor* editor)
+    {
+        this->editor = editor;
     }
 
     void EditorGUI::entityInspector(Entity* entity)
@@ -120,62 +126,53 @@ namespace FikaEditor
 
     void EditorGUI::displayEntityComponents(Entity& entity)
     {
-        nlohmann::json& prefeabJson = entity.getSourcePrefab()->data;
-        nlohmann::json& componetsJson = prefeabJson["entity"]["components"];
+        EditorEntity& editorEntity = editor->getEditorEntity(entity);
 
-        for (auto& componentJson : componetsJson.items())
+        for (auto& component : editorEntity.getComponents())
         {
             // Display component
-            int id = componentJson.value()["id"];
+            int id = component.id;
             std::string cmpName = "Component " + std::to_string(id);
             ImGui::Text(cmpName.c_str());
 
-            for (auto& valueJson : componentJson.value().items())
-            {
-                // Ignore id
-                if (valueJson.key() == "id")
-                {
-                    continue;
-                }
-
-                // Display component values
-                displayAttribute(valueJson.key().c_str(), valueJson.value());
+            for (auto& attribute : component.attributes)
+            { 
+                displayAttribute(attribute);
             }
         }
     }
 
-    void EditorGUI::displayAttribute(const char* name, nlohmann::json& valueJson)
+    void EditorGUI::displayAttribute(EditorEntityAttribute& attribute)
     {
-        if (valueJson.is_number_integer())
+        const char* name = attribute.name.c_str();
+        EditorEntityValue& value = attribute.value;
+
+        if (std::holds_alternative<int>(value))
         {
-            int iVal = valueJson;
-            ImGui::InputInt(name, &iVal, 0.1f);
+            int* iVal = std::get_if<int>(&value);
+            ImGui::InputInt(name, iVal, 0.1f);
             return;
         }
 
-        if (valueJson.is_number_float())
+        if (std::holds_alternative<float>(value))
         {
-            float fVal = valueJson;
-            ImGui::InputFloat(name, &fVal, 0.1f);
+            float* fVal = std::get_if<float>(&value);
+            ImGui::InputFloat(name, fVal, 0.1f);
             return;
         }
 
-        if (valueJson.is_string())
+        if (std::holds_alternative<std::string>(value))
         {
-            const std::string s = valueJson.get<std::string>();
-            char cVal;
-            if (!s.empty()) {
-                cVal = s[0];
-            }
-
-            ImGui::InputText(name, &cVal, 256);
+            std::string* s = std::get_if<std::string>(&value);
+            char* cVal = s->data();
+            ImGui::InputText(name, cVal, 256);
             return;
         }
 
-        if (valueJson.is_boolean())
+        if (std::holds_alternative<bool>(value))
         {
-            bool bVal = valueJson;
-            ImGui::Checkbox(name, &bVal);
+            bool* bVal = std::get_if<bool>(&value);
+            ImGui::Checkbox(name, bVal);
             return;
         }
     }

@@ -59,6 +59,7 @@ namespace FikaEditor
 		glm::vec3 screenToWorldGround(const glm::vec2 mouse, const glm::vec2 screenSize, const glm::mat4& view, const glm::mat4& projection);
 		Entity* placeObject(Prefab& prefab, Transform*& outTransform);
 		nlohmann::json meshJsonFromPrefab(Prefab& prefab);
+		EditorEntity& getEditorEntity(Entity& entity);
 
 		void selectPrefab();
 		int selectValidPrefab(int index);

@@ -17,19 +17,6 @@ namespace FikaEditor
 
             components.push_back(component);
         }
-
-        // Debug print
-        /*
-        for (auto& comp : components)
-        {
-            std::cout << "Component: " << comp.id << std::endl;
-
-            for (auto& attribute : comp.attributes)
-            {
-                std::cout << " - " << attribute.name << ": " << valueToString(attribute.value) << std::endl;
-            }
-        }
-        */
     }
 
 	std::vector<EditorEntityAttribute> EditorEntity::attributeListFromJson(const nlohmann::json& j)
@@ -53,7 +40,7 @@ namespace FikaEditor
             }
             else if (item.value().is_number_float())
             {
-                attribute.value = item.value().get<double>();
+                attribute.value = item.value().get<float>();
             }
             else if (item.value().is_boolean())
             {
@@ -93,5 +80,18 @@ namespace FikaEditor
                 return std::to_string(item);
             }
             }, value);
+    }
+
+    void EditorEntity::debugPrint()
+    {
+        for (auto& comp : components)
+        {
+            std::cout << "Component: " << comp.id << std::endl;
+
+            for (auto& attribute : comp.attributes)
+            {
+                std::cout << " - " << attribute.name << ": " << valueToString(attribute.value) << std::endl;
+            }
+        }
     }
 }

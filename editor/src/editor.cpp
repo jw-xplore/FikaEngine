@@ -195,6 +195,7 @@ namespace FikaEditor
         placingCube->setIgnoreDepth(true);
 
         //loadProject();
+        editorGUI.init(this);
     }
 
     void Editor::update(float dt)
@@ -546,6 +547,11 @@ namespace FikaEditor
         }
 
         return "";
+    }
+
+    EditorEntity& Editor::getEditorEntity(Entity& entity)
+    {
+        return entitiesData[&entity];
     }
 
     void Editor::selectPrefab()

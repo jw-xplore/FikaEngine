@@ -10,7 +10,7 @@ using namespace FikaEngine;
 
 namespace FikaEditor
 {
-	using EditorEntityValue = std::variant<int, double, bool, std::string>;
+	using EditorEntityValue = std::variant<int, float, bool, std::string>;
 
 	struct EditorEntityAttribute
 	{
@@ -34,5 +34,7 @@ namespace FikaEditor
 		void init(Entity& entity);
 		std::vector<EditorEntityAttribute> attributeListFromJson(const nlohmann::json& j);
 		std::string valueToString(const EditorEntityValue& value);
+		std::vector<EditorEntityComponent>& getComponents() { return components; }
+		void debugPrint();
 	};
 }

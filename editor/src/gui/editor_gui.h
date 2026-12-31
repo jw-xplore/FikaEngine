@@ -6,14 +6,18 @@
 #include "imgui_impl_opengl3.h"
 
 #include <fika_engine.h>
+#include "../data/editor_entity.h"
 
 using namespace FikaEngine;
 
 namespace FikaEditor
 {
+	class Editor;
+
 	class EditorGUI
 	{
 	private:
+		Editor* editor;
 		bool cursorHover = false;
 		bool consistentScaling = false;
 
@@ -21,10 +25,11 @@ namespace FikaEditor
 		void entitiesList();
 
 	public:
+		void init(Editor* editor);
 		bool getCursorHover() { return cursorHover; }
 		void entityInspector(Entity* entity);
 		void displayEntityComponents(Entity& entity);
-		void displayAttribute(const char* name, nlohmann::json& valueJson);
+		void displayAttribute(EditorEntityAttribute& attribute);
 		static std::string entityDisplayName(Entity& entity);
 	};
 }
