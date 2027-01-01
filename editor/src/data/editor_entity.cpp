@@ -62,6 +62,68 @@ namespace FikaEditor
         return attributes;
 	}
 
+    nlohmann::json EditorEntity::entityToJson()
+    {
+        nlohmann::json js = nlohmann::json::object();
+        nlohmann::json jsonEntity = nlohmann::json::object();
+        nlohmann::json jsonComponents = nlohmann::json::array();
+
+        for (auto& comp : components)
+        {
+            nlohmann::json jsonCmp = nlohmann::json::object();
+            jsonCmp["id"] = comp.id;
+            bool componentOverriden = false;
+            
+            for (auto& attribute : comp.attributes)
+            {
+                if (!attribute.isOverriden)
+                {
+                    continue;
+                }
+
+                EditorEntityValue& value = attribute.value;
+                componentOverriden = true;
+
+                if (std::holds_alternative<int>(value))
+                {
+                    int iVal = std::get<int>(value);
+                    jsonCmp[attribute.name] = iVal;
+                    continue;
+                }
+
+                if (std::holds_alternative<float>(value))
+                {
+                    float fVal = std::get<float>(value);
+                    jsonCmp[attribute.name] = fVal;
+                    continue;
+                }
+
+                if (std::holds_alternative<std::string>(value))
+                {
+                    std::string s = std::get<std::string>(value);
+                    jsonCmp[attribute.name] = s;
+                    continue;
+                }
+
+                if (std::holds_alternative<bool>(value))
+                {
+                    bool bVal = std::get<bool>(value);
+                    jsonCmp[attribute.name] = bVal;
+                    continue;
+                }
+            }
+
+            if (componentOverriden)
+            {
+                jsonComponents.push_back(jsonCmp);
+            }
+        }
+
+        jsonEntity["components"] = jsonComponents;
+        js["entity"] = jsonEntity;
+        return js;
+    }
+
     std::string EditorEntity::valueToString(const EditorEntityValue& value)
     {
         return std::visit([](const auto& item) -> std::string {

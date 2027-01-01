@@ -47,7 +47,6 @@ namespace FikaEngine
 		nlohmann::json serializeEntity(Entity& entity);
 		void addEntityFromJson(nlohmann::json js);
 		nlohmann::json serializeEntities();
-		nlohmann::json serializeEditorEntities();
 		void overrideJsonEntityTransform(nlohmann::json& jsonEntity, glm::mat4& transform);
 		Transform& transformFromJsonEntity(nlohmann::json& jsonEntity);
 		unsigned int transformComponentIdFromJsonEntity(nlohmann::json& jsonEntity);

@@ -23,12 +23,12 @@
         },
         {
             "id": 7099,
-            "interactiveLayers": null,
-            "layers": null,
-            "shape": null,
-            "tag": null,
+            "interactiveLayers": 0,
+            "layers": 0,
+            "shape": 0,
+            "tag": "",
             "transform": null,
-            "type": null
+            "type": 0
         },
         {
             "id": 8974,

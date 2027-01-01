@@ -341,7 +341,7 @@ namespace FikaEditor
 
     void Editor::saveLevel(const char* path)
     {
-        nlohmann::json level = FikaServers::getECSManager().serializeEditorEntities();
+        nlohmann::json level = serializeEditorEntities();
 
         std::ofstream file(path);
 
@@ -353,6 +353,58 @@ namespace FikaEditor
 
         file << std::setw(4) << level;
         file.close();
+    }
+
+    nlohmann::json Editor::serializeEditorEntities()
+    {
+        ECSManager& ecsMngr = FikaServers::getECSManager();
+        PoolAllocator<Entity>& entities = ecsMngr.getEntities();
+        size_t size = entities.getUsedAmount();
+        nlohmann::json js = nlohmann::json::object();
+
+        nlohmann::json jsonEntities = nlohmann::json::array();
+
+        for (size_t i = 0; i < size; i++)
+        {
+            Entity& entity = entities[i];
+            EditorEntity& editorEntity = entitiesData[&entity];
+
+            //nlohmann::json jsonEntity = Entity::emptyEntityJson();
+            nlohmann::json jsonEntity = editorEntity.entityToJson();
+
+            std::string prefabPath = "";
+
+            if (entity.getSourcePrefab())
+            {
+                // Use prefab
+                Prefab* pref = entity.getSourcePrefab();
+                prefabPath = pref->path;
+
+                jsonEntity["entity"]["prefab"] = prefabPath;
+                jsonEntity["entity"]["name"] = entity.getName();
+            }
+            else
+            {
+                // Serialize whole object
+                // ...
+            }
+
+            // Setup transform
+            Transform* transform = ecsMngr.findEntityTransform(entity);
+            unsigned int transformId = ecsMngr.transformComponentIdFromJsonEntity(entity.getSourcePrefab()->data);
+
+            nlohmann::json transformJson = nlohmann::json::object();
+            transformJson["id"] = transformId;
+            transformJson["transform"] = transform->serialize();
+            jsonEntity["entity"]["components"].push_back(transformJson);
+
+            ecsMngr.overrideJsonEntityTransform(jsonEntity, transform->getGlobalTransform());
+            jsonEntities.push_back(jsonEntity);
+        }
+
+        js["entities"] = jsonEntities;
+
+        return js;
     }
 
 	void Editor::runGame()

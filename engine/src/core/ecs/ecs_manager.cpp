@@ -219,54 +219,6 @@ namespace FikaEngine
 		return js;
 	}
 
-	nlohmann::json ECSManager::serializeEditorEntities()
-	{
-		size_t size = entities.getUsedAmount();
-		nlohmann::json js = nlohmann::json::object();
-
-		nlohmann::json jsonEntities = nlohmann::json::array();
-
-		for (size_t i = 0; i < size; i++)
-		{
-			Entity& entity = entities[i];
-
-			nlohmann::json jsonEntity = Entity::emptyEntityJson();
-
-			std::string prefabPath = "";
-
-			if (entity.getSourcePrefab())
-			{
-				// Use prefab
-				Prefab* pref = entity.getSourcePrefab();
-				prefabPath = pref->path;
-
-				jsonEntity["entity"]["prefab"] = prefabPath;
-				jsonEntity["entity"]["name"] = entity.getName();
-			}
-			else
-			{
-				// Serialize whole object
-				// ...
-			}
-
-			// Setup transform
-			Transform* transform = findEntityTransform(entity);
-			unsigned int transformId = transformComponentIdFromJsonEntity(entity.getSourcePrefab()->data);
-
-			nlohmann::json transformJson = nlohmann::json::object();
-			transformJson["id"] = transformId;
-			transformJson["transform"] = transform->serialize();
-			jsonEntity["entity"]["components"].push_back(transformJson);
-
-			overrideJsonEntityTransform(jsonEntity, transform->getGlobalTransform());
-			jsonEntities.push_back(jsonEntity);
-		}
-
-		js["entities"] = jsonEntities;
-
-		return js;
-	}
-
 	void ECSManager::overrideJsonEntityTransform(nlohmann::json& jsonEntity, glm::mat4& transform)
 	{
 		nlohmann::json& jsonComponent = jsonEntity["entity"]["components"];

@@ -16,6 +16,7 @@ namespace FikaEditor
 	{
 		std::string name; 
 		EditorEntityValue value;
+		bool isOverriden = false;
 	};
 
 	struct EditorEntityComponent
@@ -33,6 +34,7 @@ namespace FikaEditor
 	public:
 		void init(Entity& entity);
 		std::vector<EditorEntityAttribute> attributeListFromJson(const nlohmann::json& j);
+		nlohmann::json entityToJson();
 		std::string valueToString(const EditorEntityValue& value);
 		std::vector<EditorEntityComponent>& getComponents() { return components; }
 		void debugPrint();

@@ -147,33 +147,33 @@ namespace FikaEditor
         const char* name = attribute.name.c_str();
         EditorEntityValue& value = attribute.value;
 
+        bool valueChanged = false;
+
         if (std::holds_alternative<int>(value))
         {
             int* iVal = std::get_if<int>(&value);
-            ImGui::InputInt(name, iVal, 0.1f);
-            return;
+            valueChanged = ImGui::InputInt(name, iVal, 0.1f);
         }
-
-        if (std::holds_alternative<float>(value))
+        else if (std::holds_alternative<float>(value))
         {
             float* fVal = std::get_if<float>(&value);
-            ImGui::InputFloat(name, fVal, 0.1f);
-            return;
+            valueChanged = ImGui::InputFloat(name, fVal, 0.1f);
         }
-
-        if (std::holds_alternative<std::string>(value))
+        else if (std::holds_alternative<std::string>(value))
         {
             std::string* s = std::get_if<std::string>(&value);
             char* cVal = s->data();
-            ImGui::InputText(name, cVal, 256);
-            return;
+            valueChanged = ImGui::InputText(name, cVal, 256);
         }
-
-        if (std::holds_alternative<bool>(value))
+        else if (std::holds_alternative<bool>(value))
         {
             bool* bVal = std::get_if<bool>(&value);
-            ImGui::Checkbox(name, bVal);
-            return;
+            valueChanged = ImGui::Checkbox(name, bVal);
+        }
+
+        if (valueChanged)
+        {
+            attribute.isOverriden = true;
         }
     }
 

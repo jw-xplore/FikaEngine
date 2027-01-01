@@ -52,6 +52,7 @@ namespace FikaEditor
 		void loadPrefab(Prefab& prefabToLoad);
 		bool loadLevel(const char* path);
 		void saveLevel(const char* path);
+		nlohmann::json serializeEditorEntities();
 		void runGame();
 		void debugUI(GLFWwindow* window);
 
