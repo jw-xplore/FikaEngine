@@ -178,6 +178,7 @@ namespace FikaEditor
             // Delete
             if (FikaServers::getInputManager().isKeyPressed(Key::Delete))
             {
+                entitiesData.erase(selectedEntity);
                 FikaServers::getECSManager().removeEntity(*selectedEntity);
                 selectedEntity = nullptr;
             }
@@ -332,7 +333,8 @@ namespace FikaEditor
             Transform* placedTransform = nullptr;
             glm::mat4 targetTransform = FikaServers::getECSManager().transformFromJsonEntity(value).getGlobalTransform();
 
-            placeObject(*prefab, placedTransform);
+            Entity* placedEntity = placeObject(*prefab, placedTransform, value);
+            //FikaServers::getECSManager().o
             placedTransform->setGlobalTransform(targetTransform);
         }
 
@@ -507,7 +509,7 @@ namespace FikaEditor
     }
 
 
-    Entity* Editor::placeObject(Prefab& prefab, Transform*& outTransform)
+    Entity* Editor::placeObject(Prefab& prefab, Transform*& outTransform, nlohmann::json prefabOverride)
     {
         GPUResourceManager& gpuResourceManager = FikaServers::getGPUResourceManager();
         ShaderResource* basicShader = gpuResourceManager.getShader("basic");
@@ -580,7 +582,7 @@ namespace FikaEditor
 
         // Test editor entity data
         EditorEntity editorEntityData;
-        editorEntityData.init(*entity);
+        editorEntityData.init(*entity, prefabOverride);
         entitiesData.insert({ entity, editorEntityData });
 
         return entity;

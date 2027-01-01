@@ -32,7 +32,7 @@ namespace FikaEditor
 		std::vector<EditorEntityComponent> components;
 
 	public:
-		void init(Entity& entity);
+		void init(Entity& entity, nlohmann::json entityOverride = nullptr);
 		std::vector<EditorEntityAttribute> attributeListFromJson(const nlohmann::json& j);
 		nlohmann::json entityToJson();
 		std::string valueToString(const EditorEntityValue& value);

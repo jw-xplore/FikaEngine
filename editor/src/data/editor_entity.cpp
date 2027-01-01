@@ -2,12 +2,18 @@
 
 namespace FikaEditor
 {
-    void EditorEntity::init(Entity& entity)
+    void EditorEntity::init(Entity& entity, nlohmann::json entityOverride)
     {
         this->entity = &entity;
 
-        nlohmann::json& prefeabJson = entity.getSourcePrefab()->data;
-        nlohmann::json& componetsJson = prefeabJson["entity"]["components"];
+        nlohmann::json entityJson = entity.getSourcePrefab()->data;
+
+        if (entityOverride != nullptr)
+        {
+            entityJson = FikaServers::getECSManager().prefabOverride(*entity.getSourcePrefab(), entityOverride);
+        }
+
+        nlohmann::json& componetsJson = entityJson["entity"]["components"];
 
         for (auto& componentJson : componetsJson.items())
         {
