@@ -25,4 +25,5 @@ public:
 	static Entity& createHouse(glm::vec3 position);
 	static Entity& createEnemy(glm::vec3 position);
 	static Entity& createArena(glm::vec2 position, glm::vec2 size);
+	static Entity& createWave(int arenaId, int order, int spawnCount);
 };

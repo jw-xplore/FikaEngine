@@ -6,6 +6,7 @@
 #include "components/enemy_component.h"
 #include "components/health_component.h"
 #include "components/arena_component.h"
+#include "components/wave_component.h"
 #include "core/prefab_builder.h"
 
 static std::string LAYER_ENVIRONMENT = "Environment";
@@ -270,6 +271,19 @@ Entity& ContentManager::createArena(glm::vec2 position, glm::vec2 size)
 
     // Arena
     ArenaComponent* arenaCmp = dynamic_cast<ArenaComponent*>(ecsManager.addComponent(entity, ArenaComponent::componentId));
+
+    return *entity;
+}
+
+Entity& ContentManager::createWave(int arenaId, int order, int spawnCount)
+{
+    ECSManager& ecsManager = FikaServers::getECSManager();
+    Entity* entity = ecsManager.addEntity("wave");
+
+    WaveComponent* waveCmp = dynamic_cast<WaveComponent*>(ecsManager.addComponent(entity, WaveComponent::componentId));
+    waveCmp->arenaId = arenaId;
+    waveCmp->order = order;
+    waveCmp->spawnCount = spawnCount;
 
     return *entity;
 }

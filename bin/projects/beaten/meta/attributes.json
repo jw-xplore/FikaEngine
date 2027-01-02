@@ -61,8 +61,15 @@
             "id": 23227
         },
         {
-            "id": 31612,
-            "waves": []
+            "arenaId": 0,
+            "id": 31612
+        },
+        {
+            "arenaId": 0,
+            "id": 23436,
+            "order": 0,
+            "spawnCount": 1,
+            "spawnDelay": 0.0
         }
     ]
 }

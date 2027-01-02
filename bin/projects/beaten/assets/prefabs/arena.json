@@ -33,8 +33,8 @@
                 "type": 2
             },
             {
-                "id": 31612,
-                "waves": []
+                "arenaId": 0,
+                "id": 31612
             }
         ],
         "name": "arena",

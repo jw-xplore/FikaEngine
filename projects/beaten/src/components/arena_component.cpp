@@ -40,9 +40,6 @@ void ArenaComponent::start()
 			onBodyEnter(body);
 		}
 	);
-
-	// Test setup
-	addWave(1, 1);
 }
 
 void ArenaComponent::update(float dt)
@@ -69,7 +66,7 @@ void ArenaComponent::update(float dt)
 	}
 
 	// Progress wave spawning
-	ArenaWave& wave = waves[currentWave];
+	WaveComponent& wave = *waves[currentWave];
 
 	if (!wave.wasSpawned)
 	{
@@ -105,47 +102,14 @@ nlohmann::json ArenaComponent::serialize()
 	nlohmann::json js = nlohmann::json::object();
 	js["id"] = componentId;
 
-	size_t size = waves.size();
-
-	nlohmann::json jsonWaves = nlohmann::json::array();
-
-	for (ArenaWave& wave : waves)
-	{
-		nlohmann::json jsonWave = nlohmann::json();
-		jsonWave["spawnCount"] = wave.spawnCount;
-		jsonWave["spawnDelay"] = wave.spawnDelay;
-		jsonWaves.push_back(jsonWave);
-	}
-
-	js["waves"] = jsonWaves;
+	js["arenaId"] = arenaId;
 
 	return js;
 }
 
 void ArenaComponent::deserialize(nlohmann::json js)
 {
-	nlohmann::json jsonWaves = js["waves"];
-
-	for (auto& jsonWave : jsonWaves.items())
-	{
-		nlohmann::json value = jsonWave.value();
-
-		int spawnCount = value["spawnCount"];
-		float spawnDelay = value["spawnCount"];
-
-		addWave(spawnCount, spawnDelay);
-	}
-
-}
-
-void ArenaComponent::addWave(int spawnCount, float spawnDelay)
-{
-	ArenaWave wave;
-	wave.spawnCount = spawnCount;
-	wave.aliveEnemies = spawnCount;
-	wave.spawnDelay = spawnDelay;
-
-	waves.push_back(wave);
+	arenaId = js["arenaId"];
 }
 
 void ArenaComponent::onBodyEnter(Body& body)
@@ -197,7 +161,7 @@ Entity* ArenaComponent::addWall(glm::vec3 position, glm::vec3 size)
 
 void ArenaComponent::spawnCurrentWave()
 {
-	ArenaWave& wave = waves[currentWave];
+	WaveComponent& wave = *waves[currentWave];
 
 	for (size_t i = 0; i < wave.spawnCount; i++)
 	{
@@ -223,7 +187,7 @@ void ArenaComponent::spawnCurrentWave()
 		healthCmp->onDeath.addListener(
 			[this](Entity& entity)
 			{
-				waves[currentWave].aliveEnemies--;
+				waves[currentWave]->aliveEnemies--;
 			}
 		);
 	}

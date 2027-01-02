@@ -3,6 +3,7 @@
 #include "core/ecs/component_updater.h"
 #include "core/pool_allocator.h"
 #include <fika_engine.h>
+#include "wave_component.h"
 
 using namespace FikaEngine;
 
@@ -11,14 +12,6 @@ class GameModeStory;
 //-------------------------------------------------------
 // Component
 //-------------------------------------------------------
-
-struct ArenaWave
-{
-	int spawnCount = 1;
-	int aliveEnemies = 0;
-	float spawnDelay = 0;
-	bool wasSpawned = false;
-};
 
 /**
  * @brief
@@ -29,10 +22,11 @@ private:
 	bool isActive = false;
 	int currentWave = 0;
 	float waveTimer = 0;
+	int arenaId = 0;
 
 	GameModeStory* gameMode = nullptr;
 
-	std::vector<ArenaWave> waves;
+	std::vector<WaveComponent*> waves;
 	glm::vec2 size = glm::vec2(10, 4);
 
 	RigidBodyComponent* rbCmp;
@@ -53,7 +47,6 @@ public:
 	void deserialize(nlohmann::json js) override;
 
 	glm::vec2 getSize() { return size; }
-	void addWave(int spawnCount, float spawnDelay);
 
 	void spawnCurrentWave();
 

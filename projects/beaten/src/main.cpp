@@ -7,6 +7,7 @@
 #include "components/melee_component.h"
 #include "components/enemy_component.h"
 #include "components/arena_component.h"
+#include "components/wave_component.h"
 #include "gameplay/gamemode_story.h"
 #include "gameplay/gamemode_menu.h"
 #include <ctime>
@@ -80,6 +81,7 @@ void componentsInit()
     PlayerComponentUpdater::init(1);
     EnemyComponentUpdater::init(POOL_DEFAULT_SIZE);
     ArenaComponentUpdater::init(16);
+    WaveComponentUpdater::init(POOL_DEFAULT_SIZE);
 
     nlohmann::json attributesJson = FikaServers::getECSManager().makeEditorAttributesTable();
     FileManager::saveJson(attributesJson, "meta/attributes.json");
@@ -97,7 +99,7 @@ void start()
     //levelManager.useLevel("menu");
     levelManager.loadLevel("menu");
 
-    bool makePrefabs = false;
+    bool makePrefabs = true;
 
     if (makePrefabs)
     {
@@ -106,6 +108,7 @@ void start()
             &contentManager.createWall(glm::vec3(0)),
             &contentManager.createGround(glm::vec3(0), glm::vec2(0)),
             &contentManager.createArena(glm::vec2(0), glm::vec2(0)),
+            &contentManager.createWave(0,0,0),
             &contentManager.createHouse(glm::vec3(0))
             });
     }

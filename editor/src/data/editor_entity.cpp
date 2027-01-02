@@ -56,6 +56,10 @@ namespace FikaEditor
             {
                 attribute.value = item.value().get<std::string>();
             }
+            else if (item.value().is_array())
+            {
+                //attribute.value = item.value().get<nlohmann::json>();
+            }
             else
             {
                 std::cout << "Attribute: '" << attribute.name << "' is of unsupported type!" << "/n";
@@ -104,6 +108,13 @@ namespace FikaEditor
                     continue;
                 }
 
+                if (std::holds_alternative<bool>(value))
+                {
+                    bool bVal = std::get<bool>(value);
+                    jsonCmp[attribute.name] = bVal;
+                    continue;
+                }
+
                 if (std::holds_alternative<std::string>(value))
                 {
                     std::string s = std::get<std::string>(value);
@@ -111,12 +122,20 @@ namespace FikaEditor
                     continue;
                 }
 
-                if (std::holds_alternative<bool>(value))
+                /*
+                if (std::holds_alternative<nlohmann::json>(value))
                 {
-                    bool bVal = std::get<bool>(value);
-                    jsonCmp[attribute.name] = bVal;
+                    nlohmann::json j = std::get<nlohmann::json>(value);
+
+                    // Array
+                    if (j.is_array())
+                    {
+                        jsonCmp[attribute.name] = j;
+                    }
+
                     continue;
                 }
+                */
             }
 
             if (componentOverriden)
@@ -130,6 +149,7 @@ namespace FikaEditor
         return js;
     }
 
+    /*
     std::string EditorEntity::valueToString(const EditorEntityValue& value)
     {
         return std::visit([](const auto& item) -> std::string {
@@ -162,4 +182,5 @@ namespace FikaEditor
             }
         }
     }
+    */
 }

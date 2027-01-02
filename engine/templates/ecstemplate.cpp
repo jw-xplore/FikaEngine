@@ -75,3 +75,14 @@ void {{CLASS_NAME}}ComponentUpdater::removeComponent(ECSComponent& component)
 	assert(casted != nullptr);
 	components.remove(casted);
 }
+
+void {{CLASS_NAME}}ComponentUpdater::clear()
+{
+	entityOwnedComponents.clear();
+	components.deallocate();
+}
+
+ECSComponent* {{CLASS_NAME}}ComponentUpdater::getComponentById(int id)
+{
+	return &components[id];
+}

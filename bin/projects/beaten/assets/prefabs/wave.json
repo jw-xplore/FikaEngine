@@ -1,0 +1,15 @@
+{
+    "entity": {
+        "components": [
+            {
+                "arenaId": 0,
+                "id": 23436,
+                "order": 0,
+                "spawnCount": 0,
+                "spawnDelay": 0.0
+            }
+        ],
+        "name": "wave",
+        "prefab": ""
+    }
+}
