@@ -395,10 +395,13 @@ namespace FikaEditor
             Transform* transform = ecsMngr.findEntityTransform(entity);
             unsigned int transformId = ecsMngr.transformComponentIdFromJsonEntity(entity.getSourcePrefab()->data);
 
-            nlohmann::json transformJson = nlohmann::json::object();
-            transformJson["id"] = transformId;
-            transformJson["transform"] = transform->serialize();
-            jsonEntity["entity"]["components"].push_back(transformJson);
+            if (transformId != 0)
+            {
+                nlohmann::json transformJson = nlohmann::json::object();
+                transformJson["id"] = transformId;
+                transformJson["transform"] = transform->serialize();
+                jsonEntity["entity"]["components"].push_back(transformJson);
+            }
 
             ecsMngr.overrideJsonEntityTransform(jsonEntity, transform->getGlobalTransform());
             jsonEntities.push_back(jsonEntity);
@@ -532,53 +535,54 @@ namespace FikaEditor
             ShaderResource* basicShader = gResourceManager.getShader(GPUResourceManager::SHADER_BASIC);
 
             MeshInstance* mesh = FikaServers::getDebugRenderer().addMeshInstance(&transform->getTransform()->getGlobalTransform(), *meshRes, *basicShader);
-            return entity;
-        }
-
-        // Mesh
-        MeshResource* meshRes = nullptr;
-        std::string meshPath = meshCmpJson["meshPath"];
-        
-        if (meshPath != "")
-        {
-            meshPath = std::string(workingDirectory) + "/" + meshPath;
-            meshRes = gpuResourceManager.getMesh(meshPath);
         }
         else
         {
-            // Engine mesh
-            std::string meshTag = meshCmpJson["meshTag"];
+            // Mesh
+            MeshResource* meshRes = nullptr;
+            std::string meshPath = meshCmpJson["meshPath"];
 
-            if (meshTag != "")
+            if (meshPath != "")
             {
-                meshRes = gpuResourceManager.getMesh(meshTag);
+                meshPath = std::string(workingDirectory) + "/" + meshPath;
+                meshRes = gpuResourceManager.getMesh(meshPath);
             }
-        }
-
-        // Texture
-        TextureResource* textureRes = nullptr;
-        std::string texturePath = meshCmpJson["texturePath"];
-
-        if (texturePath != "")
-        {
-            texturePath = std::string(workingDirectory) + "/" + texturePath;
-            textureRes = gpuResourceManager.getTexture(texturePath);
-        }
-        else
-        {
-            // Engine textures
-            std::string textureTag = meshCmpJson["textureTag"];
-
-            if (textureTag != "")
+            else
             {
-                textureRes = gpuResourceManager.getTexture(textureTag);
-            }
-        }
+                // Engine mesh
+                std::string meshTag = meshCmpJson["meshTag"];
 
-        // Create mesh component
-        MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(FikaServers::getECSManager().addComponent(entity, MeshComponent::componentId));
-        meshCmp->setup(*meshRes, *basicShader, nullptr);
-        meshCmp->setTexture(*textureRes);
+                if (meshTag != "")
+                {
+                    meshRes = gpuResourceManager.getMesh(meshTag);
+                }
+            }
+
+            // Texture
+            TextureResource* textureRes = nullptr;
+            std::string texturePath = meshCmpJson["texturePath"];
+
+            if (texturePath != "")
+            {
+                texturePath = std::string(workingDirectory) + "/" + texturePath;
+                textureRes = gpuResourceManager.getTexture(texturePath);
+            }
+            else
+            {
+                // Engine textures
+                std::string textureTag = meshCmpJson["textureTag"];
+
+                if (textureTag != "")
+                {
+                    textureRes = gpuResourceManager.getTexture(textureTag);
+                }
+            }
+
+            // Create mesh component
+            MeshComponent* meshCmp = dynamic_cast<MeshComponent*>(FikaServers::getECSManager().addComponent(entity, MeshComponent::componentId));
+            meshCmp->setup(*meshRes, *basicShader, nullptr);
+            meshCmp->setTexture(*textureRes);
+        }
 
         // Test editor entity data
         EditorEntity editorEntityData;

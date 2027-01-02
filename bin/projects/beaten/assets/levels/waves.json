@@ -1,0 +1,11 @@
+{
+    "entities": [
+        {
+            "entity": {
+                "components": [],
+                "name": "",
+                "prefab": "assets/prefabs/wave.json"
+            }
+        }
+    ]
+}

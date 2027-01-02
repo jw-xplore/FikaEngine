@@ -23,6 +23,7 @@ public:
 	int aliveEnemies = 0;
 	float spawnDelay = 0;
 	bool wasSpawned = false;
+	bool registered = false;
 
 	WaveComponent() {}
 	static const unsigned int componentId = 23436; // Do not change id

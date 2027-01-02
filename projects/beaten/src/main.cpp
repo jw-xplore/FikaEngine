@@ -99,7 +99,7 @@ void start()
     //levelManager.useLevel("menu");
     levelManager.loadLevel("menu");
 
-    bool makePrefabs = true;
+    bool makePrefabs = false;
 
     if (makePrefabs)
     {

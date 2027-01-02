@@ -2,6 +2,7 @@
 #include "core/fika_servers.h"
 #include "core/ecs/ecs_manager.h"
 #include "core/ecs/entity.h"
+#include "arena_component.h"
 
 const unsigned int WaveComponent::componentId;
 
@@ -11,12 +12,25 @@ const unsigned int WaveComponent::componentId;
 
 void WaveComponent::start()
 {
-
+	registered = false;
 }
 
 void WaveComponent::update(float dt)
 {
-
+	if (!registered)
+	{
+		ArenaComponentUpdater* updater = dynamic_cast<ArenaComponentUpdater*>(FikaServers::getECSManager().getUpdater(ArenaComponent::componentId));
+		PoolAllocator<ArenaComponent>& arenas = updater->getComponents();
+		for (size_t i = 0; i < arenas.getUsedAmount(); i++)
+		{
+			if (arenas[i].getArenaId() == arenaId)
+			{
+				arenas[i].addWave(*this);
+				registered = true;
+				break;
+			}
+		}
+	}
 }
 
 void WaveComponent::onRemove()

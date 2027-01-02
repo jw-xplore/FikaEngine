@@ -46,7 +46,9 @@ public:
 	nlohmann::json serialize() override;
 	void deserialize(nlohmann::json js) override;
 
+	int getArenaId() { return arenaId; }
 	glm::vec2 getSize() { return size; }
+	void addWave(WaveComponent& wave);
 
 	void spawnCurrentWave();
 
@@ -77,4 +79,5 @@ public:
 	void removeComponent(ECSComponent& component) override;
 	void clear() override;
 	ECSComponent* getComponentById(int id) override;
+	PoolAllocator<ArenaComponent>& getComponents() { return components; }
 };

@@ -17,6 +17,7 @@ void ArenaComponent::start()
 	isActive = false;
 	currentWave = 0;
 	waveTimer = 0;
+	waves.clear();
 
 	gameMode = static_cast<GameModeStory*>(FikaServers::getLevelManager().getCurrentLevel()->gameMode);
 	rbCmp = static_cast<RigidBodyComponent*>(FikaServers::getECSManager().findComponent(*owner, RigidBodyComponent::componentId));
@@ -191,6 +192,11 @@ void ArenaComponent::spawnCurrentWave()
 			}
 		);
 	}
+}
+
+void ArenaComponent::addWave(WaveComponent& wave)
+{
+	waves.emplace(waves.begin() + wave.order, &wave);
 }
 
 //-------------------------------------------------------
